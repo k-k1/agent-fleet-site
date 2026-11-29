@@ -424,7 +424,7 @@
         </li>
         <li>
           <h4>CI と競合がひと目で</h4>
-          <p>GitHub のプルリクエストは一覧の行に CI と競合の印が付きます。詳細画面では CI・競合・レビュー・差分の量を確認できます。</p>
+          <p>GitHub のプルリクエストは一覧の行に CI と競合の印が付きます。詳細画面では CI・競合・レビュー・差分の量を確認できます。詳細を開くと、一覧・セッション一覧・そのプルリクエストの監視の行も最新になります。</p>
           <p class="guide"><a href="/docs/ja/user/sessions/from-issues/#プルリクエストを開いたとき">利用ガイド →</a></p>
         </li>
         <li>
@@ -454,7 +454,7 @@
         </li>
         <li>
           <h4>実行をひとつのビューで</h4>
-          <p>「自動実行」ビューに実行がカテゴリごとに並び、作業項目、プルリクエストとその状態、レビュー役など実行が起動したセッションが出ます。行から実行のセッションを止めたり worktree を消したりでき、終わった実行はまとめて片付けられます。利用上限で待っている実行もここでわかります。別のエージェントへ移した実行は、移動先の実行が終わるまで枠を使い続けます。</p>
+          <p>「自動実行」ビューに実行がカテゴリごとに並び、作業項目、プルリクエストとその状態、レビュー役など実行が起動したセッションが出ます。行から実行のセッションを止めたり worktree を消したりでき、終わった実行はまとめて片付けられます。利用上限で待っている実行もここでわかります。別のエージェントへ移した実行は、移動先の実行が終わるまで枠を使い続けます。開いたままの実行の数には、メンバーごとの上限（既定は 4、管理者が設定）があり、ビューに自分の数が上限と並んで出ます。</p>
           <p class="guide"><a href="/docs/ja/user/chat/memo-auto-run/#実行を見る">利用ガイド →</a></p>
         </li>
         <li>
@@ -699,6 +699,16 @@
           <p>テナント管理者が、リモートの MCP サーバーをテナント全員に一度に配れます。認証情報は、共通の値を配る、各メンバーが入力する、各メンバーが自分で OAuth サインインする、の 3 通りから選べます。同じ OAuth クライアントと認可サーバーを使う HTTPS サーバーは、メンバーごとに 1 回のサインインを共有できます。</p>
           <p class="guide"><a href="/docs/ja/admin/mcp-distribute/">利用ガイド →</a></p>
         </li>
+        <li>
+          <h4>Google Workspace をまとめて配る</h4>
+          <p>管理者は、1 つの OAuth クライアントから Gmail・Drive・Docs・Sheets・Slides・Calendar・Chat などを配れます。権限は読み取り専用か標準のどちらかを選べて、メンバーは 1 回のサインインですべて使えます。</p>
+          <p class="guide"><a href="/docs/ja/admin/mcp-distribute/#google-workspace-を配る">利用ガイド →</a></p>
+        </li>
+        <li>
+          <h4>MCP の確認をカードで答える</h4>
+          <p>配られた OAuth のサーバーがツール呼び出しの確認を求めると、セッションに出るカードで答えます。引数は表で見られます。Claude Code と OpenCode で使え、ほかのエージェントでは、その呼び出しはすぐエラーで終わります。</p>
+          <p class="guide"><a href="/docs/ja/user/integrations/mcp-servers/#mcp-の確認カードに答える">利用ガイド →</a></p>
+        </li>
       </ul>
     </div>
 
@@ -765,7 +775,7 @@
         </li>
         <li>
           <h4>稼働中のビュー</h4>
-          <p>左ペインには、稼働中、過去 24 時間以内に停止、または停止中で対応待ちのセッションが出ます。リポジトリとスペースごとにカードで並び、子セッションは親の下に折りたたまれます。アクティビティバーのアイコンは、ビューごとに隠せます。</p>
+          <p>左ペインには、稼働中、過去 24 時間以内に停止、または停止中で対応待ちのセッションが出ます。リポジトリとスペースごとにカードで並び、子セッションは親の下に折りたたまれます。メモの自動実行はカテゴリごとに折りたたみの見出しが付きます。アクティビティバーのアイコンは、ビューごとに隠せます。</p>
           <p class="guide"><a href="/docs/ja/user/fleet/overview/#左ペインで見る稼働中ビュー">利用ガイド →</a></p>
         </li>
         <li>
@@ -937,8 +947,8 @@
         <a href="https://github.com/k-k1/agent-fleet">ソース</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">リリース</a>
         <a href="/docs/ja/">ドキュメント</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.51.0/SECURITY.md">セキュリティポリシー</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.51.0/LICENSE">ライセンス（Apache-2.0）</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.52.0/SECURITY.md">セキュリティポリシー</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.52.0/LICENSE">ライセンス（Apache-2.0）</a>
         <a href="/features/" hreflang="en" lang="en">English</a>
       </nav>
     </div>
