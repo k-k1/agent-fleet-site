@@ -424,7 +424,7 @@
         </li>
         <li>
           <h4>CI and conflicts at a glance</h4>
-          <p>Open GitHub pull requests carry CI and conflict marks in the list; a pull request's details show CI, conflicts, reviews and diff size.</p>
+          <p>Open GitHub pull requests carry CI and conflict marks in the list; a pull request's details show CI, conflicts, reviews and diff size. Opening the details also refreshes the row in the list, the session list and any watch on it.</p>
           <p class="guide"><a href="/docs/user/sessions/from-issues/#opening-a-pull-request">In the guide →</a></p>
         </li>
         <li>
@@ -454,7 +454,7 @@
         </li>
         <li>
           <h4>Every run in one view</h4>
-          <p>The Auto-run view lists the runs by category, with the work item, the pull request and its state, and the sessions each run started, such as reviewers. Stop a run's sessions or delete its worktree from its row, and clear finished runs at once. A run waiting on a usage limit shows its status here. If you move it to another agent, it keeps its slot until the replacement finishes.</p>
+          <p>The Auto-run view lists the runs by category, with the work item, the pull request and its state, and the sessions each run started, such as reviewers. Stop a run's sessions or delete its worktree from its row, and clear finished runs at once. A run waiting on a usage limit shows its status here. If you move it to another agent, it keeps its slot until the replacement finishes. Each member has a limit on open runs (4 by default, set by an administrator), and the view shows yours against it.</p>
           <p class="guide"><a href="/docs/user/chat/memo-auto-run/#see-the-runs">In the guide →</a></p>
         </li>
         <li>
@@ -699,6 +699,16 @@
           <p>A tenant administrator hands a remote MCP server to everyone in the tenant at once: with shared values, with a credential each member enters, or with an OAuth sign-in each member makes for themselves. Distributed HTTPS servers with the same OAuth client and authorization server can share one sign-in per member.</p>
           <p class="guide"><a href="/docs/admin/mcp-distribute/">In the guide →</a></p>
         </li>
+        <li>
+          <h4>Google Workspace in one preset</h4>
+          <p>An administrator distributes Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat and more from one OAuth client, with a read-only or standard scope bundle. Members sign in once for all of them.</p>
+          <p class="guide"><a href="/docs/admin/mcp-distribute/#distribute-google-workspace">In the guide →</a></p>
+        </li>
+        <li>
+          <h4>Confirm an MCP call on a card</h4>
+          <p>When a distributed OAuth server asks to confirm a tool call, you answer on a card in the session, with the arguments laid out as a table. Works with Claude Code and OpenCode; in other agents such a call ends at once with an error.</p>
+          <p class="guide"><a href="/docs/user/integrations/mcp-servers/#answer-an-mcp-confirmation-card">In the guide →</a></p>
+        </li>
       </ul>
     </div>
 
@@ -765,7 +775,7 @@
         </li>
         <li>
           <h4>Active view</h4>
-          <p>The left pane shows running sessions, stops from the last 24 hours, and stopped sessions that still need your attention. Cards are grouped by repository and space, with child sessions folded under their parent. Any view’s icon on the activity bar can be turned off.</p>
+          <p>The left pane shows running sessions, stops from the last 24 hours, and stopped sessions that still need your attention. Cards are grouped by repository and space, with child sessions folded under their parent; each auto-run category has its own folded heading. Any view’s icon on the activity bar can be turned off.</p>
           <p class="guide"><a href="/docs/user/fleet/overview/#in-the-left-pane-the-active-view">In the guide →</a></p>
         </li>
         <li>
@@ -937,8 +947,8 @@
         <a href="https://github.com/k-k1/agent-fleet">Source</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">Releases</a>
         <a href="/docs/">Documentation</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.51.0/SECURITY.md">Security policy</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.51.0/LICENSE">License (Apache-2.0)</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.52.0/SECURITY.md">Security policy</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.52.0/LICENSE">License (Apache-2.0)</a>
         <a href="/ja/features/" hreflang="ja" lang="ja">日本語</a>
       </nav>
     </div>
