@@ -500,6 +500,11 @@
           <p class="guide"><a href="/docs/user/sessions/cleanup/#tidy-up-in-bulk-cleanup">In the guide →</a></p>
         </li>
         <li>
+          <h4>Archive a worktree's stopped sessions</h4>
+          <p>From a repository heading in the Active view, or from a session's menu, archive the stopped sessions of several worktrees in one step. A window lists what can be archived and why the rest is skipped, and a session resumed meanwhile is left alone. Worktree folders, branches and files stay as they are.</p>
+          <p class="guide"><a href="/docs/user/sessions/cleanup/#archive-stopped-sessions-of-several-worktrees-at-once">In the guide →</a></p>
+        </li>
+        <li>
           <h4>Built-in git hosting</h4>
           <p>Internal repositories with Git LFS, shared within your tenant. An administrator sets how many and how much LFS storage.</p>
           <p class="guide"><a href="/docs/user/code/internal-git/">In the guide →</a></p>
@@ -709,6 +714,11 @@
           <p>When a distributed OAuth server asks to confirm a tool call, you answer on a card in the session, with the arguments laid out as a table. Works with Claude Code and OpenCode; in other agents such a call ends at once with an error.</p>
           <p class="guide"><a href="/docs/user/integrations/mcp-servers/#answer-an-mcp-confirmation-card">In the guide →</a></p>
         </li>
+        <li>
+          <h4>Claude Code: MCP skills and Remote control</h4>
+          <p>Claude Code sessions can use skills that MCP servers serve, and Remote control, a switch in Settings that is off in a new workspace, lets the Claude app on your own device drive a running session. Both need Claude Code's feature-flag fetching, so Agent Fleet no longer starts claude with the two variables that switch it off. Claude Code's usage telemetry is on as a result. A deployment can keep those variables set, and then neither works.</p>
+          <p class="guide"><a href="/docs/user/agents/claude/#use-remote-control">In the guide →</a></p>
+        </li>
       </ul>
     </div>
 
@@ -897,6 +907,11 @@
           <p class="guide"><a href="/docs/user/agents/usage/#see-what-is-left-of-your-allowance">In the guide →</a></p>
         </li>
         <li>
+          <h4>Limit history</h4>
+          <p>Settings › Subscription usage charts how much of each limit window you had left over time, for Claude, Codex, Muse Code and Antigravity: a line per provider account, a mark at each reset, nicknames for accounts, and a forecast for the window that is open. Open it from the chip's Limit history link. Only you see it, and a tenant administrator who switches the limit board off hides it.</p>
+          <p class="guide"><a href="/docs/user/team/usage-limits/#see-how-your-own-limits-moved-over-time">In the guide →</a></p>
+        </li>
+        <li>
           <h4>Resume after a limit</h4>
           <p>A turn cut short by a usage limit picks up again once the limit resets. This works for Claude, Muse Code, and Codex when Managed; any other session can move to an agent that still has quota. On a Claude subscription you choose who resumes: Agent Fleet (the workspace can stop while it waits), Claude Code itself, or nobody.</p>
           <p class="guide"><a href="/docs/ref/agents/#states-shown-in-the-mirror">In the guide →</a></p>
@@ -947,8 +962,8 @@
         <a href="https://github.com/k-k1/agent-fleet">Source</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">Releases</a>
         <a href="/docs/">Documentation</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.52.0/SECURITY.md">Security policy</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.52.0/LICENSE">License (Apache-2.0)</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.53.0/SECURITY.md">Security policy</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.53.0/LICENSE">License (Apache-2.0)</a>
         <a href="/ja/features/" hreflang="ja" lang="ja">日本語</a>
       </nav>
     </div>
