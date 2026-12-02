@@ -500,6 +500,11 @@
           <p class="guide"><a href="/docs/ja/user/sessions/cleanup/#まとめて片付ける掃除">利用ガイド →</a></p>
         </li>
         <li>
+          <h4>ワークツリーの停止中セッションをまとめてアーカイブ</h4>
+          <p>稼働中のビューのリポジトリの見出しか、セッションのメニューから、複数のワークツリーの停止中セッションを一度にアーカイブできます。ダイアログに、アーカイブできるものと飛ばす理由が出て、その間に再開したセッションには触れません。ワークツリーのフォルダ、ブランチ、ファイルはそのままです。</p>
+          <p class="guide"><a href="/docs/ja/user/sessions/cleanup/#複数のワークツリーの停止中セッションをまとめてアーカイブする">利用ガイド →</a></p>
+        </li>
+        <li>
           <h4>内蔵の Git ホスティング</h4>
           <p>Git LFS 付きの内部リポジトリを、テナントの中で共有できます。リポジトリ数と LFS の容量の上限は管理者が設定します。</p>
           <p class="guide"><a href="/docs/ja/user/code/internal-git/">利用ガイド →</a></p>
@@ -709,6 +714,11 @@
           <p>配られた OAuth のサーバーがツール呼び出しの確認を求めると、セッションに出るカードで答えます。引数は表で見られます。Claude Code と OpenCode で使え、ほかのエージェントでは、その呼び出しはすぐエラーで終わります。</p>
           <p class="guide"><a href="/docs/ja/user/integrations/mcp-servers/#mcp-の確認カードに答える">利用ガイド →</a></p>
         </li>
+        <li>
+          <h4>Claude Code：MCP のスキルとリモートコントロール</h4>
+          <p>Claude Code のセッションで、MCP サーバーが配るスキルと、リモートコントロール（設定のスイッチで、新しいワークスペースではオフ。手元のデバイスの Claude アプリから、動いているセッションを操作できます）が使えます。どちらも Claude Code の feature flag の取得が必要なので、Agent Fleet はそれを止める 2 つの変数を付けずに claude を起動します。その結果、Claude Code の利用状況のテレメトリは有効になります。配備がその変数を設定したままにしている場合は、どちらも使えません。</p>
+          <p class="guide"><a href="/docs/ja/user/agents/claude/#リモートコントロールを使う">利用ガイド →</a></p>
+        </li>
       </ul>
     </div>
 
@@ -897,6 +907,11 @@
           <p class="guide"><a href="/docs/ja/user/agents/usage/#利用枠の残りを見る">利用ガイド →</a></p>
         </li>
         <li>
+          <h4>利用枠の履歴</h4>
+          <p>「設定 › サブスク使用量」が、Claude・Codex・Muse Code・Antigravity について、各上限の枠にどれだけ残っていたかを時間に沿って描きます。プロバイダのアカウントごとに 1 本の線、リセットの印、アカウントの呼び名、開いている枠の予測が付きます。チップの「利用枠の履歴」から開けます。見られるのはあなただけで、テナント管理者が利用上限ボードをオフにすると隠れます。</p>
+          <p class="guide"><a href="/docs/ja/user/team/usage-limits/#自分の利用枠の推移を見る">利用ガイド →</a></p>
+        </li>
+        <li>
           <h4>上限の後に自動で再開</h4>
           <p>利用上限で止まったターンは、上限がリセットされると自動で再開します。Claude、Muse Code、マネージドの Codex が対象です。ほかのセッションは、利用枠の残っているエージェントへ移せます。Claude のサブスクリプションでは、再開を Agent Fleet に任せるか（待つ間ワークスペースは止まれます）、Claude Code 自身に任せるか、オフにするかを選べます。</p>
           <p class="guide"><a href="/docs/ja/ref/agents/#ミラーに出る状態">利用ガイド →</a></p>
@@ -947,8 +962,8 @@
         <a href="https://github.com/k-k1/agent-fleet">ソース</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">リリース</a>
         <a href="/docs/ja/">ドキュメント</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.52.0/SECURITY.md">セキュリティポリシー</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.52.0/LICENSE">ライセンス（Apache-2.0）</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.53.0/SECURITY.md">セキュリティポリシー</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.53.0/LICENSE">ライセンス（Apache-2.0）</a>
         <a href="/features/" hreflang="en" lang="en">English</a>
       </nav>
     </div>
