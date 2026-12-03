@@ -147,6 +147,7 @@ operate/choose	デプロイ先を選ぶ	はじめに
 operate/install	インストールする	インストール
 operate/install-decisions	テナントとプロビジョニングの方式を決める	インストール
 operate/aws-ecs/overview	ECS 構成の全体像	ECS
+operate/aws-ecs/prepare	ECS への配備を準備する	ECS
 operate/aws-ecs/install	ECS に構築する	ECS
 operate/aws-ecs/options	パラメータで任意の機能をオンにする	ECS
 operate/aws-ecs/alarms	データベースに届かないときのアラームを設定する	ECS
@@ -225,6 +226,7 @@ ref/features	機能カタログ	リファレンス
 ref/agents	エージェント — 種類ごとにできること	リファレンス
 ref/repos	リポジトリ種別 — 何に対応しているか	リファレンス
 ref/deploy-targets	配備形態 — どこに何が在るか	リファレンス
+ref/deploy-decisions	配備で決めること — どの形態でも共通の一覧	リファレンス
 ref/roles	ロール — 誰が何をできるか	リファレンス
 ref/limits	上限と既定値	リファレンス
 ref/settings	設定 — どこで何を決めるか	リファレンス
