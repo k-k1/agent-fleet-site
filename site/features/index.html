@@ -562,7 +562,7 @@
         </li>
         <li>
           <h4>A real terminal</h4>
-          <p>A plain shell, or an agent started as Terminal (CLI), can be attached as a live PTY, with a control-key row on phones. Managed sessions show the chat only. The Terminals view lists your shells by place and your SSM sessions by machine.</p>
+          <p>A plain shell, or an agent started as Terminal (CLI), can be attached as a live PTY, with a control-key row on phones. Managed sessions show the chat only. The Terminals view lists your shells by place and your SSM sessions by machine, as cards with the command, folder or SSM profile and when each was last used; Duplicate opens another shell in the same place.</p>
           <p class="guide"><a href="/docs/user/files/terminal/">In the guide →</a></p>
         </li>
         <li>
@@ -715,6 +715,11 @@
           <p class="guide"><a href="/docs/user/integrations/mcp-servers/#answer-an-mcp-confirmation-card">In the guide →</a></p>
         </li>
         <li>
+          <h4>MCP call counts and a daily limit</h4>
+          <p>Settings › Workspace › MCP call counts shows how many tool calls your workspace sent to the servers your tenant distributes, by day and server, and a tenant administrator sees every member's. On an OAuth server the administrator can cap each member's calls per day. Counts, never money.</p>
+          <p class="guide"><a href="/docs/user/integrations/mcp-servers/#see-your-mcp-call-counts">In the guide →</a></p>
+        </li>
+        <li>
           <h4>Claude Code: MCP skills and Remote control</h4>
           <p>Claude Code sessions can use skills that MCP servers serve, and Remote control, a switch in Settings that is off in a new workspace, lets the Claude app on your own device drive a running session. Both need Claude Code's feature-flag fetching, so Agent Fleet no longer starts claude with the two variables that switch it off. Claude Code's usage telemetry is on as a result. A deployment can keep those variables set, and then neither works.</p>
           <p class="guide"><a href="/docs/user/agents/claude/#use-remote-control">In the guide →</a></p>
@@ -823,6 +828,11 @@
           <h4>Three layers of instructions</h4>
           <p>The fleet policy from the operator and your own agent instructions reach each CLI in its own idiom; Cursor takes neither. The third layer is each repository's <code>CLAUDE.md</code> / <code>AGENTS.md</code>, which the CLI reads itself (opencode reads only <code>AGENTS.md</code>).</p>
           <p class="guide"><a href="/docs/user/agents/instructions/">In the guide →</a></p>
+        </li>
+        <li>
+          <h4>Know when a new release is out</h4>
+          <p>On Compose, ECS and Kubernetes the deployment administrator gets a Console notice when a newer release is published, with its notes and the upgrade steps. It can be switched off, for a closed network.</p>
+          <p class="guide"><a href="/docs/operate/run/upgrade/#know-when-a-new-release-is-out">In the guide →</a></p>
         </li>
         <li>
           <h4>Your agents’ skills, read-only</h4>
@@ -962,8 +972,8 @@
         <a href="https://github.com/k-k1/agent-fleet">Source</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">Releases</a>
         <a href="/docs/">Documentation</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.53.0/SECURITY.md">Security policy</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.53.0/LICENSE">License (Apache-2.0)</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.54.0/SECURITY.md">Security policy</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.54.0/LICENSE">License (Apache-2.0)</a>
         <a href="/ja/features/" hreflang="ja" lang="ja">日本語</a>
       </nav>
     </div>

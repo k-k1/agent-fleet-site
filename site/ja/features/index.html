@@ -562,7 +562,7 @@
         </li>
         <li>
           <h4>本物のターミナル</h4>
-          <p>素のシェルや、ターミナル（CLI）で起動したエージェントには、ターミナル（PTY）として接続できます。スマホには制御キーの列が出ます。マネージドのセッションはチャットの表示だけです。ターミナルのビューには、シェルが場所ごとに、SSM セッションがマシンごとに並びます。</p>
+          <p>素のシェルや、ターミナル（CLI）で起動したエージェントには、ターミナル（PTY）として接続できます。スマホには制御キーの列が出ます。マネージドのセッションはチャットの表示だけです。ターミナルのビューには、シェルが場所ごとに、SSM セッションがマシンごとに、コマンドとフォルダ（SSM はプロファイル）と最後に使った時刻を載せたカードで並びます。「複製」で同じ場所にもう 1 つシェルを開けます。</p>
           <p class="guide"><a href="/docs/ja/user/files/terminal/">利用ガイド →</a></p>
         </li>
         <li>
@@ -715,6 +715,11 @@
           <p class="guide"><a href="/docs/ja/user/integrations/mcp-servers/#mcp-の確認カードに答える">利用ガイド →</a></p>
         </li>
         <li>
+          <h4>MCP の呼び出し数と 1 日の上限</h4>
+          <p>設定 › ワークスペース › MCP 呼び出し数に、テナントが配ったサーバーへ自分のワークスペースが送ったツール呼び出しの数が、日付とサーバーごとに出ます。テナント管理者は全メンバーの数を見られます。OAuth のサーバーには、メンバーごとの 1 日の呼び出し上限を設けられます。出るのは回数で、金額ではありません。</p>
+          <p class="guide"><a href="/docs/ja/user/integrations/mcp-servers/#自分の-mcp-呼び出し数を見る">利用ガイド →</a></p>
+        </li>
+        <li>
           <h4>Claude Code：MCP のスキルとリモートコントロール</h4>
           <p>Claude Code のセッションで、MCP サーバーが配るスキルと、リモートコントロール（設定のスイッチで、新しいワークスペースではオフ。手元のデバイスの Claude アプリから、動いているセッションを操作できます）が使えます。どちらも Claude Code の feature flag の取得が必要なので、Agent Fleet はそれを止める 2 つの変数を付けずに claude を起動します。その結果、Claude Code の利用状況のテレメトリは有効になります。配備がその変数を設定したままにしている場合は、どちらも使えません。</p>
           <p class="guide"><a href="/docs/ja/user/agents/claude/#リモートコントロールを使う">利用ガイド →</a></p>
@@ -823,6 +828,11 @@
           <h4>3 層のエージェント指示</h4>
           <p>運用者が決めるワークスペースの方針と、自分のエージェントへの指示は、それぞれの CLI に合った形式で渡します。Cursor はどちらも受け取りません。3 層目はリポジトリの <code>CLAUDE.md</code> / <code>AGENTS.md</code> で、CLI が自分で読みます（opencode が読むのは <code>AGENTS.md</code> だけです）。</p>
           <p class="guide"><a href="/docs/ja/user/agents/instructions/">利用ガイド →</a></p>
+        </li>
+        <li>
+          <h4>新しいリリースに気づく</h4>
+          <p>Compose・ECS・Kubernetes では、新しいリリースが出ると配備管理者に Console で知らせ、リリースノートとアップグレードの手順を示します。閉じたネットワーク向けに止めることもできます。</p>
+          <p class="guide"><a href="/docs/ja/operate/run/upgrade/#新しいリリースに気づく">利用ガイド →</a></p>
         </li>
         <li>
           <h4>エージェントのスキルを読み取り専用で</h4>
@@ -962,8 +972,8 @@
         <a href="https://github.com/k-k1/agent-fleet">ソース</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">リリース</a>
         <a href="/docs/ja/">ドキュメント</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.53.0/SECURITY.md">セキュリティポリシー</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.53.0/LICENSE">ライセンス（Apache-2.0）</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.54.0/SECURITY.md">セキュリティポリシー</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.54.0/LICENSE">ライセンス（Apache-2.0）</a>
         <a href="/features/" hreflang="en" lang="en">English</a>
       </nav>
     </div>
