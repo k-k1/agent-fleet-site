@@ -53,8 +53,8 @@
 <section class="page-hero">
   <div class="wrap">
     <p class="kicker">Features</p>
-    <h1>Everything around the agents, in one place</h1>
-    <p class="lead">The <a href="/">front page</a> shows the idea. This page shows what it adds up to: seven walkthroughs, then the catalogue, each entry with a number where there is one and a link to the part of the user guide that covers it.</p>
+    <h1>Agent Fleet features</h1>
+    <p class="lead">See how Agent Fleet runs and coordinates agent sessions in the Console. The feature catalogue links to the user guide for setup, supported agents and limits.</p>
     <ul class="legend">
       <li><span class="flag flag-off">Off by default</span>a switch someone has to turn on first</li>
       <li><span class="flag flag-aws">AWS only</span>depends on the AWS editions</li>
@@ -67,20 +67,20 @@
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">In practice</p>
-      <h2 id="walkthroughs-h">Seven walkthroughs</h2>
-      <p>Recorded and captured in the Console against a demo backend. Click a picture to see it full size.</p>
+      <h2 id="walkthroughs-h">Console walkthroughs</h2>
+      <p>Screenshots and recordings use a demo backend. Select an image to enlarge it.</p>
     </div>
 
     <div class="case" id="orchestrate">
       <div class="case-text">
         <h3>Split a review across three agents <span class="flag flag-off">Off by default</span></h3>
-        <p>A Claude session splits a design review three ways and gives each part to a different agent.</p>
+        <p>A Claude Code session delegates three parts of a design review.</p>
         <ol class="case-steps">
-          <li>The Claude parent starts three child sessions: Codex on the data model and migrations, Antigravity on API compatibility, Muse Code on the UI.</li>
-          <li>Each child works in its own worktree and is asked to report back once when it finishes.</li>
-          <li>The parent pulls the three reports together. The fleet graph shows four lanes on a time axis, with an arrow for every start and message.</li>
+          <li>The parent starts Codex to review the data model and migrations, Antigravity to review API compatibility, and Muse Code to review the UI.</li>
+          <li>Each reviewer starts in a separate worktree and is asked to send one report when finished.</li>
+          <li>The parent combines the reports. The fleet graph shows the four sessions on a timeline and marks launches and messages with arrows.</li>
         </ol>
-        <p class="note">Starting sessions from sessions and messages between sessions are both off until you switch them on. A parent runs 3 children at once by default (1–10).</p>
+        <p class="note">Enable “Starting sessions from sessions” in Settings › Sessions and enable “Messages between sessions” for reports to reach the parent. Both settings default to off. The default is 3 active children per parent, configurable from 1 to 10.</p>
         <p class="more"><a href="/docs/user/fleet/child-sessions/">Child sessions in the guide →</a></p>
       </div>
       <figure class="shot"><a href="/assets/img/demo-orchestrate-en.webp" data-lightbox><img src="/assets/img/demo-orchestrate-en.webp" width="1280" height="856" loading="lazy" decoding="async" alt="Recording: a Claude session starts Codex, Antigravity and Muse Code reviewers, each in its own worktree; their reports come back and the fleet graph shows four lanes"></a></figure>
@@ -88,14 +88,14 @@
 
     <div class="case flip" id="incident">
       <div class="case-text">
-        <h3>From an incident to a fix <span class="flag flag-exp">Experimental</span></h3>
-        <p>Two assistants, two jobs: one reads the monitoring, the other starts the work.</p>
+        <h3>Investigate an incident and start a fix <span class="flag flag-exp">Experimental</span></h3>
+        <p>The SRE assistant inspects monitoring data. The Fleet Operator can start a session to implement a fix.</p>
         <ol class="case-steps">
-          <li>Ask the SRE assistant what is open on PagerDuty. It reads the incident, then the CloudWatch metrics and logs, and narrows down the cause.</li>
-          <li>The SRE assistant is read-only: it cannot change anything or start a session. So you take the fix to the Fleet Operator.</li>
-          <li>The Fleet Operator starts a Codex session in a new worktree with the fix as its task, and the session's report comes back to that conversation.</li>
+          <li>Ask the SRE assistant about open PagerDuty incidents. It uses incident details and CloudWatch metrics and logs to identify likely causes.</li>
+          <li>After reviewing the read-only investigation, ask the Fleet Operator to start the fix.</li>
+          <li>The Fleet Operator starts Codex in a new worktree and receives its report in the same conversation.</li>
         </ol>
-        <p class="note">Alerts do not arrive in the chat on their own; you have to ask. PagerDuty, Grafana, CloudWatch and AWS are connected under Settings › Ops &amp; monitoring.</p>
+        <p class="note">Connect PagerDuty, Grafana, CloudWatch and AWS under Settings › Ops &amp; monitoring. The SRE assistant looks up alerts on request.</p>
         <p class="more"><a href="/docs/user/integrations/ops-monitoring/">Ops tooling in the guide →</a></p>
       </div>
       <figure class="shot"><a href="/assets/img/demo-sre-en.webp" data-lightbox><img src="/assets/img/demo-sre-en.webp" width="1280" height="856" loading="lazy" decoding="async" alt="Recording: the SRE assistant reads a PagerDuty incident and CloudWatch data and suggests a fix; the Fleet Operator starts a Codex session in a new worktree to make it"></a></figure>
@@ -103,15 +103,15 @@
 
     <div class="case" id="tickets">
       <div class="case-text">
-        <h3>From a ticket to a pull request, and its review</h3>
-        <p>The issue tracker in the left pane gathers the work waiting for you.</p>
+        <h3>Start work from an issue and review a pull request</h3>
+        <p>The Issue tracker view in the left pane lists items from your saved queries.</p>
         <ol class="case-steps">
-          <li>Save a query, and GitHub issues and pull requests, Jira issues and Bitbucket pull requests land in one list.</li>
-          <li>Start a session from an issue. The branch name comes from your naming rules (<code>feature/45-empty-list</code>, say), and the work happens in a new worktree.</li>
-          <li>Open a pull request: its details show CI, merge conflicts and reviews, and “Start review” checks out the PR's own head branch in a new worktree.</li>
-          <li>When GitHub says it can be merged, press Merge in the same details and confirm. Agents never merge; you do.</li>
+          <li>Save queries to list GitHub issues and pull requests, Jira issues, and Bitbucket pull requests in the same view.</li>
+          <li>Start a session from an issue. The launch dialog fills in the branch name from your naming rules (for example, <code>feature/45-empty-list</code>). Select a new worktree to work separately.</li>
+          <li>Open a pull request to see its CI checks, conflicts and reviews. “Start review” opens a review session on the PR’s head branch, using an existing worktree for that branch when selected.</li>
+          <li>For an eligible GitHub or Bitbucket pull request, select “Merge” in the details and confirm the merge method.</li>
         </ol>
-        <p class="note">CI and conflict marks sit on the list rows for GitHub pull requests; for Bitbucket they are in the details. A row that changed since you last looked gets a dot and a bold title.</p>
+        <p class="note">GitHub and Bitbucket pull request rows can show CI and conflict status. A dot and bold title mark items updated since you last viewed them.</p>
         <p class="more"><a href="/docs/user/sessions/from-issues/">The issue tracker in the guide →</a></p>
       </div>
       <figure class="shot"><a href="/assets/img/workitems-en.webp" data-lightbox><img src="/assets/img/workitems-en.webp" width="3200" height="2000" loading="lazy" decoding="async" alt="The issue tracker with CI and conflict marks on pull-request rows, and a mergeable pull request&#x27;s details: branches, no conflicts, an approving review, seven CI checks passed, and the Start review and Merge buttons"></a></figure>
@@ -119,12 +119,12 @@
 
     <div class="case flip" id="plan">
       <div class="case-text">
-        <h3>Approve the plan, then commit, in the browser</h3>
-        <p>Nothing in this loop needs a terminal.</p>
+        <h3>Approve a plan and commit from the Console</h3>
+        <p>Use the conversation and commit graph panes to review the plan and the changes.</p>
         <ol class="case-steps">
-          <li>Started in plan mode, the agent proposes a plan first. Approve it in place, write comments on it, or have another session review it.</li>
-          <li>It gets to work. The working copy's changes sit right beside the chat.</li>
-          <li>Stage and commit yourself from the commit graph view: real git, per working copy.</li>
+          <li>Start in Plan mode. You can approve the proposed plan, comment on it or launch another session to review it.</li>
+          <li>After approval, the agent starts work. Open the working copy’s changes beside the conversation to review them.</li>
+          <li>Use the commit graph for that working copy to stage and commit the changes.</li>
         </ol>
         <p class="more"><a href="/docs/user/sessions/reply/">Answering a running agent in the guide →</a></p>
       </div>
@@ -133,14 +133,14 @@
 
     <div class="case" id="move">
       <div class="case-text">
-        <h3>When a limit stops the work, move it to another agent</h3>
-        <p>A session that hits its usage limit does not have to wait for the reset.</p>
+        <h3>Move a session after a usage limit</h3>
+        <p>If another agent kind is available, you can continue in the same working copy before the usage limit resets.</p>
         <ol class="case-steps">
-          <li>A band above the chat offers the move, with the agents that still have quota first. “Move to another agent…” is in the session menu too.</li>
-          <li>Pick the agent. The dialog lists what goes along: uncommitted changes, commits not yet pushed, and follow-ups not yet sent.</li>
-          <li>The new session starts in the same working copy and reads a handover file of the conversation first. No AI writes a summary, and the original session stops.</li>
+          <li>Open the move dialog from the banner above the chat or select “Move to another agent…” in the session menu. The banner lists agents with available quota first.</li>
+          <li>Select the target agent and check the working copy status and unsent instructions shown in the dialog.</li>
+          <li>The new session starts in the same working copy and reads the conversation from a handover file. The original session stops.</li>
         </ol>
-        <p class="note">Claude Code, Codex, OpenCode, Copilot, Antigravity, Muse Code and Kiro can take a moved session. A session that is working, or waits on a question or a plan, has to finish or be answered first.</p>
+        <p class="note">Targets include Claude Code, Codex, OpenCode, GitHub Copilot, Antigravity, Muse Code and Kiro. Finish or stop the current turn and resolve any question, plan or permission card before moving.</p>
         <p class="more"><a href="/docs/user/sessions/handoff/#move-to-another-agent">Moving a session, in the guide →</a></p>
       </div>
       <figure class="shot"><a href="/assets/img/move-en.webp" data-lightbox><img src="/assets/img/move-en.webp" width="3000" height="2000" loading="lazy" decoding="async" alt="The move dialog: Codex and OpenCode as targets, the reasons the other agents are not offered, the uncommitted changes and the commit that go along, and one queued instruction"></a></figure>
@@ -148,14 +148,14 @@
 
     <div class="case flip" id="memory-walk">
       <div class="case-text">
-        <h3>One memory, every agent <span class="flag flag-off">Off by default</span></h3>
-        <p>What one session learns, the next session of any kind already knows.</p>
+        <h3>Share memory across agent kinds <span class="flag flag-off">Off by default</span></h3>
+        <p>A session can retrieve project notes saved by a different agent kind.</p>
         <ol class="case-steps">
-          <li>Turn on Agent memory in Settings. Sessions of every kind get the memory tools, and Claude Code's own memory can be imported.</li>
-          <li>A Claude Code session saves how to run the checkout tests. The next morning a Codex session reads it before it starts.</li>
-          <li>Every memory shows who wrote it and from which session. Pin, edit or forget it, or revert a change, from the Console.</li>
+          <li>Enable Agent memory in Settings to give agent sessions access to memory tools. You can also import Claude Code’s own memory.</li>
+          <li>In this example, Claude Code saves how to run the checkout tests and a later Codex session reads the note before starting work.</li>
+          <li>The Console records which agent and session wrote each memory. You can pin or edit a memory, mark it as forgotten, or revert a change.</li>
         </ol>
-        <p class="note">Memory tidy-up, where a model suggests fixes to memories, is a separate switch, also off by default. Your own Claude Code or Claude Desktop can use the memory through <code>/mcp</code>, and claude.ai through the memory-only <code>/mcp/memory</code>.</p>
+        <p class="note">Memory tidy-up is a separate setting and defaults to off. With external access configured, Claude Code and Claude Desktop can use <code>/mcp</code>. claude.ai can use the memory-only <code>/mcp/memory</code> endpoint.</p>
         <p class="more"><a href="/docs/user/memory/overview/">Agent memory, in the guide →</a></p>
       </div>
       <figure class="shot"><a href="/assets/img/memory-en.webp" data-lightbox><img src="/assets/img/memory-en.webp" width="3000" height="2000" loading="lazy" decoding="async" alt="Settings, Agent memory: memories written by Claude Code, Codex and Copilot sessions and by the member, one pinned memory opened"></a></figure>
@@ -164,13 +164,13 @@
     <div class="case phone" id="phone">
       <div class="case-text">
         <h3>Answer from your phone</h3>
-        <p>Away from the desk, the Console runs in your phone's browser.</p>
+        <p>Use the Console in a mobile browser to check session progress and answer prompts.</p>
         <ol class="case-steps">
-          <li>The sessions overview shows which session is waiting on you.</li>
-          <li>Open it and answer the question on its card, as you would at a desk.</li>
-          <li>It carries on where it stopped, and the list shows it done.</li>
+          <li>Open the sessions overview and find the session waiting for a response.</li>
+          <li>Open the session and respond on its question card.</li>
+          <li>The session resumes. Check the list for its completion status.</li>
         </ol>
-        <p class="note">Or answer in the session's Slack or Discord thread, once the chat bridge is connected and “Reply to steer (two-way)” is on (it is off by default).</p>
+        <p class="note">To reply from a session’s Slack or Discord notification thread, connect the chat bridge and enable “Reply to steer (two-way)”. It defaults to off.</p>
         <p class="more"><a href="/docs/user/start/phone/">Using it on a phone, in the guide →</a></p>
       </div>
       <figure class="shot"><a href="/assets/img/demo-phone-en.webp" data-lightbox><img src="/assets/img/demo-phone-en.webp" width="780" height="1840" loading="lazy" decoding="async" alt="Recording on a phone: the sessions overview shows a session asking a question; it is answered on the card and the session finishes"></a></figure>
@@ -184,8 +184,8 @@
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">Catalogue</p>
-      <h2 id="catalogue-h">What it can do</h2>
-      <p>Grouped by area. Every card links to the user guide, which is the authority on details and limits.</p>
+      <h2 id="catalogue-h">Feature catalogue</h2>
+      <p>Follow each card’s link for setup, compatibility and limits.</p>
     </div>
     <nav aria-label="Areas">
       <ul class="jump">
@@ -195,13 +195,13 @@
         <li><a href="#files">Reading and editing files</a></li>
         <li><a href="#intake">Where work comes in</a></li>
         <li><a href="#git">Git, in the Console</a></li>
-        <li><a href="#devenv">A development environment around the agent</a></li>
+        <li><a href="#devenv">Workspace development tools</a></li>
         <li><a href="#chat">Chat and assistants</a></li>
         <li><a href="#ops">Operations and SRE</a></li>
         <li><a href="#mcp">MCP</a></li>
-        <li><a href="#engines">Image generation and your own engines</a></li>
+        <li><a href="#engines">Image generation and model engines</a></li>
         <li><a href="#hands">Keyboard, phone and voice</a></li>
-        <li><a href="#governance">Governance and administration</a></li>
+        <li><a href="#governance">Administration and access controls</a></li>
         <li><a href="#usage">Usage and cost</a></li>
       </ul>
     </nav>
@@ -210,14 +210,14 @@
       <div class="cat-head cat-top">
         <div>
           <h3>Sessions working together</h3>
-          <p>A session can start other sessions and message them; the Fleet Operator starts and steers sessions for you.</p>
+          <p>Delegate tasks to child sessions, exchange messages between sessions, or direct work through the Fleet Operator.</p>
         </div>
         <figure class="shot"><a href="/assets/img/fleetgraph-en.webp" data-lightbox><img src="/assets/img/fleetgraph-en.webp" width="3200" height="1240" loading="lazy" decoding="async" alt="Fleet graph: one lane per session on a time axis, children under their parent, arrows for what passed between sessions"></a></figure>
       </div>
       <ul class="cards">
         <li>
           <h4>Child sessions <span class="flag flag-off">Off by default</span></h4>
-          <p>A session starts up to <b class="num">3</b> children at once by default (<b class="num">1–10</b>), of any of the <b class="num">9</b> agent kinds, each in a new worktree. One level deep: children cannot start their own. Each is asked to report back once.</p>
+          <p>A parent session can run <b class="num">3</b> active children by default (<b class="num">1–10</b>), using any of the <b class="num">9</b> agent kinds. Each child can start in a new worktree and is asked to send one report when done. Only the parent can start children.</p>
           <p class="guide"><a href="/docs/user/fleet/child-sessions/">In the guide →</a></p>
         </li>
         <li>
@@ -231,8 +231,8 @@
           <p class="guide"><a href="/docs/user/fleet/graph/">In the guide →</a></p>
         </li>
         <li>
-          <h4>A second opinion on the plan</h4>
-          <p>From a plan waiting for approval, “Review in another session” lets you pick a different agent and model to review it.</p>
+          <h4>Review a plan in another session</h4>
+          <p>Select “Review in another session” on a plan awaiting approval, then choose the reviewer’s agent and model.</p>
           <p class="guide"><a href="/docs/user/sessions/plans/#have-another-session-review-it">In the guide →</a></p>
         </li>
         <li>
@@ -242,13 +242,13 @@
         </li>
         <li>
           <h4>Session reports and Auto-pilot</h4>
-          <p>A session the operator instructed reports back when it goes idle, stops at a question or a plan, or exits abnormally. The operator replies on its own, up to <b class="num">10</b> times in a row without you by default (<b class="num">50</b> at most). “Auto-pilot”, off by default, also answers questions with the session's recommendation and takes plans through review to approval.</p>
+          <p>A session reports back after a Fleet Operator instruction when it reaches a stopping point. Automatic replies default to <b class="num">10</b> in a row (at most <b class="num">50</b>). “Auto-pilot” is off by default. It can act on clear recommendations and send plans for review. Destructive or irreversible actions require your decision.</p>
           <p class="guide"><a href="/docs/user/fleet/operator/#receive-reports">In the guide →</a></p>
         </li>
         <li>
           <h4>Watches</h4>
           <p>A session can watch a PR's CI, reviews and merge, a GitHub Actions or Bitbucket Pipelines run, a GitHub release or tag, another session going idle, or a timer, and is told when it changes. Its live watches are listed above the message box. With “Tell sessions about their PR's feedback” on (off by default), CI failures and requested changes reach the PR's session, starting it if it is stopped.</p>
-          <p class="guide"><a href="/docs/user/fleet/pr-feedback/#a-session-watches-a-pull-request-itself">In the guide →</a></p>
+          <p class="guide"><a href="/docs/user/fleet/pr-feedback/#pr-watches-from-sessions">In the guide →</a></p>
         </li>
         <li>
           <h4>Handoff</h4>
@@ -267,7 +267,7 @@
       <div class="cat-head">
         <div>
           <h3>Agent memory</h3>
-          <p>One memory that every agent kind shares, and the snapshots of what each CLI remembers on its own.</p>
+          <p>Share project and personal notes across agent kinds and manage snapshots of agent-specific memory.</p>
         </div>
       </div>
       <ul class="cards">
@@ -277,12 +277,12 @@
           <p class="guide"><a href="/docs/user/memory/overview/">In the guide →</a></p>
         </li>
         <li>
-          <h4>A view of its own</h4>
+          <h4>Memory view</h4>
           <p>The Memory view on the activity bar lists your memories by scope, with search, scope and type filters and the tidy-up's pending suggestions. Each memory opens in a pane of its own, like a file, where you read, edit, pin or forget it.</p>
           <p class="guide"><a href="/docs/user/memory/overview/#open-the-memory-view">In the guide →</a></p>
         </li>
         <li>
-          <h4>Every change, and its author</h4>
+          <h4>Memory history and authorship</h4>
           <p>The Console lists each change with the agent and session that made it. Edit, pin or forget a memory, bring a forgotten one back, purge its past revisions, or revert a change. The list pages back to the very first change.</p>
           <p class="guide"><a href="/docs/user/memory/changes/">In the guide →</a></p>
         </li>
@@ -318,7 +318,7 @@
       <div class="cat-head cat-top">
         <div>
           <h3>Working with teammates</h3>
-          <p>Requests, sessions and limits that pass between members of a tenant.</p>
+          <p>Send requests and share sessions or quota status with members of your tenant.</p>
         </div>
         <figure class="shot"><a href="/assets/img/inbox-en.webp" data-lightbox><img src="/assets/img/inbox-en.webp" width="3000" height="2000" loading="lazy" decoding="async" alt="The inbox: a request waiting for someone, a request this member took with the session started from it, and a direct message"></a></figure>
       </div>
@@ -345,7 +345,7 @@
       <div class="cat-head cat-top">
         <div>
           <h3>Reading and editing files</h3>
-          <p>The file viewer opens what agents write and what your team keeps, without leaving the Console.</p>
+          <p>View files from your working copy in the Console, and edit supported files there.</p>
         </div>
         <figure class="shot"><a href="/assets/img/files-en.webp" data-lightbox><img src="/assets/img/files-en.webp" width="3600" height="2000" loading="lazy" decoding="async" alt="Two file panes: a Markdown document with its front matter and a Mermaid sequence diagram, beside a draw.io architecture diagram"></a></figure>
       </div>
@@ -412,35 +412,35 @@
       <div class="cat-head cat-top">
         <div>
           <h3>Where work comes in</h3>
-          <p>Tickets, pull requests, notes to self and schedules can each start a session.</p>
+          <p>Start a session from a work item, a memo or a schedule.</p>
         </div>
         <figure class="shot"><a href="/assets/img/workitems-en.webp" data-lightbox><img src="/assets/img/workitems-en.webp" width="3200" height="2000" loading="lazy" decoding="async" alt="The issue tracker with CI and conflict marks on pull-request rows, and a pull request&#x27;s details with a Start review button"></a></figure>
       </div>
       <ul class="cards">
         <li>
-          <h4>One inbox for three trackers</h4>
-          <p>GitHub issues and pull requests, Jira issues and Bitbucket pull requests in one list, refreshed about every <b class="num">5</b> minutes. A row with new activity gets a dot and a bold title, and GitHub and Bitbucket rows show their comment count.</p>
+          <h4>Saved queries in the Issue tracker</h4>
+          <p>List GitHub issues and pull requests, Jira issues and Bitbucket pull requests. While the workspace is running, the list refreshes about every <b class="num">5</b> minutes. GitHub and Bitbucket rows show comment counts.</p>
           <p class="guide"><a href="/docs/user/sessions/from-issues/#read-the-list">In the guide →</a></p>
         </li>
         <li>
-          <h4>CI and conflicts at a glance</h4>
-          <p>Open GitHub pull requests carry CI and conflict marks in the list; a pull request's details show CI, conflicts, reviews and diff size. Opening the details also refreshes the row in the list, the session list and any watch on it.</p>
+          <h4>CI and conflict status</h4>
+          <p>The list shows the latest known CI and conflict status for open GitHub and Bitbucket pull requests. Opening the details fetches fresh status and shows reviews and diff size.</p>
           <p class="guide"><a href="/docs/user/sessions/from-issues/#opening-a-pull-request">In the guide →</a></p>
         </li>
         <li>
           <h4>Merge from the details</h4>
-          <p>A GitHub pull request that GitHub says can be merged gets a Merge button, with a confirmation naming base ← head and the method. Bitbucket pull requests have none.</p>
-          <p class="guide"><a href="/docs/user/sessions/from-issues/#opening-a-pull-request">In the guide →</a></p>
+          <p>Eligible GitHub and Bitbucket pull requests have a “Merge” button. The confirmation dialog shows the base and head branches and the available merge methods.</p>
+          <p class="guide"><a href="/docs/user/sessions/from-issues/#merge">In the guide →</a></p>
         </li>
         <li>
           <h4>Branch named for the ticket</h4>
           <p>Starting from an issue fills in the branch name and its base from your naming rules.</p>
-          <p class="guide"><a href="/docs/user/sessions/from-issues/#start-a-session-from-a-row">In the guide →</a></p>
+          <p class="guide"><a href="/docs/user/sessions/from-issues/#branch-names">In the guide →</a></p>
         </li>
         <li>
           <h4>Review from a pull request</h4>
-          <p>“Start review” checks out the pull request's own head branch in a new worktree.</p>
-          <p class="guide"><a href="/docs/user/sessions/from-issues/#opening-a-pull-request">In the guide →</a></p>
+          <p>Select “Start review” to launch a review session on the pull request’s head branch. An existing worktree for the branch is preselected when available.</p>
+          <p class="guide"><a href="/docs/user/sessions/from-issues/#start-a-review">In the guide →</a></p>
         </li>
         <li>
           <h4>Memo queue</h4>
@@ -453,17 +453,17 @@
           <p class="guide"><a href="/docs/user/chat/memo-auto-run/">In the guide →</a></p>
         </li>
         <li>
-          <h4>Every run in one view</h4>
+          <h4>Auto-run view</h4>
           <p>The Auto-run view lists the runs by category, with the work item, the pull request and its state, and the sessions each run started, such as reviewers. Stop a run's sessions or delete its worktree from its row, and clear finished runs at once. A run waiting on a usage limit shows its status here. If you move it to another agent, it keeps its slot until the replacement finishes. Each member has a limit on open runs (4 by default, set by an administrator), and the view shows yours against it.</p>
           <p class="guide"><a href="/docs/user/chat/memo-auto-run/#see-the-runs">In the guide →</a></p>
         </li>
         <li>
-          <h4>In order, one part per run</h4>
+          <h4>Memo dependencies and follow-ups</h4>
           <p>A memo can wait until the memos it builds on have run and their pull requests are merged. Approving a memo also covers the follow-ups its run adds, up to <b class="num">4</b> by default, so a big task lands one pull request per run. A run that cannot do the work yet hands its memo back for later.</p>
           <p class="guide"><a href="/docs/user/chat/memo-auto-run/#make-a-memo-wait-for-another">In the guide →</a></p>
         </li>
         <li>
-          <h4>Each memo its own way</h4>
+          <h4>Per-memo launch settings</h4>
           <p>A memo can name the agent, model and effort its run uses instead of the category’s, and a time before which it does not start. A repository can carry its queue settings in <code>.agent-fleet/autorun.yaml</code>, which you compare and approve field by field. “Run next” puts a waiting memo ahead of the older ones.</p>
           <p class="guide"><a href="/docs/user/chat/memo-auto-run/#run-a-memo-with-its-own-agent-model-or-effort">In the guide →</a></p>
         </li>
@@ -479,7 +479,7 @@
       <div class="cat-head cat-top">
         <div>
           <h3>Git, in the Console</h3>
-          <p>Real git per working copy and worktree, with the housekeeping that parallel work needs.</p>
+          <p>Inspect and manage repositories and worktrees in the Console.</p>
         </div>
         <figure class="shot"><a href="/assets/img/scm-en.webp" data-lightbox><img src="/assets/img/scm-en.webp" width="3800" height="1800" loading="lazy" decoding="async" alt="Split panes: the commit graph with branch lanes on the left, the selected commit&#x27;s diff on the right"></a></figure>
       </div>
@@ -497,7 +497,7 @@
         <li>
           <h4>Restore from the trash</h4>
           <p>Deleting a worktree keeps its commit, branch and uncommitted changes. Restoring puts it back at the same path, sessions included.</p>
-          <p class="guide"><a href="/docs/user/sessions/cleanup/#tidy-up-in-bulk-cleanup">In the guide →</a></p>
+          <p class="guide"><a href="/docs/user/sessions/cleanup/#restore-from-the-trash">In the guide →</a></p>
         </li>
         <li>
           <h4>Archive a worktree's stopped sessions</h4>
@@ -530,8 +530,8 @@
     <div class="cat" id="devenv">
       <div class="cat-head">
         <div>
-          <h3>A development environment around the agent</h3>
-          <p>Databases, a browser and previews inside the workspace, with no Docker required.</p>
+          <h3>Workspace development tools</h3>
+          <p>Use databases, a browser and application previews inside the workspace.</p>
         </div>
       </div>
       <ul class="cards">
@@ -542,7 +542,7 @@
         </li>
         <li>
           <h4>Browser pane</h4>
-          <p>Your dev server in a real browser inside the Console, with HMR, WebSockets and cookies working. <b class="num">2</b> per workspace, on desktop, tablet and phone. It is not available on ECS Fargate or the GKE preview.</p>
+          <p>Open your dev server inside the Console with support for HMR, WebSockets and cookies. Up to <b class="num">2</b> browser panes per workspace, on desktop, tablet and phone. Workspaces on ECS Fargate or Kubernetes (preview) lack browser support.</p>
           <p class="guide"><a href="/docs/user/preview/browser-pane/">In the guide →</a></p>
         </li>
         <li>
@@ -552,7 +552,7 @@
         </li>
         <li>
           <h4>Hand the browser to a person</h4>
-          <p>When an agent reaches a one-time code, it hands you the page. You type the code and press “Action complete”. This is not available on ECS Fargate or the GKE preview.</p>
+          <p>When an agent reaches a one-time code, it can hand you the page. Enter the code and select “Action complete”. Workspaces on ECS Fargate or Kubernetes (preview) lack browser support.</p>
           <p class="guide"><a href="/docs/user/preview/agent-browser/">In the guide →</a></p>
         </li>
         <li>
@@ -561,14 +561,14 @@
           <p class="guide"><a href="/docs/user/sessions/spaces/">In the guide →</a></p>
         </li>
         <li>
-          <h4>A real terminal</h4>
+          <h4>Terminal sessions</h4>
           <p>A plain shell, or an agent started as Terminal (CLI), can be attached as a live PTY, with a control-key row on phones. Managed sessions show the chat only. The Terminals view lists your shells by place and your SSM sessions by machine, as cards with the command, folder or SSM profile and when each was last used; Duplicate opens another shell in the same place.</p>
           <p class="guide"><a href="/docs/user/files/terminal/">In the guide →</a></p>
         </li>
         <li>
-          <h4>CLIs already signed in</h4>
-          <p><code>gh</code>, <code>jira</code> and <code>bkt</code> in every session sign in through your connections, so agents work with GitHub, Jira and Bitbucket without a token in the shell. The <code>jira</code> wrapper retries reads on a flaky network, edits and deletes comments, and handles attachments. With Jira connected, <code>confluence</code> works through the same connection.</p>
-          <p class="guide"><a href="/docs/ref/cli/#clis-that-are-already-signed-in">In the guide →</a></p>
+          <h4>CLI authentication</h4>
+          <p>After you connect the service in Settings, <code>gh</code>, <code>jira</code> and <code>bkt</code> use that connection in the workspace. The Jira wrapper retries supported reads and can manage comments and attachments. <code>confluence</code> uses the same Atlassian connection with the required scopes.</p>
+          <p class="guide"><a href="/docs/ref/cli/#cli-authentication">In the guide →</a></p>
         </li>
         <li>
           <h4>Sign in with Google on a preview URL</h4>
@@ -587,7 +587,7 @@
       <div class="cat-head cat-top">
         <div>
           <h3>Chat and assistants</h3>
-          <p>Assistants you shape yourself, and help reading and answering the agents.</p>
+          <p>Configure custom assistants and use the Console to read, translate and reply to agent messages.</p>
         </div>
         <figure class="shot"><a href="/assets/img/mirror-en.webp" data-lightbox><img src="/assets/img/mirror-en.webp" width="2560" height="1800" loading="lazy" decoding="async" alt="Chat mirror: the agent&#x27;s question rendered as an answerable card with the options it offered"></a></figure>
       </div>
@@ -609,7 +609,7 @@
         </li>
         <li>
           <h4>A work plan that survives compaction</h4>
-          <p>Compact a long assistant chat (it happens automatically above <b class="num">90%</b>) and the work plan is carried over word for word.</p>
+          <p>The work plan carries over verbatim when you compact the conversation. Automatic compaction can be triggered by a message sent above <b class="num">90%</b> context usage or by the configured token threshold.</p>
           <p class="guide"><a href="/docs/user/chat/assistant/#put-what-must-not-be-forgotten-in-the-work-plan">In the guide →</a></p>
         </li>
         <li>
@@ -623,9 +623,9 @@
           <p class="guide"><a href="/docs/user/chat/assistant/#switch-the-agent-mid-conversation">In the guide →</a></p>
         </li>
         <li>
-          <h4>Past a usage limit</h4>
-          <p>A chat turn that fails on a usage or rate limit before it shows anything is re-run once on the next usable agent in your priority list, with a notice. The conversation keeps its agent.</p>
-          <p class="guide"><a href="/docs/user/chat/assistant/#switch-the-agent-mid-conversation">In the guide →</a></p>
+          <h4>Retry an assistant turn after a limit</h4>
+          <p>If an assistant hits a usage or rate limit before streaming output, the next available agent in your priority list can answer that turn. The conversation retains its assigned agent.</p>
+          <p class="guide"><a href="/docs/user/chat/assistant/#a-different-agent-answered">In the guide →</a></p>
         </li>
         <li>
           <h4>Slack and Discord <span class="flag flag-off">Off by default</span></h4>
@@ -633,7 +633,7 @@
           <p class="guide"><a href="/docs/user/integrations/chat-bridge/">In the guide →</a></p>
         </li>
         <li>
-          <h4>Hold follow-ups while a turn runs</h4>
+          <h4>Queue follow-ups during a turn</h4>
           <p>Queue follow-ups instead of sending them at once. They go out one turn at a time when the agent finishes, and you can edit, reorder or send one right away.</p>
           <p class="guide"><a href="/docs/user/sessions/queue/#hold-follow-ups-in-the-waiting-list">In the guide →</a></p>
         </li>
@@ -649,7 +649,7 @@
       <div class="cat-head">
         <div>
           <h3>Operations and SRE</h3>
-          <p>Read your monitoring from a chat, and run AWS and Google Cloud commands as yourself.</p>
+          <p>Inspect monitoring data in chat and run AWS or Google Cloud commands with your profile.</p>
         </div>
       </div>
       <ul class="cards">
@@ -685,7 +685,7 @@
       <div class="cat-head">
         <div>
           <h3>MCP</h3>
-          <p>Bring your own tools to the agents, and drive Agent Fleet from outside.</p>
+          <p>Connect MCP servers to sessions or connect an external agent to your workspace.</p>
         </div>
       </div>
       <ul class="cards">
@@ -711,7 +711,7 @@
         </li>
         <li>
           <h4>Confirm an MCP call on a card</h4>
-          <p>When a distributed OAuth server asks to confirm a tool call, you answer on a card in the session, with the arguments laid out as a table. Works with Claude Code and OpenCode; in other agents such a call ends at once with an error.</p>
+          <p>A tenant administrator can enable confirmation cards for a distributed OAuth server. Claude Code and OpenCode display the tool arguments and fixed choices on the card. Calls requiring free-text input or confirmation from other agents fail.</p>
           <p class="guide"><a href="/docs/user/integrations/mcp-servers/#answer-an-mcp-confirmation-card">In the guide →</a></p>
         </li>
         <li>
@@ -730,8 +730,8 @@
     <div class="cat" id="engines">
       <div class="cat-head cat-top">
         <div>
-          <h3>Image generation and your own engines</h3>
-          <p>Generate pictures on an engine an administrator set up, or through your own Codex or Antigravity sign-in, and run open models inside the deployment.</p>
+          <h3>Image generation and model engines</h3>
+          <p>Generate images through a configured engine or a supported sign-in. Run open models inside the deployment.</p>
         </div>
         <figure class="shot"><a href="/assets/img/imagegen-en.webp" data-lightbox><img src="/assets/img/imagegen-en.webp" width="3600" height="2000" loading="lazy" decoding="async" alt="Image generation studio: an agent chat that refines the draft prompt, the draft with its settings, the job queue and the generated pictures"></a></figure>
       </div>
@@ -747,7 +747,7 @@
           <p class="guide"><a href="/docs/operate/engines/gpu/">In the guide →</a></p>
         </li>
         <li>
-          <h4>A GPU only when it is needed <span class="flag flag-aws">AWS only</span></h4>
+          <h4>On-demand GPU instances <span class="flag flag-aws">AWS only</span></h4>
           <p>On <code>ecs-ec2</code>, a GPU instance starts when a job asks for it and stops once it idles. The first image job waits about <b class="num">3</b> minutes, and a chat engine about <b class="num">9</b>.</p>
           <p class="guide"><a href="/docs/operate/engines/gpu/">In the guide →</a></p>
         </li>
@@ -768,7 +768,7 @@
       <div class="cat-head cat-top">
         <div>
           <h3>Keyboard, phone and voice</h3>
-          <p>Move through the fleet without the mouse, from a phone, or by ear.</p>
+          <p>Use keyboard shortcuts, mobile controls and read-aloud in the Console.</p>
         </div>
         <figure class="shot"><a href="/assets/img/split-en.webp" data-lightbox><img src="/assets/img/split-en.webp" width="3200" height="1960" loading="lazy" decoding="async" alt="Three panes: the chat mirror, a live terminal attached to a shell session, and the repository&#x27;s working-tree changes with a commit box"></a></figure>
       </div>
@@ -781,17 +781,17 @@
         <li>
           <h4>Leader key</h4>
           <p><kbd>Ctrl/⌘ K</kbd> opens a command menu of short key sequences.</p>
-          <p class="guide"><a href="/docs/user/start/shortcuts/#change-the-keys">In the guide →</a></p>
+          <p class="guide"><a href="/docs/user/start/shortcuts/#act-with-the-leader-key">In the guide →</a></p>
         </li>
         <li>
           <h4>Next thing that needs you</h4>
           <p><kbd>Alt U</kbd> jumps to the next session waiting on your answer, then to unread notifications.</p>
-          <p class="guide"><a href="/docs/user/start/shortcuts/">In the guide →</a></p>
+          <p class="guide"><a href="/docs/user/start/shortcuts/#one-press-actions-with-alt">In the guide →</a></p>
         </li>
         <li>
           <h4>Active view</h4>
-          <p>The left pane shows running sessions, stops from the last 24 hours, and stopped sessions that still need your attention. Cards are grouped by repository and space, with child sessions folded under their parent; each auto-run category has its own folded heading. Any view’s icon on the activity bar can be turned off.</p>
-          <p class="guide"><a href="/docs/user/fleet/overview/#in-the-left-pane-the-active-view">In the guide →</a></p>
+          <p>Select “Active” to see running sessions, sessions stopped in the past 24 hours, and stopped sessions awaiting your response. Sessions are grouped by repository or space, with separate groups for auto-run and schedules.</p>
+          <p class="guide"><a href="/docs/user/fleet/overview/#active-view-in-the-left-pane">In the guide →</a></p>
         </li>
         <li>
           <h4>Panes</h4>
@@ -819,8 +819,8 @@
     <div class="cat" id="governance">
       <div class="cat-head">
         <div>
-          <h3>Governance and administration</h3>
-          <p>Rules that reach every agent, and controls an administrator can hold.</p>
+          <h3>Administration and access controls</h3>
+          <p>Configure agent instructions, tenant policies, access and resource limits.</p>
         </div>
       </div>
       <ul class="cards">
@@ -830,14 +830,14 @@
           <p class="guide"><a href="/docs/user/agents/instructions/">In the guide →</a></p>
         </li>
         <li>
-          <h4>Know when a new release is out</h4>
+          <h4>New release notifications</h4>
           <p>On Compose, ECS and Kubernetes the deployment administrator gets a Console notice when a newer release is published, with its notes and the upgrade steps. It can be switched off, for a closed network.</p>
-          <p class="guide"><a href="/docs/operate/run/upgrade/#know-when-a-new-release-is-out">In the guide →</a></p>
+          <p class="guide"><a href="/docs/operate/run/upgrade/#new-release-notifications">In the guide →</a></p>
         </li>
         <li>
           <h4>Your agents’ skills, read-only</h4>
           <p>Which skill folders each CLI reads, which copy wins when two share a name, and what each file says: personal skills in Settings › Skills, a repository’s from its row menu.</p>
-          <p class="guide"><a href="/docs/user/agents/bring-claude-setup/#check-your-skills">In the guide →</a></p>
+          <p class="guide"><a href="/docs/user/agents/bring-claude-setup/#inspect-skills">In the guide →</a></p>
         </li>
         <li>
           <h4>Member defaults</h4>
@@ -857,7 +857,7 @@
         <li>
           <h4>Audit log</h4>
           <p>Changes are recorded; terminal input and output are not stored.</p>
-          <p class="guide"><a href="/docs/admin/audit/#what-is-recorded">In the guide →</a></p>
+          <p class="guide"><a href="/docs/admin/audit/#recorded-actions">In the guide →</a></p>
         </li>
         <li>
           <h4>Per-member limits</h4>
@@ -885,9 +885,9 @@
           <p class="guide"><a href="/docs/admin/access/signin-methods/">In the guide →</a></p>
         </li>
         <li>
-          <h4>A member roster that flags trouble</h4>
+          <h4>Member roster</h4>
           <p>Tenant administrators see members as cards with their state, home disk, sessions and last activity, and can filter for those who need attention, such as a home that is nearly full.</p>
-          <p class="guide"><a href="/docs/admin/members/roster/#read-a-card">In the guide →</a></p>
+          <p class="guide"><a href="/docs/admin/members/roster/#card-fields">In the guide →</a></p>
         </li>
       </ul>
     </div>
@@ -896,7 +896,7 @@
       <div class="cat-head cat-top">
         <div>
           <h3>Usage and cost</h3>
-          <p>Know what the fleet uses before the bill, or the limit, tells you.</p>
+          <p>Review model usage, quota, running time and workspace costs.</p>
         </div>
         <figure class="shot"><a href="/assets/img/usage-en.webp" data-lightbox><img src="/assets/img/usage-en.webp" width="3000" height="2000" loading="lazy" decoding="async" alt="Settings, Agent usage: a stacked per-feature token chart over 30 days, KPI tiles, and breakdowns by feature, agent and model"></a></figure>
       </div>
@@ -904,17 +904,17 @@
         <li>
           <h4>Tokens by feature, agent and model</h4>
           <p>Over <b class="num">24 hours</b>, <b class="num">7</b> or <b class="num">30 days</b>. Calls that report no tokens count as unmeasured, never as free.</p>
-          <p class="guide"><a href="/docs/user/agents/usage/#see-what-your-tokens-went-on">In the guide →</a></p>
+          <p class="guide"><a href="/docs/user/agents/usage/#token-usage-breakdown">In the guide →</a></p>
         </li>
         <li>
           <h4>API-equivalent cost</h4>
           <p>Tokens priced at the published API list price. It is an estimate, not what a flat subscription bills you.</p>
-          <p class="guide"><a href="/docs/user/agents/usage/#see-what-your-tokens-went-on">In the guide →</a></p>
+          <p class="guide"><a href="/docs/user/agents/usage/#api-equivalent-cost">In the guide →</a></p>
         </li>
         <li>
           <h4>Plan limits on the top bar</h4>
           <p>How much of each plan's limit is used, for Claude, Codex, Copilot, Antigravity and Muse Code.</p>
-          <p class="guide"><a href="/docs/user/agents/usage/#see-what-is-left-of-your-allowance">In the guide →</a></p>
+          <p class="guide"><a href="/docs/user/agents/usage/#remaining-quota">In the guide →</a></p>
         </li>
         <li>
           <h4>Limit history</h4>
@@ -923,8 +923,8 @@
         </li>
         <li>
           <h4>Resume after a limit</h4>
-          <p>A turn cut short by a usage limit picks up again once the limit resets. This works for Claude, Muse Code, and Codex when Managed; any other session can move to an agent that still has quota. On a Claude subscription you choose who resumes: Agent Fleet (the workspace can stop while it waits), Claude Code itself, or nobody.</p>
-          <p class="guide"><a href="/docs/ref/agents/#states-shown-in-the-mirror">In the guide →</a></p>
+          <p>Claude Code, Managed Codex, Terminal (CLI) Antigravity and Muse Code support automatic resume after a usage limit resets. Antigravity requires automatic resume to be enabled and a known reset time. For a Claude subscription, choose whether Agent Fleet or Claude Code resumes the session, or disable resume.</p>
+          <p class="guide"><a href="/docs/ref/agents/#usage-limits-and-background-work">In the guide →</a></p>
         </li>
         <li>
           <h4>Cloud cost per workspace <span class="flag flag-aws">AWS only</span></h4>
@@ -972,8 +972,8 @@
         <a href="https://github.com/k-k1/agent-fleet">Source</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">Releases</a>
         <a href="/docs/">Documentation</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.54.0/SECURITY.md">Security policy</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.54.0/LICENSE">License (Apache-2.0)</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.55.0/SECURITY.md">Security policy</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.55.0/LICENSE">License (Apache-2.0)</a>
         <a href="/ja/features/" hreflang="ja" lang="ja">日本語</a>
       </nav>
     </div>

@@ -85,20 +85,26 @@ def _plain(md: str) -> str:
     return t.replace(open_, "").replace(close, "").strip()
 
 
-# A shelf title can introduce the Japanese description with は or では、.
-SUBJECT = {"ja": re.compile(r"\A\*\*[^*]*\]\([^)]*\)[^*]*\*\* ?(?:では、|は)"),
-           "en": re.compile(r"\A\*\*[^*]*\]\([^)]*\)[^*]*\*\* [a-z]+ ")}
+# A shelf title can introduce the Japanese description with は or では, with an optional comma.
+# The guide has used both bold links and links with bold text.
+BOLD_LINK = r"(?:\*\*[^*]*\]\([^)]*\)[^*]*\*\*|\[\*\*[^\]]+\*\*\]\([^)]*\))"
+SUBJECT = {"ja": re.compile(rf"\A{BOLD_LINK} ?(?:では|は)、?"),
+           "en": re.compile(rf"\A(?:The )?{BOLD_LINK} [a-z]+ ")}
 
 
 # The two sentences that become the hero's buttons keep only their link: the rest of the sentence has to be exactly
 # one of these, or the build fails, so no wording added around the link is lost. {link} is the link, any text and
 # target. 「端末を」 is the wording of releases up to v0.44.0.
 BUTTON_SENTENCES = {
-    "first-time": {"ja": ["はじめて使うなら {link} から読み始めてください。"],
-                   "en": ["If you are new, start with {link}."]},
+    "first-time": {"ja": ["はじめて使うなら {link} から読み始めてください。",
+                          "初めて利用する場合は、{link}から読み始めてください。"],
+                   "en": ["If you are new, start with {link}.",
+                          "If you are new to Agent Fleet, start with {link}."]},
     "no-terminal": {"ja": ["ターミナルを一度も開かずに使いたい方は、{link} が近道です。",
-                           "端末を一度も開かずに使いたい方は、{link} が近道です。"],
-                    "en": ["If you would rather never open a terminal, {link} is the short way round."]},
+                           "端末を一度も開かずに使いたい方は、{link} が近道です。",
+                           "ターミナルを使わずにチャットと閲覧機能だけで利用する場合は、{link}を参照してください。"],
+                    "en": ["If you would rather never open a terminal, {link} is the short way round.",
+                           "To use Agent Fleet through chat and file views without opening a terminal, see {link}."]},
 }
 
 
@@ -231,14 +237,12 @@ def landing(lang: str, title: str, body: str, labels: dict, try_it: str = "") ->
     pointer = [x for x in lead_sents if first[1] in x]
     if len(pointer) != 1 or not _is_button_sentence("first-time", lang, pointer[0]):
         fail(f"the first-time sentence {pointer!r} is not one of BUTTON_SENTENCES['first-time']")
-    # 「それ以外は、」/ "Otherwise," answers the pointer, which the tagline leaves to the button.
-    otherwise = {"ja": "それ以外は、", "en": "Otherwise, "}[lang]
-    if not lead_rest[0].startswith(otherwise):
-        fail(f"the lead's sentence after the first-time pointer does not start with {otherwise.strip()!r}")
-    rest0 = lead_rest[0][len(otherwise):]
-    lead_rest = [rest0[:1].upper() + rest0[1:], *lead_rest[1:]]
     if not lead_rest:
         fail("the lead paragraph has nothing besides the pointer to the first-time page")
+    # Older guides start the remaining sentence with a reference to the pointer, now a separate button.
+    otherwise = {"ja": "それ以外は、", "en": "Otherwise, "}[lang]
+    rest0 = lead_rest[0].removeprefix(otherwise)
+    lead_rest[0] = rest0[:1].upper() + rest0[1:]
 
     tail = [sep.join(other).strip()] if other else []
     tail += [sep.join(l.strip() for l in n.splitlines()) for n in notes]

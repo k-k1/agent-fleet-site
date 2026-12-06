@@ -53,8 +53,8 @@
 <section class="page-hero">
   <div class="wrap">
     <p class="kicker">機能</p>
-    <h1>エージェントのまわりのことを、<span class="nb">1 か所で</span></h1>
-    <p class="lead"><a href="/ja/">トップページ</a>では考え方を紹介しました。このページでは、具体的に何ができるかを紹介します。前半は使い方の例を 7 つ、後半は機能の一覧です。各機能には、数字があれば数字を添え、利用ガイドの該当ページへのリンクを付けました。</p>
+    <h1>Agent Fleet の機能</h1>
+    <p class="lead">Console でエージェントのセッションを実行・連携する方法を紹介します。機能一覧から、設定方法、対応エージェント、利用条件を説明する利用ガイドを参照できます。</p>
     <ul class="legend">
       <li><span class="flag flag-off">既定はオフ</span>使う前に設定でオンにする必要がある</li>
       <li><span class="flag flag-aws">AWS 版のみ</span>AWS 上の配備でだけ使える</li>
@@ -67,20 +67,20 @@
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">使い方の例</p>
-      <h2 id="walkthroughs-h">7 つの使い方</h2>
-      <p>デモ用のバックエンドにつないだ Console の録画と画面写真です。クリックすると拡大します。</p>
+      <h2 id="walkthroughs-h">Console の操作例</h2>
+      <p>デモ用バックエンドに接続した Console の画面と録画です。画像を選択すると拡大します。</p>
     </div>
 
     <div class="case" id="orchestrate">
       <div class="case-text">
         <h3>3 つのエージェントにレビューを分担させる <span class="flag flag-off">既定はオフ</span></h3>
-        <p>Claude のセッションが設計レビューを 3 つに分け、それぞれを別のエージェントに任せます。</p>
+        <p>Claude Code のセッションが設計レビューを 3 つに分けて委任します。</p>
         <ol class="case-steps">
-          <li>Claude の親が子セッションを 3 本起動します。データモデルとマイグレーションは Codex、API の互換性は Antigravity、UI への影響は Muse Code。</li>
-          <li>子はそれぞれ自分の worktree で作業し、終わったら親に 1 回報告するよう指示されています。</li>
-          <li>親が 3 本の報告をまとめます。フリート俯瞰図には 4 本のレーンが時間軸に並び、起動とメッセージが矢印で描かれます。</li>
+          <li>親セッションは、データモデルとマイグレーションのレビューを Codex、API の互換性を Antigravity、UI を Muse Code に委任します。</li>
+          <li>レビュー役は別々のワークツリーで起動し、完了時に親セッションへ 1 回報告するよう指示されます。</li>
+          <li>親セッションが報告をまとめます。フリート俯瞰図には 4 つのセッションが時間軸に並び、起動とメッセージが矢印で表示されます。</li>
         </ol>
-        <p class="note">「セッションからのセッション起動」と「セッション間メッセージ」は、どちらも既定はオフで、設定でオンにすると使えます。子の同時本数は既定 3 本（1〜10）です。</p>
+        <p class="note">「設定 › セッション」で「セッションからのセッション起動」を有効にします。親に報告を届けるには「セッション間メッセージ」も有効にします。どちらもデフォルトはオフです。親セッションごとの同時起動数はデフォルトで 3、1〜10 の範囲で変更できます。</p>
         <p class="more"><a href="/docs/ja/user/fleet/child-sessions/">利用ガイドの「子セッション」→</a></p>
       </div>
       <figure class="shot"><a href="/assets/img/demo-orchestrate-ja.webp" data-lightbox><img src="/assets/img/demo-orchestrate-ja.webp" width="1280" height="856" loading="lazy" decoding="async" alt="録画: Claude のセッションが Codex・Antigravity・Muse Code のレビュー役を別々の worktree で起動し、報告を受けてまとめる。フリート俯瞰図に 4 本のレーン"></a></figure>
@@ -88,14 +88,14 @@
 
     <div class="case flip" id="incident">
       <div class="case-text">
-        <h3>障害の調査から修正まで <span class="flag flag-exp">実験的</span></h3>
-        <p>2 つのアシスタントで役割を分けます。一方が監視データを調べ、もう一方が修正の作業を立ち上げます。</p>
+        <h3>インシデントを調査し、修正を始める <span class="flag flag-exp">実験的</span></h3>
+        <p>SRE アシスタントは監視データを調べます。フリート・オペレーターは修正用のセッションを起動できます。</p>
         <ol class="case-steps">
-          <li>SRE アシスタントに、PagerDuty で対応中のインシデントを聞きます。アシスタントはインシデントを読み、CloudWatch のメトリクスとログから原因を絞り込みます。</li>
-          <li>SRE アシスタントは読み取り専用で、何も変更できず、セッションも起動できません。そこで修正はフリート・オペレーターに頼みます。</li>
-          <li>フリート・オペレーターが新しい worktree で Codex のセッションを起動し、修正を任せます。セッションからの報告は、オペレーターとの同じ会話に届きます。</li>
+          <li>SRE アシスタントに対応中の PagerDuty インシデントを尋ねます。アシスタントはインシデントの詳細と CloudWatch のメトリクスやログから原因の候補を絞ります。</li>
+          <li>読み取り専用の調査結果を確認し、フリート・オペレーターに修正を依頼します。</li>
+          <li>フリート・オペレーターが新しいワークツリーで Codex を起動し、同じ会話で報告を受け取ります。</li>
         </ol>
-        <p class="note">アラートがチャットに自動で届く仕組みはなく、調べるときはこちらから聞きます。PagerDuty・Grafana・CloudWatch・AWS は「設定 › 運用・監視」で接続します。</p>
+        <p class="note">PagerDuty、Grafana、CloudWatch、AWS は「設定 › 運用・監視」で接続します。アラートは、必要なときに SRE アシスタントに尋ねて確認します。</p>
         <p class="more"><a href="/docs/ja/user/integrations/ops-monitoring/">利用ガイドの「運用ツール」→</a></p>
       </div>
       <figure class="shot"><a href="/assets/img/demo-sre-ja.webp" data-lightbox><img src="/assets/img/demo-sre-ja.webp" width="1280" height="856" loading="lazy" decoding="async" alt="録画: SRE アシスタントが PagerDuty のインシデントと CloudWatch を読んで修正案を出し、フリート・オペレーターが新しい worktree で Codex のセッションを起動する"></a></figure>
@@ -103,15 +103,15 @@
 
     <div class="case" id="tickets">
       <div class="case-text">
-        <h3>チケットから PR、そしてレビューまで</h3>
-        <p>左ペインの「課題管理」に、自分宛ての仕事が集まります。</p>
+        <h3>課題から作業を始め、プルリクエストをレビューする</h3>
+        <p>左ペインの「課題管理」には、保存済みクエリの項目が表示されます。</p>
         <ol class="case-steps">
-          <li>クエリを保存すると、GitHub の issue とプルリクエスト、Jira の課題、Bitbucket のプルリクエストが 1 つの一覧に並びます。</li>
-          <li>課題からセッションを起動すると、ブランチ名が命名規則に沿って自動で入り（例: <code>feature/45-empty-list</code>）、新しい worktree で作業が始まります。</li>
-          <li>プルリクエストを開くと、CI・競合・レビューが見えます。「レビューを始める」で、その PR の head ブランチを新しい worktree にチェックアウトします。</li>
-          <li>GitHub が「マージできる」と言っていれば、同じ詳細画面の「マージ」を押して確認します。マージするのはエージェントではなく、あなたです。</li>
+          <li>クエリを保存すると、GitHub の Issue とプルリクエスト、Jira の課題、Bitbucket のプルリクエストを同じビューで確認できます。</li>
+          <li>課題からセッションを起動します。起動画面には命名規則からブランチ名（例 <code>feature/45-empty-list</code>）が入力されます。作業を分けるには新しいワークツリーを選択します。</li>
+          <li>プルリクエストを開くと CI、競合、レビューを確認できます。「レビューを始める」で PR の head ブランチを使うレビューを起動します。同じブランチの既存ワークツリーも選択できます。</li>
+          <li>マージできる GitHub または Bitbucket のプルリクエストでは、詳細画面で「マージ」を選択し、マージ方式を確認します。</li>
         </ol>
-        <p class="note">一覧の行に CI と競合の印が付くのは GitHub のプルリクエストです。Bitbucket のプルリクエストでは、詳細画面で確認します。前に見たあとで変わった行には、点が付いてタイトルが太字になります。</p>
+        <p class="note">GitHub と Bitbucket のプルリクエストの行には、CI と競合の状態が表示されます。前回の確認後に更新された項目には点が付き、タイトルが太字になります。</p>
         <p class="more"><a href="/docs/ja/user/sessions/from-issues/">利用ガイドの「課題管理」→</a></p>
       </div>
       <figure class="shot"><a href="/assets/img/workitems-ja.webp" data-lightbox><img src="/assets/img/workitems-ja.webp" width="3200" height="2000" loading="lazy" decoding="async" alt="課題管理の一覧（PR の行に CI と競合の印）と、マージできるプルリクエストの詳細。ブランチ、競合なし、承認済みのレビュー、CI 7 件成功、「レビューを始める」と「マージ」のボタン"></a></figure>
@@ -119,12 +119,12 @@
 
     <div class="case flip" id="plan">
       <div class="case-text">
-        <h3>プランの承認からコミットまで、ブラウザで</h3>
-        <p>この流れにターミナルは要りません。</p>
+        <h3>Console でプランを承認し、コミットする</h3>
+        <p>会話ペインとコミットグラフで、プランと作業コピーの変更を確認します。</p>
         <ol class="case-steps">
-          <li>プランモードで起動すると、エージェントはまずプランを出します。その場で承認するか、指摘を書き込むか、別のセッションにレビューさせます。</li>
-          <li>エージェントが作業を始めます。作業コピーの変更は、会話のすぐ隣に表示されます。</li>
-          <li>ステージとコミットは、コミットグラフビューで自分で行います。作業コピーごとに、実際の git リポジトリを操作します。</li>
+          <li>プランモードで起動します。提示されたプランを承認したり、コメントしたり、レビュー用の別セッションを起動したりできます。</li>
+          <li>承認後、エージェントは作業を始めます。会話の横に作業コピーの変更を開いて確認します。</li>
+          <li>対象の作業コピーのコミットグラフで、変更をステージしてコミットします。</li>
         </ol>
         <p class="more"><a href="/docs/ja/user/sessions/reply/">利用ガイドの「会話を読む・返信する」→</a></p>
       </div>
@@ -133,14 +133,14 @@
 
     <div class="case" id="move">
       <div class="case-text">
-        <h3>上限で止まったら、別のエージェントへ移す</h3>
-        <p>利用上限に達したセッションは、リセットを待たなくても続けられます。</p>
+        <h3>利用上限に達したセッションを別のエージェントへ移す</h3>
+        <p>利用可能な別のエージェントがあれば、利用上限の解除を待たずに同じ作業コピーで作業を続けられます。</p>
         <ol class="case-steps">
-          <li>チャットの上に移動の案内が出て、利用枠の残っているエージェントが先頭に並びます。セッションのメニューの「別のエージェントへ移す…」からも開けます。</li>
-          <li>移動先を選びます。ダイアログには、一緒に移るもの（コミットしていない変更、まだ push していないコミット、送っていない指示）が並びます。</li>
-          <li>新しいセッションは同じ作業コピーで起動し、まず会話の引き継ぎファイルを読みます。要約を AI が書くことはなく、元のセッションは止まります。</li>
+          <li>会話上部の案内、またはセッションメニューの「別のエージェントへ移す…」からダイアログを開きます。案内には利用枠が残っているエージェントが先に表示されます。</li>
+          <li>移動先のエージェントを選び、ダイアログに表示される作業コピーの状態と未送信の指示を確認します。</li>
+          <li>新しいセッションが同じ作業コピーで起動し、会話を引き継ぎファイルから読みます。元のセッションは停止します。</li>
         </ol>
-        <p class="note">移動先にできるのは Claude Code、Codex、OpenCode、Copilot、Antigravity、Muse Code、Kiro です。作業中のセッションや、質問・プランの返事を待っているセッションは、先に終わらせるか答えてから移します。</p>
+        <p class="note">移動先には Claude Code、Codex、OpenCode、GitHub Copilot、Antigravity、Muse Code、Kiro を選べます。移動前に実行中のターンを完了または停止し、質問・プラン・許可のカードに対応します。</p>
         <p class="more"><a href="/docs/ja/user/sessions/handoff/#別のエージェントへ移す">セッションの移動、利用ガイド →</a></p>
       </div>
       <figure class="shot"><a href="/assets/img/move-ja.webp" data-lightbox><img src="/assets/img/move-ja.webp" width="3000" height="2000" loading="lazy" decoding="async" alt="移動のダイアログ。移動先の Codex と OpenCode、ほかのエージェントが選べない理由、一緒に移る未コミットの変更とコミット、送信待ちの指示 1 件"></a></figure>
@@ -148,14 +148,14 @@
 
     <div class="case flip" id="memory-walk">
       <div class="case-text">
-        <h3>1 つのメモリを、どのエージェントでも <span class="flag flag-off">既定はオフ</span></h3>
-        <p>あるセッションが覚えたことを、次のセッションは種類が違っても知っています。</p>
+        <h3>異なるエージェントでメモリを共有する <span class="flag flag-off">既定はオフ</span></h3>
+        <p>セッションは、別の種類のエージェントが保存したプロジェクトのメモを参照できます。</p>
         <ol class="case-steps">
-          <li>設定でエージェントメモリをオンにします。どの種類のセッションにもメモリのツールが付き、Claude Code 自身のメモリも取り込めます。</li>
-          <li>Claude Code のセッションが、決済のテストの流し方を保存します。翌朝、Codex のセッションは作業の前にそれを読みます。</li>
-          <li>どのメモリにも、書いたエージェントとセッションが残ります。Console からピン留め・編集・忘れさせることも、変更の取り消しもできます。</li>
+          <li>「設定」でエージェントメモリを有効にすると、エージェントのセッションがメモリツールを使えるようになります。Claude Code 自身のメモリもインポートできます。</li>
+          <li>この例では、Claude Code が決済のテスト手順を保存し、後から起動した Codex が作業前にそのメモを参照します。</li>
+          <li>Console では各メモリを作成したエージェントとセッションを確認できます。ピン留め、編集、変更の取り消しのほか、「このメモリを忘れさせる」操作もできます。</li>
         </ol>
-        <p class="note">モデルにメモリの整理を提案させる「メモリの自動整理」は別のスイッチで、こちらも既定はオフです。自分の Claude Code や Claude Desktop からは <code>/mcp</code> 経由で、claude.ai からはメモリ専用の <code>/mcp/memory</code> 経由でメモリを使えます。</p>
+        <p class="note">メモリの自動整理は別の設定で、デフォルトはオフです。外部アクセスを設定すると、Claude Code と Claude Desktop は <code>/mcp</code> から、claude.ai はメモリ専用の <code>/mcp/memory</code> からアクセスできます。</p>
         <p class="more"><a href="/docs/ja/user/memory/overview/">エージェントメモリ、利用ガイド →</a></p>
       </div>
       <figure class="shot"><a href="/assets/img/memory-ja.webp" data-lightbox><img src="/assets/img/memory-ja.webp" width="3000" height="2000" loading="lazy" decoding="async" alt="設定のエージェントメモリ。Claude Code・Codex・Copilot のセッションとメンバーが書いたメモリと、開いたピン留めの 1 件"></a></figure>
@@ -164,13 +164,13 @@
     <div class="case phone" id="phone">
       <div class="case-text">
         <h3>スマホで答える</h3>
-        <p>席を離れていても、Console はスマホのブラウザで動きます。</p>
+        <p>モバイルブラウザで Console を開き、セッションの進捗を確認したり質問に答えたりできます。</p>
         <ol class="case-steps">
-          <li>セッション一覧で、どのセッションが自分を待っているかが分かります。</li>
-          <li>開いて、カードの質問に答えます。席にいるときと同じ操作です。</li>
-          <li>エージェントは止まったところから作業を再開し、終わると一覧に完了と表示されます。</li>
+          <li>セッション一覧を開き、応答を待っているセッションを探します。</li>
+          <li>セッションを開き、質問カードで回答します。</li>
+          <li>セッションが作業を再開します。完了状態は一覧で確認できます。</li>
         </ol>
-        <p class="note">チャットブリッジをつなぎ「返信で操縦（双方向）」をオンにすれば（既定はオフ）、そのセッションの Slack や Discord のスレッドからも答えられます。</p>
+        <p class="note">Slack や Discord の通知スレッドから回答する場合は、チャットブリッジを接続し、デフォルトでオフの「返信で操縦（双方向）」を有効にします。</p>
         <p class="more"><a href="/docs/ja/user/start/phone/">利用ガイドの「スマホでの操作」→</a></p>
       </div>
       <figure class="shot"><a href="/assets/img/demo-phone-ja.webp" data-lightbox><img src="/assets/img/demo-phone-ja.webp" width="780" height="1840" loading="lazy" decoding="async" alt="スマホでの録画: セッション一覧に質問中のセッションが出て、カードで答えるとセッションが最後まで進む"></a></figure>
@@ -184,8 +184,8 @@
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">機能の一覧</p>
-      <h2 id="catalogue-h">できること</h2>
-      <p>分野ごとにまとめました。細かな条件や上限は、各カードのリンク先の利用ガイドで確認してください。</p>
+      <h2 id="catalogue-h">機能一覧</h2>
+      <p>設定方法、対応範囲、上限は各カードのリンク先で確認できます。</p>
     </div>
     <nav aria-label="分野">
       <ul class="jump">
@@ -195,13 +195,13 @@
         <li><a href="#files">ファイルを読む・直す</a></li>
         <li><a href="#intake">作業の入口</a></li>
         <li><a href="#git">Console の中の Git</a></li>
-        <li><a href="#devenv">エージェントのまわりの開発環境</a></li>
+        <li><a href="#devenv">ワークスペースの開発ツール</a></li>
         <li><a href="#chat">チャットとアシスタント</a></li>
         <li><a href="#ops">運用と SRE</a></li>
         <li><a href="#mcp">MCP</a></li>
-        <li><a href="#engines">画像生成と自前のエンジン</a></li>
+        <li><a href="#engines">画像生成とモデルエンジン</a></li>
         <li><a href="#hands">キーボード・スマホ・音声</a></li>
-        <li><a href="#governance">統治と管理</a></li>
+        <li><a href="#governance">管理とアクセス制御</a></li>
         <li><a href="#usage">使用量と費用</a></li>
       </ul>
     </nav>
@@ -210,14 +210,14 @@
       <div class="cat-head cat-top">
         <div>
           <h3>セッション同士の協調</h3>
-          <p>セッションが別のセッションを起動し、メッセージを送り合えます。フリート・オペレーターがあなたの代わりにセッションを起動し、指示します。</p>
+          <p>子セッションへの作業の委任、セッション間のメッセージの送受信、フリート・オペレーターからの指示ができます。</p>
         </div>
         <figure class="shot"><a href="/assets/img/fleetgraph-ja.webp" data-lightbox><img src="/assets/img/fleetgraph-ja.webp" width="3200" height="1240" loading="lazy" decoding="async" alt="フリート俯瞰図: セッションごとのレーンが時間軸に並び、子は親の下に、やり取りは矢印で描かれる"></a></figure>
       </div>
       <ul class="cards">
         <li>
           <h4>子セッション <span class="flag flag-off">既定はオフ</span></h4>
-          <p>1 つのセッションから、子セッションを同時に <b class="num">3</b> 本まで（設定で <b class="num">1〜10</b>）起動できます。子には <b class="num">9</b> 種類のどのエージェントも使え、それぞれ新しい worktree で動きます。子がさらに子を起動することはできません。子は作業が終わったら親に 1 回報告するよう指示されます。</p>
+          <p>親セッションは、対応する <b class="num">9</b> 種類のエージェントから選んで、デフォルトで <b class="num">3</b> つの子セッションを同時に実行できます（<b class="num">1〜10</b>）。子セッションは新しいワークツリーで起動でき、完了時に 1 回報告するよう指示されます。子セッションを起動できるのは親だけです。</p>
           <p class="guide"><a href="/docs/ja/user/fleet/child-sessions/">利用ガイド →</a></p>
         </li>
         <li>
@@ -231,8 +231,8 @@
           <p class="guide"><a href="/docs/ja/user/fleet/graph/">利用ガイド →</a></p>
         </li>
         <li>
-          <h4>プランを別のモデルにレビューさせる</h4>
-          <p>承認待ちのプランから「別セッションでレビュー」を選び、別のエージェントとモデルにレビューさせます。</p>
+          <h4>別のセッションでプランをレビューする</h4>
+          <p>承認待ちのプランで「別セッションでレビュー」を選び、レビュー役のエージェントとモデルを指定できます。</p>
           <p class="guide"><a href="/docs/ja/user/sessions/plans/#別のセッションにレビューさせる">利用ガイド →</a></p>
         </li>
         <li>
@@ -242,13 +242,13 @@
         </li>
         <li>
           <h4>セッション報告と自動進行</h4>
-          <p>オペレーターが指示したセッションは、作業が一段落したとき、質問やプランで止まったとき、異常終了したときに報告します。オペレーターは報告に自分で返信し、人を介さない返信は既定で <b class="num">10</b> 回、最大 <b class="num">50</b> 回まで続けます。「自動進行」（既定はオフ）をオンにすると、質問にはセッションの推奨で答え、プランをレビューから承認まで進めます。</p>
+          <p>フリート・オペレーターから指示されたセッションは、作業が一区切りついた時点で報告します。連続の自動返信はデフォルトで <b class="num">10</b> 回、最大 <b class="num">50</b> 回です。「自動進行」はデフォルトでオフです。有効にすると明確な推奨案に従って応答し、プランをレビューに回せます。破壊的な操作や取り消せない操作はユーザーが判断します。</p>
           <p class="guide"><a href="/docs/ja/user/fleet/operator/#報告を受け取る">利用ガイド →</a></p>
         </li>
         <li>
           <h4>ウォッチ</h4>
           <p>セッションは、PR の CI・レビュー・マージ、GitHub Actions や Bitbucket Pipelines の実行、GitHub のリリースやタグ、ほかのセッションの手が止まったこと、タイマーをウォッチして、変化があれば知らせを受けます。生きているウォッチは会話の入力欄の上に並びます。「PR へのフィードバックをセッションに伝える」（既定はオフ）をオンにすると、CI の失敗と変更の依頼が、止まっているセッションも起動して届きます。</p>
-          <p class="guide"><a href="/docs/ja/user/fleet/pr-feedback/#セッションが自分で-pr-をウォッチする">利用ガイド →</a></p>
+          <p class="guide"><a href="/docs/ja/user/fleet/pr-feedback/#セッションからの-pr-ウォッチ">利用ガイド →</a></p>
         </li>
         <li>
           <h4>引き継ぎ</h4>
@@ -267,7 +267,7 @@
       <div class="cat-head">
         <div>
           <h3>エージェントメモリ</h3>
-          <p>どの種類のエージェントも共有する 1 つのメモリと、各 CLI が自分で覚えた記憶のスナップショットです。</p>
+          <p>エージェントの種類をまたいで個人やプロジェクトのメモを共有し、各エージェント固有のメモリのスナップショットも管理できます。</p>
         </div>
       </div>
       <ul class="cards">
@@ -277,12 +277,12 @@
           <p class="guide"><a href="/docs/ja/user/memory/overview/">利用ガイド →</a></p>
         </li>
         <li>
-          <h4>メモリのビュー</h4>
+          <h4>メモリビュー</h4>
           <p>アクティビティバーのメモリビューに、メモリが範囲ごとに並びます。検索、範囲と種類の絞り込み、自動整理の提案もここにあります。メモリはファイルのように専用のペインで開き、読む・編集する・ピン留めする・忘れさせるができます。</p>
           <p class="guide"><a href="/docs/ja/user/memory/overview/#メモリビューを開く">利用ガイド →</a></p>
         </li>
         <li>
-          <h4>変更と書き手がすべて残る</h4>
+          <h4>メモリの変更履歴と作成者</h4>
           <p>Console は、変更ごとにそれを書いたエージェントとセッションを並べます。メモリの編集・ピン留め・忘れさせることも、忘れさせたものを戻すことも、過去のバージョンの削除や変更の取り消しもできます。一覧は最初の変更までさかのぼれます。</p>
           <p class="guide"><a href="/docs/ja/user/memory/changes/">利用ガイド →</a></p>
         </li>
@@ -318,7 +318,7 @@
       <div class="cat-head cat-top">
         <div>
           <h3>メンバーと一緒に働く</h3>
-          <p>同じテナントのメンバーの間で、依頼やセッションを渡し、利用上限の状況を見せ合います。</p>
+          <p>テナントのメンバーに依頼を送り、セッションや利用枠の状況を共有できます。</p>
         </div>
         <figure class="shot"><a href="/assets/img/inbox-ja.webp" data-lightbox><img src="/assets/img/inbox-ja.webp" width="3000" height="2000" loading="lazy" decoding="async" alt="受信箱。引き受け手を待っている依頼、自分が引き受けてセッションを始めた依頼、メッセージ"></a></figure>
       </div>
@@ -345,7 +345,7 @@
       <div class="cat-head cat-top">
         <div>
           <h3>ファイルを読む・直す</h3>
-          <p>エージェントが書いたものもチームの資料も、Console の中のファイルビューアで開けます。</p>
+          <p>作業コピーのファイルを Console で表示し、対応する形式を編集できます。</p>
         </div>
         <figure class="shot"><a href="/assets/img/files-ja.webp" data-lightbox><img src="/assets/img/files-ja.webp" width="3600" height="2000" loading="lazy" decoding="async" alt="2 つのファイルペイン: 前付けと Mermaid のシーケンス図を含む Markdown と、draw.io の構成図"></a></figure>
       </div>
@@ -412,35 +412,35 @@
       <div class="cat-head cat-top">
         <div>
           <h3>作業の入口</h3>
-          <p>チケット、プルリクエスト、自分用のメモ、スケジュール。どれからでもセッションを始められます。</p>
+          <p>課題やプルリクエスト、メモ、定時実行からセッションを起動できます。</p>
         </div>
         <figure class="shot"><a href="/assets/img/workitems-ja.webp" data-lightbox><img src="/assets/img/workitems-ja.webp" width="3200" height="2000" loading="lazy" decoding="async" alt="課題管理の一覧（PR の行に CI と競合の印）と、「レビューを始める」ボタンのあるプルリクエストの詳細"></a></figure>
       </div>
       <ul class="cards">
         <li>
-          <h4>3 つのトラッカーを 1 つの受信箱に</h4>
-          <p>GitHub の issue とプルリクエスト、Jira の課題、Bitbucket のプルリクエストを 1 つの一覧に。約 <b class="num">5</b> 分ごとに更新します。新しい動きのあった行には点が付いてタイトルが太字になり、GitHub と Bitbucket の行にはコメント数も出ます。</p>
+          <h4>課題管理の保存済みクエリ</h4>
+          <p>GitHub の Issue とプルリクエスト、Jira の課題、Bitbucket のプルリクエストを一覧で確認できます。ワークスペースの稼働中は約 <b class="num">5</b> 分ごとに更新されます。GitHub と Bitbucket の行にはコメント数が表示されます。</p>
           <p class="guide"><a href="/docs/ja/user/sessions/from-issues/#一覧を読む">利用ガイド →</a></p>
         </li>
         <li>
-          <h4>CI と競合がひと目で</h4>
-          <p>GitHub のプルリクエストは一覧の行に CI と競合の印が付きます。詳細画面では CI・競合・レビュー・差分の量を確認できます。詳細を開くと、一覧・セッション一覧・そのプルリクエストの監視の行も最新になります。</p>
+          <h4>CI と競合の状態</h4>
+          <p>一覧には、開いている GitHub と Bitbucket のプルリクエストの直近の CI と競合の状態が表示されます。詳細画面を開くと状態を再取得し、レビューと差分の規模も表示します。</p>
           <p class="guide"><a href="/docs/ja/user/sessions/from-issues/#プルリクエストを開いたとき">利用ガイド →</a></p>
         </li>
         <li>
           <h4>詳細画面からマージ</h4>
-          <p>GitHub が「マージできる」と言っている GitHub のプルリクエストには「マージ」ボタンが出ます。base ← head とマージ方法を示す確認のあとでマージします。Bitbucket のプルリクエストにはありません。</p>
-          <p class="guide"><a href="/docs/ja/user/sessions/from-issues/#プルリクエストを開いたとき">利用ガイド →</a></p>
+          <p>条件を満たす GitHub と Bitbucket のプルリクエストには「マージ」ボタンが表示されます。確認画面で base・head ブランチと利用できるマージ方式を確認できます。</p>
+          <p class="guide"><a href="/docs/ja/user/sessions/from-issues/#マージする">利用ガイド →</a></p>
         </li>
         <li>
           <h4>チケットに合わせたブランチ名</h4>
           <p>課題から起動すると、ブランチ名と分岐元が命名規則から入ります。</p>
-          <p class="guide"><a href="/docs/ja/user/sessions/from-issues/#行からセッションを始める">利用ガイド →</a></p>
+          <p class="guide"><a href="/docs/ja/user/sessions/from-issues/#ブランチ名">利用ガイド →</a></p>
         </li>
         <li>
           <h4>プルリクエストからレビュー</h4>
-          <p>「レビューを始める」で、そのプルリクエストの head ブランチを新しい worktree にチェックアウトします。</p>
-          <p class="guide"><a href="/docs/ja/user/sessions/from-issues/#プルリクエストを開いたとき">利用ガイド →</a></p>
+          <p>「レビューを始める」を選ぶと、プルリクエストの head ブランチでレビューを起動できます。同じブランチのワークツリーがあればデフォルトで選択されます。</p>
+          <p class="guide"><a href="/docs/ja/user/sessions/from-issues/#レビューを始める">利用ガイド →</a></p>
         </li>
         <li>
           <h4>メモキュー</h4>
@@ -453,17 +453,17 @@
           <p class="guide"><a href="/docs/ja/user/chat/memo-auto-run/">利用ガイド →</a></p>
         </li>
         <li>
-          <h4>実行をひとつのビューで</h4>
+          <h4>自動実行ビュー</h4>
           <p>「自動実行」ビューに実行がカテゴリごとに並び、作業項目、プルリクエストとその状態、レビュー役など実行が起動したセッションが出ます。行から実行のセッションを止めたり worktree を消したりでき、終わった実行はまとめて片付けられます。利用上限で待っている実行もここでわかります。別のエージェントへ移した実行は、移動先の実行が終わるまで枠を使い続けます。開いたままの実行の数には、メンバーごとの上限（既定は 4、管理者が設定）があり、ビューに自分の数が上限と並んで出ます。</p>
           <p class="guide"><a href="/docs/ja/user/chat/memo-auto-run/#実行を見る">利用ガイド →</a></p>
         </li>
         <li>
-          <h4>順番に、1 回に 1 つずつ</h4>
+          <h4>メモの依存関係と後続処理</h4>
           <p>メモは、前提のメモが実行されてそのプルリクエストがマージされるまで待てます。メモを承認すると、その実行が追加する続きのメモも既定で <b class="num">4</b> 件まで承認なしで受け付けるので、大きな作業を実行 1 回にプルリクエスト 1 つずつ進められます。まだできない作業は、実行がメモをキューに戻して後でやり直します。</p>
           <p class="guide"><a href="/docs/ja/user/chat/memo-auto-run/#メモを別のメモの後に実行する">利用ガイド →</a></p>
         </li>
         <li>
-          <h4>メモごとに決める</h4>
+          <h4>メモごとの起動設定</h4>
           <p>メモごとに、カテゴリの代わりにその実行のエージェント・モデル・エフォートと、それより前には始めない日時を決められます。キューの設定はリポジトリの <code>.agent-fleet/autorun.yaml</code> にも置け、違いを項目ごとに見て承認します。「次に実行」で、待っているメモを古いメモより先に回せます。</p>
           <p class="guide"><a href="/docs/ja/user/chat/memo-auto-run/#メモ専用のエージェントモデルエフォートで実行する">利用ガイド →</a></p>
         </li>
@@ -479,7 +479,7 @@
       <div class="cat-head cat-top">
         <div>
           <h3>Console の中の Git</h3>
-          <p>作業コピーと worktree ごとに、実際の git をそのまま操作できます。並行作業に必要な後片付けの機能も揃っています。</p>
+          <p>Console でリポジトリやワークツリーの状態を確認し、管理できます。</p>
         </div>
         <figure class="shot"><a href="/assets/img/scm-ja.webp" data-lightbox><img src="/assets/img/scm-ja.webp" width="3800" height="1800" loading="lazy" decoding="async" alt="分割ペイン: 左にブランチのレーン付きのコミットグラフ、右に選んだコミットの差分"></a></figure>
       </div>
@@ -497,7 +497,7 @@
         <li>
           <h4>ごみ箱から復元</h4>
           <p>worktree を削除しても、コミット・ブランチ・未コミットの変更は記録されます。復元すると、セッションも含めて元の場所に戻ります。</p>
-          <p class="guide"><a href="/docs/ja/user/sessions/cleanup/#まとめて片付ける掃除">利用ガイド →</a></p>
+          <p class="guide"><a href="/docs/ja/user/sessions/cleanup/#ごみ箱から復元する">利用ガイド →</a></p>
         </li>
         <li>
           <h4>ワークツリーの停止中セッションをまとめてアーカイブ</h4>
@@ -530,8 +530,8 @@
     <div class="cat" id="devenv">
       <div class="cat-head">
         <div>
-          <h3>エージェントのまわりの開発環境</h3>
-          <p>データベース、ブラウザ、プレビューをワークスペースの中に。Docker は要りません。</p>
+          <h3>ワークスペースの開発ツール</h3>
+          <p>ワークスペース内でデータベース、ブラウザ、アプリのプレビューを利用できます。</p>
         </div>
       </div>
       <ul class="cards">
@@ -542,7 +542,7 @@
         </li>
         <li>
           <h4>ブラウザペイン</h4>
-          <p>開発サーバーの画面を、Console の中の実際のブラウザで確認できます。HMR・WebSocket・Cookie も動きます。ワークスペースごとに <b class="num">2</b> つまで、PC・タブレット・スマートフォンで使えます。ECS の Fargate と GKE（プレビュー）では使えません。</p>
+          <p>開発サーバーを Console 内で開けます。HMR、WebSocket、Cookie に対応します。ブラウザペインはワークスペースごとに <b class="num">2</b> つまで、PC、タブレット、スマートフォンで使えます。ECS Fargate と Kubernetes（プレビュー版）のワークスペースではブラウザ機能は利用できません。</p>
           <p class="guide"><a href="/docs/ja/user/preview/browser-pane/">利用ガイド →</a></p>
         </li>
         <li>
@@ -552,7 +552,7 @@
         </li>
         <li>
           <h4>ブラウザを人に渡す</h4>
-          <p>エージェントがワンタイムコードの入力で止まったら、その画面をあなたに渡します。コードを入れて「操作完了」を押すだけです。ECS の Fargate と GKE（プレビュー）では使えません。</p>
+          <p>エージェントはワンタイムコードの入力を求められたとき、その画面をユーザーに渡せます。コードを入力して「操作完了」を選択します。ECS Fargate と Kubernetes（プレビュー版）のワークスペースではブラウザ機能は利用できません。</p>
           <p class="guide"><a href="/docs/ja/user/preview/agent-browser/">利用ガイド →</a></p>
         </li>
         <li>
@@ -561,14 +561,14 @@
           <p class="guide"><a href="/docs/ja/user/sessions/spaces/">利用ガイド →</a></p>
         </li>
         <li>
-          <h4>本物のターミナル</h4>
+          <h4>ターミナルセッション</h4>
           <p>素のシェルや、ターミナル（CLI）で起動したエージェントには、ターミナル（PTY）として接続できます。スマホには制御キーの列が出ます。マネージドのセッションはチャットの表示だけです。ターミナルのビューには、シェルが場所ごとに、SSM セッションがマシンごとに、コマンドとフォルダ（SSM はプロファイル）と最後に使った時刻を載せたカードで並びます。「複製」で同じ場所にもう 1 つシェルを開けます。</p>
           <p class="guide"><a href="/docs/ja/user/files/terminal/">利用ガイド →</a></p>
         </li>
         <li>
-          <h4>サインイン済みの CLI</h4>
-          <p>どのセッションでも、<code>gh</code>・<code>jira</code>・<code>bkt</code> があなたの接続でサインインしています。エージェントは、シェルにトークンを置かずに GitHub・Jira・Bitbucket を使えます。<code>jira</code> のラッパーは不安定なネットワークでも読み取りをやり直し、コメントの編集と削除、添付ファイルも扱えます。Jira を接続していれば、同じ接続で <code>confluence</code> も使えます。</p>
-          <p class="guide"><a href="/docs/ja/ref/cli/#サインイン済みの-cli">利用ガイド →</a></p>
+          <h4>CLI の認証</h4>
+          <p>「設定」でサービスを接続すると、ワークスペースの <code>gh</code>、<code>jira</code>、<code>bkt</code> が接続を使います。Jira のラッパーは対応する読み取りを再試行でき、コメントや添付ファイルも操作できます。必要なスコープがあれば、<code>confluence</code> も同じ Atlassian 接続を使います。</p>
+          <p class="guide"><a href="/docs/ja/ref/cli/#cli-の認証">利用ガイド →</a></p>
         </li>
         <li>
           <h4>プレビュー URL で Google サインイン</h4>
@@ -587,7 +587,7 @@
       <div class="cat-head cat-top">
         <div>
           <h3>チャットとアシスタント</h3>
-          <p>自分用に作れるアシスタントと、エージェントの回答を読み、返信するための補助機能。</p>
+          <p>アシスタントを設定し、Console でエージェントのメッセージの確認、翻訳、返信ができます。</p>
         </div>
         <figure class="shot"><a href="/assets/img/mirror-ja.webp" data-lightbox><img src="/assets/img/mirror-ja.webp" width="2560" height="1800" loading="lazy" decoding="async" alt="会話ミラー: エージェントの質問が、選択肢付きで答えられるカードとして出ている"></a></figure>
       </div>
@@ -609,8 +609,8 @@
         </li>
         <li>
           <h4>圧縮しても残る作業計画</h4>
-          <p>長くなったアシスタントの会話を圧縮しても（<b class="num">90%</b> を超えると自動）、作業計画は一字一句そのまま引き継ぎます。</p>
-          <p class="guide"><a href="/docs/ja/user/chat/assistant/#忘れさせたくないことを作業計画に書く">利用ガイド →</a></p>
+          <p>会話を圧縮しても、作業計画は原文のまま引き継がれます。コンテキストの使用率が <b class="num">90%</b> を超えているときにメッセージを送った場合や、設定されたトークンしきい値を超えた場合は、自動で圧縮されます。</p>
+          <p class="guide"><a href="/docs/ja/user/chat/assistant/#保持したい事項を作業計画に書く">利用ガイド →</a></p>
         </li>
         <li>
           <h4>発言から分岐</h4>
@@ -623,9 +623,9 @@
           <p class="guide"><a href="/docs/ja/user/chat/assistant/#会話の途中でエージェントを切り替える">利用ガイド →</a></p>
         </li>
         <li>
-          <h4>利用上限で止まらない</h4>
-          <p>利用上限やレート制限で、何も表示する前に失敗したターンは、優先順位で次に使えるエージェントで 1 回だけ実行し直し、お知らせが出ます。会話のエージェントはそのままです。</p>
-          <p class="guide"><a href="/docs/ja/user/chat/assistant/#会話の途中でエージェントを切り替える">利用ガイド →</a></p>
+          <h4>上限に達したアシスタントのターンを再試行</h4>
+          <p>アシスタントが出力を始める前に利用上限やレート制限に達した場合、優先順位に従って次に利用できるエージェントがそのターンに回答できます。会話に割り当てたエージェントは維持されます。</p>
+          <p class="guide"><a href="/docs/ja/user/chat/assistant/#別のエージェントが回答した">利用ガイド →</a></p>
         </li>
         <li>
           <h4>Slack と Discord <span class="flag flag-off">既定はオフ</span></h4>
@@ -633,7 +633,7 @@
           <p class="guide"><a href="/docs/ja/user/integrations/chat-bridge/">利用ガイド →</a></p>
         </li>
         <li>
-          <h4>ターン中の追撃を溜める</h4>
+          <h4>ターンの実行中に追加の指示を予約</h4>
           <p>追撃をすぐに送らず、送信待ちに溜められます。エージェントの手が空くと 1 ターンずつ送られ、途中で編集や並べ替えも、1 つだけ今すぐ送ることもできます。</p>
           <p class="guide"><a href="/docs/ja/user/sessions/queue/#送信待ちに溜める">利用ガイド →</a></p>
         </li>
@@ -649,7 +649,7 @@
       <div class="cat-head">
         <div>
           <h3>運用と SRE</h3>
-          <p>監視をチャットから読み、AWS と Google Cloud のコマンドは自分の権限で実行します。</p>
+          <p>チャットで監視データを調べ、登録したプロファイルで AWS や Google Cloud のコマンドを実行できます。</p>
         </div>
       </div>
       <ul class="cards">
@@ -685,7 +685,7 @@
       <div class="cat-head">
         <div>
           <h3>MCP</h3>
-          <p>エージェントに自分のツールを渡し、外から Agent Fleet を操作します。</p>
+          <p>MCP サーバーをセッションに接続したり、外部のエージェントをワークスペースに接続したりできます。</p>
         </div>
       </div>
       <ul class="cards">
@@ -711,7 +711,7 @@
         </li>
         <li>
           <h4>MCP の確認をカードで答える</h4>
-          <p>配られた OAuth のサーバーがツール呼び出しの確認を求めると、セッションに出るカードで答えます。引数は表で見られます。Claude Code と OpenCode で使え、ほかのエージェントでは、その呼び出しはすぐエラーで終わります。</p>
+          <p>テナント管理者は、配布した OAuth サーバーで確認カードを有効にできます。Claude Code と OpenCode ではカードで引数と選択肢を確認できます。自由入力が必要な呼び出しや、ほかのエージェントで確認が必要な呼び出しはエラーになります。</p>
           <p class="guide"><a href="/docs/ja/user/integrations/mcp-servers/#mcp-の確認カードに答える">利用ガイド →</a></p>
         </li>
         <li>
@@ -730,8 +730,8 @@
     <div class="cat" id="engines">
       <div class="cat-head cat-top">
         <div>
-          <h3>画像生成と自前のエンジン</h3>
-          <p>管理者が用意したエンジンか、自分の Codex や Antigravity のサインインで画像を生成できます。オープンなモデルも配備の中で動かせます。</p>
+          <h3>画像生成とモデルエンジン</h3>
+          <p>設定済みのエンジンや対応するサインインを通じて画像を生成できます。デプロイメント内でオープンモデルも実行できます。</p>
         </div>
         <figure class="shot"><a href="/assets/img/imagegen-ja.webp" data-lightbox><img src="/assets/img/imagegen-ja.webp" width="3600" height="2000" loading="lazy" decoding="async" alt="画像生成のスタジオ: 下書きを直すエージェントとの会話、設定付きの下書き、ジョブのキュー、生成された画像"></a></figure>
       </div>
@@ -747,7 +747,7 @@
           <p class="guide"><a href="/docs/ja/operate/engines/gpu/">利用ガイド →</a></p>
         </li>
         <li>
-          <h4>GPU は必要なときだけ <span class="flag flag-aws">AWS 版のみ</span></h4>
+          <h4>必要に応じた GPU インスタンスの起動 <span class="flag flag-aws">AWS 版のみ</span></h4>
           <p><code>ecs-ec2</code> では、ジョブが来たときに GPU インスタンスを起動し、使われなくなれば停止します。最初の画像のジョブは起動を約 <b class="num">3</b> 分、チャットのエンジンは約 <b class="num">9</b> 分待ちます。</p>
           <p class="guide"><a href="/docs/ja/operate/engines/gpu/">利用ガイド →</a></p>
         </li>
@@ -768,7 +768,7 @@
       <div class="cat-head cat-top">
         <div>
           <h3>キーボード・スマホ・音声</h3>
-          <p>マウスなしでも、スマホからでも、音声だけでも、フリートの状況を追えます。</p>
+          <p>Console では、キーボードショートカット、モバイル操作、読み上げを利用できます。</p>
         </div>
         <figure class="shot"><a href="/assets/img/split-ja.webp" data-lightbox><img src="/assets/img/split-ja.webp" width="3200" height="1960" loading="lazy" decoding="async" alt="3 つのペイン: 会話ミラー、シェルのセッションにつないだターミナル、コミット欄付きの作業ツリーの変更"></a></figure>
       </div>
@@ -781,17 +781,17 @@
         <li>
           <h4>リーダーキー</h4>
           <p><kbd>Ctrl/⌘ K</kbd> でコマンドメニューが開き、続けて短いキーを押して操作できます。</p>
-          <p class="guide"><a href="/docs/ja/user/start/shortcuts/#キーを変える">利用ガイド →</a></p>
+          <p class="guide"><a href="/docs/ja/user/start/shortcuts/#リーダーキーで操作する">利用ガイド →</a></p>
         </li>
         <li>
           <h4>次の要対応へ</h4>
           <p><kbd>Alt U</kbd> で、返答を待っているセッションへ、それが無ければ未読の通知があるセッションへ移動します。</p>
-          <p class="guide"><a href="/docs/ja/user/start/shortcuts/">利用ガイド →</a></p>
+          <p class="guide"><a href="/docs/ja/user/start/shortcuts/#alt-キーによる単発操作">利用ガイド →</a></p>
         </li>
         <li>
-          <h4>稼働中のビュー</h4>
-          <p>左ペインには、稼働中、過去 24 時間以内に停止、または停止中で対応待ちのセッションが出ます。リポジトリとスペースごとにカードで並び、子セッションは親の下に折りたたまれます。メモの自動実行はカテゴリごとに折りたたみの見出しが付きます。アクティビティバーのアイコンは、ビューごとに隠せます。</p>
-          <p class="guide"><a href="/docs/ja/user/fleet/overview/#左ペインで見る稼働中ビュー">利用ガイド →</a></p>
+          <h4>「稼働中」ビュー</h4>
+          <p>「稼働中」を選ぶと、実行中、過去 24 時間以内に停止、または停止中で応答待ちのセッションを確認できます。リポジトリやスペースごとにグループ化され、自動実行と定時実行にもそれぞれグループがあります。</p>
+          <p class="guide"><a href="/docs/ja/user/fleet/overview/#左ペインの稼働中ビュー">利用ガイド →</a></p>
         </li>
         <li>
           <h4>ペイン</h4>
@@ -819,8 +819,8 @@
     <div class="cat" id="governance">
       <div class="cat-head">
         <div>
-          <h3>統治と管理</h3>
-          <p>どのエージェントにも届くルールと、管理者が設定できる制限。</p>
+          <h3>管理とアクセス制御</h3>
+          <p>エージェントへの指示、テナントのポリシー、アクセス、リソースの上限を設定できます。</p>
         </div>
       </div>
       <ul class="cards">
@@ -830,14 +830,14 @@
           <p class="guide"><a href="/docs/ja/user/agents/instructions/">利用ガイド →</a></p>
         </li>
         <li>
-          <h4>新しいリリースに気づく</h4>
+          <h4>新リリースの通知</h4>
           <p>Compose・ECS・Kubernetes では、新しいリリースが出ると配備管理者に Console で知らせ、リリースノートとアップグレードの手順を示します。閉じたネットワーク向けに止めることもできます。</p>
-          <p class="guide"><a href="/docs/ja/operate/run/upgrade/#新しいリリースに気づく">利用ガイド →</a></p>
+          <p class="guide"><a href="/docs/ja/operate/run/upgrade/#新リリースの通知">利用ガイド →</a></p>
         </li>
         <li>
           <h4>エージェントのスキルを読み取り専用で</h4>
           <p>各 CLI が読むスキルのフォルダ、同じ名前が 2 つあるときにどれが優先されるか、ファイルの中身が見られます。個人のスキルは設定の「スキル」、リポジトリのスキルはその行のメニューから。</p>
-          <p class="guide"><a href="/docs/ja/user/agents/bring-claude-setup/#スキルを確かめる">利用ガイド →</a></p>
+          <p class="guide"><a href="/docs/ja/user/agents/bring-claude-setup/#スキルの確認">利用ガイド →</a></p>
         </li>
         <li>
           <h4>メンバーの既定値</h4>
@@ -847,7 +847,7 @@
         <li>
           <h4>使わないモデル</h4>
           <p>契約で追加料金がかかるモデルを隠せます。選択肢から消え、そのモデルを指定した起動は断られます。</p>
-          <p class="guide"><a href="/docs/ja/user/troubleshooting/agents/#使いたいモデルが選べない指定したのに起動を断られる">利用ガイド →</a></p>
+          <p class="guide"><a href="/docs/ja/user/troubleshooting/agents/#使いたいモデルが選べない指定したのに起動を拒否される">利用ガイド →</a></p>
         </li>
         <li>
           <h4>使わせるモデルの経路を決める</h4>
@@ -857,7 +857,7 @@
         <li>
           <h4>監査ログ</h4>
           <p>変更の操作を記録します。ターミナルの入出力は保存しません。</p>
-          <p class="guide"><a href="/docs/ja/admin/audit/#記録されるもの">利用ガイド →</a></p>
+          <p class="guide"><a href="/docs/ja/admin/audit/#記録対象の操作">利用ガイド →</a></p>
         </li>
         <li>
           <h4>メンバーごとの上限</h4>
@@ -885,9 +885,9 @@
           <p class="guide"><a href="/docs/ja/admin/access/signin-methods/">利用ガイド →</a></p>
         </li>
         <li>
-          <h4>困りごとが見える名簿</h4>
+          <h4>メンバー名簿</h4>
           <p>テナント管理者には、メンバーがカードで並びます。状態、ホームのディスク、セッション、最後の活動が見え、ホームの空きが少ないといった要対応のメンバーだけに絞り込めます。</p>
-          <p class="guide"><a href="/docs/ja/admin/members/roster/#カードを読む">利用ガイド →</a></p>
+          <p class="guide"><a href="/docs/ja/admin/members/roster/#カードの表示項目">利用ガイド →</a></p>
         </li>
       </ul>
     </div>
@@ -896,25 +896,25 @@
       <div class="cat-head cat-top">
         <div>
           <h3>使用量と費用</h3>
-          <p>請求が来る前、上限に達する前に、フリートがどれだけ使ったかを把握できます。</p>
+          <p>モデルの使用量、利用枠、稼働時間、ワークスペースの費用を確認できます。</p>
         </div>
-        <figure class="shot"><a href="/assets/img/usage-ja.webp" data-lightbox><img src="/assets/img/usage-ja.webp" width="3000" height="2000" loading="lazy" decoding="async" alt="設定のエージェント使用量: 機能別に積み上げた 7 日分のトークンのグラフ、KPI のタイル、機能・エージェント・モデル別の内訳"></a></figure>
+        <figure class="shot"><a href="/assets/img/usage-ja.webp" data-lightbox><img src="/assets/img/usage-ja.webp" width="3000" height="2000" loading="lazy" decoding="async" alt="設定のエージェント使用量。機能別に積み上げた 30 日分のトークンのグラフ、KPI のタイル、機能・エージェント・モデル別の内訳"></a></figure>
       </div>
       <ul class="cards">
         <li>
           <h4>機能・エージェント・モデル別のトークン</h4>
           <p><b class="num">24 時間</b>・<b class="num">7 日</b>・<b class="num">30 日</b>の範囲で確認できます。トークンを報告しない呼び出しは「未計測」として数え、無料とは扱いません。</p>
-          <p class="guide"><a href="/docs/ja/user/agents/usage/#何にトークンを使ったかを見る">利用ガイド →</a></p>
+          <p class="guide"><a href="/docs/ja/user/agents/usage/#トークン使用量の内訳">利用ガイド →</a></p>
         </li>
         <li>
           <h4>API 換算相当額</h4>
           <p>トークンを公開されている API の定価で換算した推定です。定額の契約で請求される額ではありません。</p>
-          <p class="guide"><a href="/docs/ja/user/agents/usage/#何にトークンを使ったかを見る">利用ガイド →</a></p>
+          <p class="guide"><a href="/docs/ja/user/agents/usage/#api-換算相当額">利用ガイド →</a></p>
         </li>
         <li>
           <h4>上部バーの上限チップ</h4>
           <p>Claude・Codex・Copilot・Antigravity・Muse Code について、契約の利用上限のうちどれだけ使ったかを表示します。</p>
-          <p class="guide"><a href="/docs/ja/user/agents/usage/#利用枠の残りを見る">利用ガイド →</a></p>
+          <p class="guide"><a href="/docs/ja/user/agents/usage/#利用枠の残量">利用ガイド →</a></p>
         </li>
         <li>
           <h4>利用枠の履歴</h4>
@@ -923,8 +923,8 @@
         </li>
         <li>
           <h4>上限の後に自動で再開</h4>
-          <p>利用上限で止まったターンは、上限がリセットされると自動で再開します。Claude、Muse Code、マネージドの Codex が対象です。ほかのセッションは、利用枠の残っているエージェントへ移せます。Claude のサブスクリプションでは、再開を Agent Fleet に任せるか（待つ間ワークスペースは止まれます）、Claude Code 自身に任せるか、オフにするかを選べます。</p>
-          <p class="guide"><a href="/docs/ja/ref/agents/#ミラーに出る状態">利用ガイド →</a></p>
+          <p>Claude Code、マネージドの Codex、ターミナル（CLI）の Antigravity、Muse Code は、利用上限が解除された後の自動再開に対応します。Antigravity には自動再開の有効化とリセット時刻の取得が必要です。Claude のサブスクリプションでは、Agent Fleet と Claude Code のどちらで再開するか、または自動再開を無効にするかを選べます。</p>
+          <p class="guide"><a href="/docs/ja/ref/agents/#利用上限とバックグラウンド処理">利用ガイド →</a></p>
         </li>
         <li>
           <h4>ワークスペースごとのクラウド費用 <span class="flag flag-aws">AWS 版のみ</span></h4>
@@ -972,8 +972,8 @@
         <a href="https://github.com/k-k1/agent-fleet">ソース</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">リリース</a>
         <a href="/docs/ja/">ドキュメント</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.54.0/SECURITY.md">セキュリティポリシー</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.54.0/LICENSE">ライセンス（Apache-2.0）</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.55.0/SECURITY.md">セキュリティポリシー</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.55.0/LICENSE">ライセンス（Apache-2.0）</a>
         <a href="/features/" hreflang="en" lang="en">English</a>
       </nav>
     </div>
