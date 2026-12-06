@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agent Fleet: Self-Hosted Operations for AI Coding Agents</title>
-  <meta name="description" content="Agent Fleet runs Claude Code, Codex, Copilot, Cursor and other agent CLIs unchanged on your own servers, and gives every session one console to start and steer.">
+  <meta name="description" content="Run Claude Code, Codex and other coding-agent CLIs on your own infrastructure. Start, monitor and steer sessions from one Console, for yourself or your team.">
   <link rel="canonical" href="https://agent-fleet.org/">
   <link rel="alternate" hreflang="en" href="https://agent-fleet.org/">
   <link rel="alternate" hreflang="ja" href="https://agent-fleet.org/ja/">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Agent Fleet">
   <meta property="og:title" content="Agent Fleet: Self-Hosted Operations for AI Coding Agents">
-  <meta property="og:description" content="Agent Fleet runs Claude Code, Codex, Copilot, Cursor and other agent CLIs unchanged on your own servers, and gives every session one console to start and steer.">
+  <meta property="og:description" content="Run Claude Code, Codex and other coding-agent CLIs on your own infrastructure. Start, monitor and steer sessions from one Console, for yourself or your team.">
   <meta property="og:url" content="https://agent-fleet.org/">
   <meta property="og:image" content="https://agent-fleet.org/og-en.png">
   <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@
       <a href="/features/">Features</a>
       <a href="#upstream">Upstream changes</a>
       <a href="#security">Security</a>
-      <a href="#editions">Editions</a>
+      <a href="#editions">Deploy</a>
       <a href="/docs/">Docs</a>
     </nav>
     <div class="header-end">
@@ -54,9 +54,9 @@
   <div class="wrap">
     <p class="eyebrow">Self-hosted · Open source (Apache-2.0)</p>
     <h1>Don't replace your coding agents. <span class="accent">Operate them.</span></h1>
-    <p class="lead">Agent Fleet is not another agent framework. It runs the coding-agent CLIs your team already uses, unchanged, on your own servers, and takes on everything around them: isolated workspaces, real git worktrees, and one console to start, follow, steer and account for every session.</p>
+    <p class="lead">Agent Fleet gives developers and teams one browser Console to start, monitor and steer coding-agent sessions on their own infrastructure. Run the CLIs you already use, keep parallel tasks in separate Git worktrees, and track session status and usage in one place.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="/docs/operate/overview/">Get started</a>
+      <a class="btn btn-primary" href="#editions">Choose how to deploy</a>
       <a class="btn btn-ghost" href="https://github.com/k-k1/agent-fleet">View the source</a>
     </div>
     <div class="agents">
@@ -89,8 +89,8 @@
       </div>
       <div class="pillar">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <h3>Inside your company</h3>
-        <p>One company runs one deployment on its own infrastructure, so credentials, source and conversations stay inside it. The code is open, so you can audit the encryption and the isolation yourself.</p>
+        <h3>Host it yourself</h3>
+        <p>You operate Agent Fleet and its data stores on your own infrastructure. Agent CLIs and enabled integrations can send prompts, code or session data to the model providers and services you use.</p>
       </div>
     </div>
   </div>
@@ -235,15 +235,14 @@
     <div class="section-head">
       <p class="kicker">Security</p>
       <h2 id="security-h">Self-hosted, by design</h2>
-      <p>One company runs one deployment, on its own infrastructure. Companies are isolated by separate deployments, not by boundaries inside a shared service.</p>
+      <p>You operate the Control Plane, workspaces and storage. For company deployments, use a separate deployment for each company and a separate AWS account for each deployment on AWS.</p>
     </div>
     <ul class="checks">
-      <li><h3>Your infrastructure</h3><p>A single Linux host with Docker Compose, AWS, or Google Cloud on GKE (a preview), or an Apple Silicon Mac for one user. The same core everywhere.</p></li>
-      <li><h3>Isolated workspaces</h3><p>Each member gets a persistent container with cgroup CPU and memory quotas and per-user network isolation. The Docker-less native edition uses a bubblewrap sandbox instead.</p></li>
+      <li><h3>Workspace isolation by runtime</h3><p>Team deployments use Docker containers on a single host or ECS tasks on AWS. The native package uses a bubblewrap sandbox for one user. See the <a href="/docs/ref/deploy-targets/">deployment target reference</a> for runtime differences.</p></li>
       <li><h3>Your identity provider</h3><p>Sign in with Google, Microsoft Entra ID, Okta, any OIDC provider or a GitHub organization. It supports tenants, with member, tenant administrator and deployment administrator roles.</p></li>
       <li><h3>Your own seats</h3><p>Each member signs in to the agent CLIs with their own account. The deployment neither bundles nor shares AI-provider credentials.</p></li>
-      <li><h3>Outbound traffic on record</h3><p>On AWS, an optional egress gateway (a preview) sends workspace traffic out through one address, records each connection with its workspace, and can enforce an allowlist. When it enforces, traffic other than the web, such as git over SSH or a database, passes only to destinations and ports an administrator names. <a href="/docs/operate/choose/#choose-the-egress-route-on-aws">Choosing the egress route</a></p></li>
-      <li><h3>An audit trail</h3><p>Operations that change or destroy something are written to the tenant's audit log, with who did them. Terminal input and output are not stored.</p></li>
+      <li><h3>Outbound traffic on record</h3><p>On ECS, an optional egress gateway (a preview) sends workspace traffic out through one address, records each connection with its workspace, and can enforce an allowlist. When it enforces, traffic other than the web, such as git over SSH or a database, passes only to destinations and ports an administrator names. <a href="/docs/operate/choose/#choose-the-egress-route-on-aws">Choosing the egress route</a></p></li>
+      <li><h3>An audit trail</h3><p>The tenant audit log records changes and deletions along with who made them, without capturing terminal input or output.</p></li>
       <li><h3>Encrypted secrets</h3><p>Credentials are stored with envelope encryption: per-workspace keys wrapped by a tenant key.</p></li>
       <li><h3>Auditable, and candid</h3><p>The source is Apache-2.0. The residual risks an operator should understand are in the guide's <a href="/docs/operate/secure/threat-model/">threat model and residual risks</a> and in the <a href="https://github.com/k-k1/agent-fleet/blob/v0.54.0/SECURITY.md">security policy</a>.</p></li>
     </ul>
@@ -253,54 +252,48 @@
 <section class="section section-alt" id="editions" aria-labelledby="editions-h">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">Editions</p>
       <h2 id="editions-h">Choose where it runs</h2>
-      <p>Start on one Linux host. Move to AWS when you need task-level isolation, and change your mind later if you want. Google Cloud is in preview.</p>
+      <p>For personal use, choose native on Linux or WSL2, or follow the Apple Silicon Mac guide. For a team, start with Docker Compose on one Linux host. On AWS, choose a single EC2 instance for a small team or ECS for task-level isolation.</p>
     </div>
     <div class="editions">
       <div class="edition recommended">
-        <span class="tag">Default</span>
-        <h3><code>compose</code></h3>
-        <p>For a team, on one Linux host with Docker, with automatic TLS and sign-in through your identity provider. One script takes it to a new release.</p>
+        <span class="tag">Team default</span>
+        <h3>Docker Compose</h3>
+        <p>Run on one Linux host with Docker, automatic TLS and sign-in through your identity provider.<br>
+          <a href="/docs/operate/compose/install/">Deploy with Docker Compose</a></p>
       </div>
       <div class="edition">
-        <span class="tag muted">No Docker</span>
-        <h3><code>native</code></h3>
-        <p>A single user on WSL2 or a personal Linux box. Installs into your home directory.</p>
+        <span class="tag muted">Personal · Linux or WSL2</span>
+        <h3>Native package</h3>
+        <p>Install into your home directory for single-user use on Linux or WSL2 without Docker.<br>
+          <a href="/docs/operate/native/install/">Install the native package</a></p>
       </div>
       <div class="edition">
-        <span class="tag muted">Mac, single user</span>
-        <h3>Apple Silicon</h3>
-        <p>For one user: the <code>compose</code> edition on Docker Desktop, OrbStack or colima, or the <code>native</code> package inside a Linux VM (Lima, an OrbStack machine). Intel Macs and team deployments on a Mac are not covered.</p>
+        <span class="tag muted">Personal · macOS</span>
+        <h3>Apple Silicon Mac</h3>
+        <p>For one user on Apple Silicon, run Docker Compose or install the native package in a Linux VM. The Console is served on localhost.<br>
+          <a href="/docs/operate/compose/macos/">Run on an Apple Silicon Mac</a></p>
       </div>
       <div class="edition">
-        <span class="tag muted">AWS, small team</span>
-        <h3><code>ec2-single</code></h3>
-        <p>Compose on one AWS VM, operated the same way as on your own host. Built and upgraded from AWS CloudShell with one command.</p>
+        <span class="tag muted">AWS · Small team</span>
+        <h3>Single EC2 instance</h3>
+        <p>Run Docker Compose on one EC2 instance. In AWS CloudShell, choose <code>ec2-single</code> in the interactive installer, answer its prompts and confirm the plan.<br>
+          <a href="/docs/operate/aws-ec2-single/">Deploy on a single EC2 instance</a></p>
       </div>
       <div class="edition">
-        <span class="tag muted">AWS, isolation</span>
-        <h3><code>ecs</code> · <code>ecs-ec2</code></h3>
-        <p>Task-level isolation, per-user fault isolation and rolling image replacement. Built and upgraded from AWS CloudShell with one command.</p>
+        <span class="tag muted">AWS · Task-level isolation</span>
+        <h3>Amazon ECS</h3>
+        <p>Choose ECS for task-level isolation, per-member fault isolation and rolling image replacement. Run workspaces on Fargate or an EC2 slot pool.<br>
+          <a href="/docs/operate/aws-ecs/install/">Deploy on Amazon ECS</a></p>
       </div>
       <div class="edition">
-        <span class="tag muted">Google Cloud, preview</span>
-        <h3><code>kubernetes</code> · GKE</h3>
-        <p>It runs on a GKE Standard cluster but is not supported for production yet: homes have no backup, and there are no browser features or per-member cost.</p>
+        <span class="tag muted">Google Cloud · Preview</span>
+        <h3>Kubernetes on GKE</h3>
+        <p>The Kubernetes runtime is available on GKE Standard as a preview for evaluation. Workspace home backups and workspace browser features are unavailable.<br>
+          <a href="/docs/operate/kubernetes/overview/">Read the Kubernetes overview</a></p>
       </div>
     </div>
-    <p class="more"><a href="/docs/operate/choose/">Choosing a deployment target, costs included →</a></p>
-
-    <div class="try">
-      <div>
-        <h3>Try it on your own machine</h3>
-        <p>The native edition needs Linux on x86_64 or arm64, WSL2, or a Linux VM on an Apple Silicon Mac, and no Docker. On a Mac you can also run the Compose edition on Docker Desktop, OrbStack or colima, for one user. Each member signs in to the agent CLIs with their own account from the Console.</p>
-        <p><a href="/docs/operate/native/install/">Installing the native edition</a> · <a href="/docs/operate/compose/install/">Setting up compose for a team</a> · <a href="/docs/operate/compose/macos/">Running on a Mac (Apple Silicon)</a></p>
-      </div>
-      <pre><code>curl -fsSL https://raw.githubusercontent.com/k-k1/agent-fleet-dist/main/install.sh | bash
-af start
-<span class="c"># then open http://localhost:8099</span></code></pre>
-    </div>
+    <p class="more"><a href="/docs/operate/choose/">Compare deployment options and AWS costs →</a></p>
   </div>
 </section>
 
@@ -309,7 +302,7 @@ af start
     <img src="/assets/brand/agent-fleet-banner.webp" width="1120" height="480" loading="lazy" decoding="async" alt="Agent Fleet illustration: agents at work in shipping containers around a lighthouse labelled Fleet Control">
     <h2 id="closing-h">Close your laptop. The agents keep working.</h2>
     <div class="actions">
-      <a class="btn btn-primary" href="/docs/operate/overview/">Get started</a>
+      <a class="btn btn-primary" href="#editions">Choose how to deploy</a>
       <a class="btn btn-ghost" href="/docs/">Read the guide</a>
     </div>
   </div>
