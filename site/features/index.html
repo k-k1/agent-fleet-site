@@ -122,7 +122,7 @@
         <h3>Approve a plan and commit from the Console</h3>
         <p>Use the conversation and commit graph panes to review the plan and the changes.</p>
         <ol class="case-steps">
-          <li>Start in Plan mode. You can approve the proposed plan, comment on it or select another session to review it.</li>
+          <li>Start in Plan mode. You can approve the proposed plan, comment on it or launch another session to review it.</li>
           <li>After approval, the agent starts work. Open the working copy’s changes beside the conversation to review them.</li>
           <li>Use the commit graph for that working copy to stage and commit the changes.</li>
         </ol>
@@ -170,7 +170,7 @@
           <li>Open the session and respond on its question card.</li>
           <li>The session resumes. Check the list for its completion status.</li>
         </ol>
-        <p class="note">For threaded Slack or Discord notifications, connect the chat bridge and enable “Reply to steer (two-way)”. It defaults to off.</p>
+        <p class="note">To reply from a session’s Slack or Discord notification thread, connect the chat bridge and enable “Reply to steer (two-way)”. It defaults to off.</p>
         <p class="more"><a href="/docs/user/start/phone/">Using it on a phone, in the guide →</a></p>
       </div>
       <figure class="shot"><a href="/assets/img/demo-phone-en.webp" data-lightbox><img src="/assets/img/demo-phone-en.webp" width="780" height="1840" loading="lazy" decoding="async" alt="Recording on a phone: the sessions overview shows a session asking a question; it is answered on the card and the session finishes"></a></figure>
@@ -542,7 +542,7 @@
         </li>
         <li>
           <h4>Browser pane</h4>
-          <p>Your dev server in a real browser inside the Console, with HMR, WebSockets and cookies working. <b class="num">2</b> per workspace, on desktop, tablet and phone. It is not available on ECS Fargate or the GKE preview.</p>
+          <p>Open your dev server inside the Console with support for HMR, WebSockets and cookies. Up to <b class="num">2</b> browser panes per workspace, on desktop, tablet and phone. Workspaces on ECS Fargate or Kubernetes (preview) lack browser support.</p>
           <p class="guide"><a href="/docs/user/preview/browser-pane/">In the guide →</a></p>
         </li>
         <li>
@@ -552,7 +552,7 @@
         </li>
         <li>
           <h4>Hand the browser to a person</h4>
-          <p>When an agent reaches a one-time code, it hands you the page. You type the code and press “Action complete”. This is not available on ECS Fargate or the GKE preview.</p>
+          <p>When an agent reaches a one-time code, it can hand you the page. Enter the code and select “Action complete”. Workspaces on ECS Fargate or Kubernetes (preview) lack browser support.</p>
           <p class="guide"><a href="/docs/user/preview/agent-browser/">In the guide →</a></p>
         </li>
         <li>

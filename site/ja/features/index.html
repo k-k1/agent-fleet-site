@@ -122,7 +122,7 @@
         <h3>Console でプランを承認し、コミットする</h3>
         <p>会話ペインとコミットグラフで、プランと作業コピーの変更を確認します。</p>
         <ol class="case-steps">
-          <li>プランモードで起動します。提示されたプランは承認、コメント、別セッションでのレビューができます。</li>
+          <li>プランモードで起動します。提示されたプランを承認したり、コメントしたり、レビュー用の別セッションを起動したりできます。</li>
           <li>承認後、エージェントは作業を始めます。会話の横に作業コピーの変更を開いて確認します。</li>
           <li>対象の作業コピーのコミットグラフで、変更をステージしてコミットします。</li>
         </ol>
@@ -542,7 +542,7 @@
         </li>
         <li>
           <h4>ブラウザペイン</h4>
-          <p>開発サーバーの画面を、Console の中の実際のブラウザで確認できます。HMR・WebSocket・Cookie も動きます。ワークスペースごとに <b class="num">2</b> つまで、PC・タブレット・スマートフォンで使えます。ECS の Fargate と GKE（プレビュー）では使えません。</p>
+          <p>開発サーバーを Console 内で開けます。HMR、WebSocket、Cookie に対応します。ブラウザペインはワークスペースごとに <b class="num">2</b> つまで、PC、タブレット、スマートフォンで使えます。ECS Fargate と Kubernetes（プレビュー版）のワークスペースではブラウザ機能は利用できません。</p>
           <p class="guide"><a href="/docs/ja/user/preview/browser-pane/">利用ガイド →</a></p>
         </li>
         <li>
@@ -552,7 +552,7 @@
         </li>
         <li>
           <h4>ブラウザを人に渡す</h4>
-          <p>エージェントがワンタイムコードの入力で止まったら、その画面をあなたに渡します。コードを入れて「操作完了」を押すだけです。ECS の Fargate と GKE（プレビュー）では使えません。</p>
+          <p>エージェントはワンタイムコードの入力を求められたとき、その画面をユーザーに渡せます。コードを入力して「操作完了」を選択します。ECS Fargate と Kubernetes（プレビュー版）のワークスペースではブラウザ機能は利用できません。</p>
           <p class="guide"><a href="/docs/ja/user/preview/agent-browser/">利用ガイド →</a></p>
         </li>
         <li>
@@ -898,7 +898,7 @@
           <h3>使用量と費用</h3>
           <p>モデルの使用量、利用枠、稼働時間、ワークスペースの費用を確認できます。</p>
         </div>
-        <figure class="shot"><a href="/assets/img/usage-ja.webp" data-lightbox><img src="/assets/img/usage-ja.webp" width="3000" height="2000" loading="lazy" decoding="async" alt="設定のエージェント使用量: 機能別に積み上げた 7 日分のトークンのグラフ、KPI のタイル、機能・エージェント・モデル別の内訳"></a></figure>
+        <figure class="shot"><a href="/assets/img/usage-ja.webp" data-lightbox><img src="/assets/img/usage-ja.webp" width="3000" height="2000" loading="lazy" decoding="async" alt="設定のエージェント使用量。機能別に積み上げた 30 日分のトークンのグラフ、KPI のタイル、機能・エージェント・モデル別の内訳"></a></figure>
       </div>
       <ul class="cards">
         <li>
