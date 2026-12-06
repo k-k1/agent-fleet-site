@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agent Fleet：AI コーディングエージェントの自社ホスト型運用基盤</title>
-  <meta name="description" content="Agent Fleet は、Claude Code・Codex・Copilot・Cursor などを自社サーバーでそのまま動かす運用基盤。全セッションを 1 つの Console で起動・追跡・操縦します。">
+  <title>Agent Fleet：AI コーディングエージェントのセルフホスト型運用基盤</title>
+  <meta name="description" content="Claude Code や Codex などのコーディングエージェントの CLI を、自分たちのインフラで実行。個人でもチームでも、1 つの Console からセッションを起動し、進捗の確認や操作ができます。">
   <link rel="canonical" href="https://agent-fleet.org/ja/">
   <link rel="alternate" hreflang="en" href="https://agent-fleet.org/">
   <link rel="alternate" hreflang="ja" href="https://agent-fleet.org/ja/">
   <link rel="alternate" hreflang="x-default" href="https://agent-fleet.org/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Agent Fleet">
-  <meta property="og:title" content="Agent Fleet：AI コーディングエージェントの自社ホスト型運用基盤">
-  <meta property="og:description" content="Agent Fleet は、Claude Code・Codex・Copilot・Cursor などを自社サーバーでそのまま動かす運用基盤。全セッションを 1 つの Console で起動・追跡・操縦します。">
+  <meta property="og:title" content="Agent Fleet：AI コーディングエージェントのセルフホスト型運用基盤">
+  <meta property="og:description" content="Claude Code や Codex などのコーディングエージェントの CLI を、自分たちのインフラで実行。個人でもチームでも、1 つの Console からセッションを起動し、進捗の確認や操作ができます。">
   <meta property="og:url" content="https://agent-fleet.org/ja/">
   <meta property="og:image" content="https://agent-fleet.org/og-ja.png">
   <meta property="og:image:width" content="1200">
@@ -52,11 +52,11 @@
 
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">自社ホスト · オープンソース（Apache-2.0）</p>
+    <p class="eyebrow">セルフホスト · オープンソース（Apache-2.0）</p>
     <h1><span class="nb">エージェントは</span><span class="nb">置き換えない。</span><span class="nb accent">運用する。</span></h1>
-    <p class="lead">Agent Fleet は、新しいエージェントフレームワークではありません。チームがいま使っているコーディングエージェントの CLI を、そのまま自社のサーバーで動かし、その周りを引き受けます。引き受けるのは、隔離されたワークスペース、本物の git worktree、そしてすべてのセッションの起動・追跡・操縦・費用の集計を 1 か所で行う Console です。</p>
+    <p class="lead">Agent Fleet は、個人の開発者やチームが、自分たちのインフラでコーディングエージェントを動かすための運用基盤です。使い慣れた CLI で複数の作業を別々の git worktree で進め、ブラウザの Console からセッションを起動・操作し、進捗や利用量を確認できます。</p>
     <div class="actions">
-      <a class="btn btn-primary" href="/docs/ja/operate/overview/">はじめる</a>
+      <a class="btn btn-primary" href="#editions">デプロイ先を選ぶ</a>
       <a class="btn btn-ghost" href="https://github.com/k-k1/agent-fleet">ソースを見る</a>
     </div>
     <div class="agents">
@@ -89,8 +89,8 @@
       </div>
       <div class="pillar">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <h3>社内で完結する</h3>
-        <p>1 社 1 配備で、自分たちのインフラの上で動くので、認証情報もソースも会話も外に出ません。コードは公開しているので、暗号化と隔離の実装を自分で確かめられます。</p>
+        <h3>自分たちのインフラで運用</h3>
+        <p>Agent Fleet とデータの保存先は、自分たちのインフラで運用します。エージェントの CLI や有効にした連携機能は、利用するモデル提供元やサービスにプロンプト、コード、セッションのデータを送ることがあります。</p>
       </div>
     </div>
   </div>
@@ -234,16 +234,15 @@
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">セキュリティ</p>
-      <h2 id="security-h">はじめから自社ホスト</h2>
-      <p>1 社 1 配備で、自分たちのインフラの上で動きます。会社どうしは、共有サービスの中の境界ではなく、配備そのものが別々であることで隔てられます。</p>
+      <h2 id="security-h">セルフホストのセキュリティ</h2>
+      <p>Control Plane、ワークスペース、ストレージを自分たちで運用します。企業で使う場合は会社ごとに配備を分け、AWS では配備ごとに AWS アカウントも分けます。</p>
     </div>
     <ul class="checks">
-      <li><h3>自分たちのインフラ</h3><p>Docker Compose で動かす Linux 1 台でも、AWS でも、Google Cloud の GKE（プレビュー）でも、1 人で使うなら Apple Silicon の Mac でも、中身は同じです。</p></li>
-      <li><h3>隔離されたワークスペース</h3><p>メンバーごとに持続するコンテナを用意し、cgroup で CPU とメモリを制限して、ネットワークも利用者ごとに隔離します。Docker を使わない native 版では bubblewrap のサンドボックスです。</p></li>
+      <li><h3>ランタイムごとのワークスペースの隔離</h3><p>チームで使う場合、ホスト 1 台なら Docker コンテナ、AWS の ECS ならタスクでワークスペースを実行します。個人向けの native パッケージは bubblewrap のサンドボックスを使います。ランタイムごとの違いは<a href="/docs/ja/ref/deploy-targets/">配備形態</a>を参照してください。</p></li>
       <li><h3>自社の IdP でサインイン</h3><p>Google、Microsoft Entra ID、Okta などの OIDC のプロバイダーや、GitHub の組織でサインインできます。テナントがあり、メンバー、テナント管理者、配備管理者のロールがあります。</p></li>
       <li><h3>契約はメンバーごと</h3><p>エージェントの CLI には、メンバーが自分のアカウントでサインインします。配備が AI プロバイダーの認証情報を同梱したり共有したりすることはありません。</p></li>
-      <li><h3>外向きの通信を記録</h3><p>AWS では、オプションの egress ゲートウェイ（プレビュー）を通すと、ワークスペースの通信が 1 つのアドレスから出ていき、接続ごとにどのワークスペースのものかが記録され、許可リストで制限もできます。制限するときは、SSH の git やデータベースなど Web 以外の通信も、管理者が宛先とポートを指定したものだけを通します。<a href="/docs/ja/operate/choose/#aws-の外向きの経路を選ぶ">外向きの経路の選び方</a></p></li>
-      <li><h3>監査ログ</h3><p>何かを変える・消す操作は、誰がしたかと一緒にテナントの監査ログに残ります。ターミナルの入出力は保存しません。</p></li>
+      <li><h3>外向きの通信を記録</h3><p>ECS では、オプションの egress ゲートウェイ（プレビュー）を通すと、ワークスペースの通信が 1 つのアドレスから出ていき、接続ごとにどのワークスペースのものかが記録され、許可リストで制限もできます。制限するときは、SSH の git やデータベースなど Web 以外の通信も、管理者が宛先とポートを指定したものだけを通します。<a href="/docs/ja/operate/choose/#aws-の外向きの経路を選ぶ">外向きの経路の選び方</a></p></li>
+      <li><h3>監査ログ</h3><p>変更や削除の操作は、誰が行ったかと一緒にテナントの監査ログに残ります。ターミナルの入出力は監査ログの対象外です。</p></li>
       <li><h3>シークレットは暗号化して保存</h3><p>認証情報はエンベロープ暗号化で保存します。ワークスペースごとのキーを、テナントのキーでラップします。</p></li>
       <li><h3>確かめられる、隠さない</h3><p>ソースは Apache-2.0 で公開しています。運用者が理解しておくべき残るリスクは、利用ガイドの<a href="/docs/ja/operate/secure/threat-model/">脅威モデルと残るリスク</a>と、<a href="https://github.com/k-k1/agent-fleet/blob/v0.54.0/SECURITY.md">セキュリティポリシー</a>（英語）に書いています。</p></li>
     </ul>
@@ -253,54 +252,48 @@
 <section class="section section-alt" id="editions" aria-labelledby="editions-h">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">エディション</p>
-      <h2 id="editions-h">どこで動かすかを選ぶ</h2>
-      <p>最初は Linux 1 台で始められます。タスク単位の隔離が必要になったら AWS へ移せます。あとから選び直すこともできます。Google Cloud はプレビューです。</p>
+      <h2 id="editions-h">デプロイ先を選ぶ</h2>
+      <p>個人で使うなら Linux・WSL2 の native パッケージか、Apple Silicon Mac 向けの手順を選びます。チームなら Linux 1 台に Docker Compose で始められます。AWS では、小規模チームなら EC2 1 台、タスク単位の隔離が必要なら ECS が選べます。</p>
     </div>
     <div class="editions">
       <div class="edition recommended">
-        <span class="tag">既定</span>
-        <h3><code>compose</code></h3>
-        <p>チームで使う版です。Docker のある Linux 1 台で動き、TLS は自動で設定され、サインインには自社の IdP を使います。新しいリリースへは 1 つのスクリプトで上げられます。</p>
+        <span class="tag">チーム向けの既定</span>
+        <h3>Docker Compose</h3>
+        <p>Docker の入った Linux 1 台で動かします。TLS は自動で設定され、サインインには自社の IdP を使います。<br>
+          <a href="/docs/ja/operate/compose/install/">Docker Compose でデプロイする</a></p>
       </div>
       <div class="edition">
-        <span class="tag muted">Docker なし</span>
-        <h3><code>native</code></h3>
-        <p>WSL2 や個人の Linux で、1 人で使う版です。ホームディレクトリにインストールします。</p>
+        <span class="tag muted">個人 · Linux / WSL2</span>
+        <h3>native パッケージ</h3>
+        <p>Linux や WSL2 で 1 人で使う場合に、Docker を使わずホームディレクトリにインストールします。<br>
+          <a href="/docs/ja/operate/native/install/">native パッケージをインストールする</a></p>
       </div>
       <div class="edition">
-        <span class="tag muted">Mac・1 人で使う</span>
-        <h3>Apple Silicon</h3>
-        <p>1 人で使う場合に、Docker Desktop・OrbStack・colima 上の <code>compose</code> 版か、Linux の VM（Lima、OrbStack のマシン）の中の <code>native</code> パッケージで動かせます。Intel の Mac と、Mac でのチーム向け配備は対象外です。</p>
+        <span class="tag muted">個人 · macOS</span>
+        <h3>Mac（Apple Silicon）</h3>
+        <p>Apple Silicon Mac で 1 人で使う場合は、Docker Compose か、Linux VM 内の native パッケージで動かせます。Console には localhost からアクセスします。<br>
+          <a href="/docs/ja/operate/compose/macos/">macOS（Apple Silicon）で動かす</a></p>
       </div>
       <div class="edition">
-        <span class="tag muted">AWS・小規模チーム</span>
-        <h3><code>ec2-single</code></h3>
-        <p>compose を AWS の VM 1 台で動かす版です。運用の仕方は compose と同じです。AWS CloudShell から 1 つのコマンドで作成・アップグレードできます。</p>
+        <span class="tag muted">AWS · 小規模チーム</span>
+        <h3>EC2 インスタンス 1 台</h3>
+        <p>EC2 インスタンス 1 台で Docker Compose を動かします。AWS CloudShell で対話式インストーラーを実行し、<code>ec2-single</code> を選んで質問に答え、構築計画を確認します。<br>
+          <a href="/docs/ja/operate/aws-ec2-single/">EC2 インスタンス 1 台にデプロイする</a></p>
       </div>
       <div class="edition">
-        <span class="tag muted">AWS・隔離</span>
-        <h3><code>ecs</code> · <code>ecs-ec2</code></h3>
-        <p>タスク単位の隔離、利用者ごとの障害の切り分け、イメージの順次入れ替えに対応した版です。AWS CloudShell から 1 つのコマンドで作成・アップグレードできます。</p>
+        <span class="tag muted">AWS · タスク単位の隔離</span>
+        <h3>Amazon ECS</h3>
+        <p>タスク単位の隔離、メンバーごとの障害の分離、イメージのローリング更新に対応します。ワークスペースは Fargate または EC2 スロットプールで動かします。<br>
+          <a href="/docs/ja/operate/aws-ecs/install/">Amazon ECS にデプロイする</a></p>
       </div>
       <div class="edition">
-        <span class="tag muted">Google Cloud・プレビュー</span>
-        <h3><code>kubernetes</code> · GKE</h3>
-        <p>GKE Standard のクラスターで動きますが、本番向けのサポートはまだです。ホームのバックアップ、ブラウザの機能、メンバーごとの費用はありません。</p>
+        <span class="tag muted">Google Cloud · プレビュー</span>
+        <h3>GKE 上の Kubernetes</h3>
+        <p>GKE Standard で Kubernetes ランタイムを検証用のプレビューとして利用できます。ワークスペースのホームのバックアップとブラウザ機能は利用できません。<br>
+          <a href="/docs/ja/operate/kubernetes/overview/">Kubernetes 構成の全体像を見る</a></p>
       </div>
     </div>
-    <p class="more"><a href="/docs/ja/operate/choose/">配備先の選び方（費用つき）→</a></p>
-
-    <div class="try">
-      <div>
-        <h3>手元のマシンで試す</h3>
-        <p>native 版は x86_64 か arm64 の Linux、WSL2、または Apple Silicon の Mac 上の Linux VM で動き、Docker は要りません。Mac では、1 人で使う場合に限り、Docker Desktop・OrbStack・colima 上の compose 版も使えます。エージェントの CLI には、各メンバーが Console から自分のアカウントでサインインします。</p>
-        <p><a href="/docs/ja/operate/native/install/">native 版を入れる</a> · <a href="/docs/ja/operate/compose/install/">チーム向けに compose を構築する</a> · <a href="/docs/ja/operate/compose/macos/">Mac（Apple Silicon）で動かす</a></p>
-      </div>
-      <pre><code>curl -fsSL https://raw.githubusercontent.com/k-k1/agent-fleet-dist/main/install.sh | bash
-af start
-<span class="c"># そのあとブラウザで http://localhost:8099 を開く</span></code></pre>
-    </div>
+    <p class="more"><a href="/docs/ja/operate/choose/">デプロイ先と AWS の費用を比較する →</a></p>
   </div>
 </section>
 
@@ -309,7 +302,7 @@ af start
     <img src="/assets/brand/agent-fleet-banner.webp" width="1120" height="480" loading="lazy" decoding="async" alt="Agent Fleet のイラスト。Fleet Control と書かれた灯台のまわりで、コンテナの中のエージェントたちが働いている">
     <h2 id="closing-h">ノートを閉じても、エージェントは動き続けます。</h2>
     <div class="actions">
-      <a class="btn btn-primary" href="/docs/ja/operate/overview/">はじめる</a>
+      <a class="btn btn-primary" href="#editions">デプロイ先を選ぶ</a>
       <a class="btn btn-ghost" href="/docs/ja/">ガイドを読む</a>
     </div>
   </div>
