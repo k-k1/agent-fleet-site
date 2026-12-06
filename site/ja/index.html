@@ -38,7 +38,7 @@
       <a href="/ja/features/">機能</a>
       <a href="#upstream">CLI の更新</a>
       <a href="#security">セキュリティ</a>
-      <a href="#editions">デプロイ</a>
+      <a href="#editions">エディション</a>
       <a href="/docs/ja/">ドキュメント</a>
     </nav>
     <div class="header-end">
@@ -54,7 +54,7 @@
   <div class="wrap">
     <p class="eyebrow">セルフホスト · オープンソース（Apache-2.0）</p>
     <h1><span class="nb">エージェントは</span><span class="nb">置き換えない。</span><span class="nb accent">運用する。</span></h1>
-    <p class="lead">Agent Fleet は、個人の開発者やチームが、自分たちのインフラでコーディングエージェントを動かすための運用基盤です。使い慣れた CLI で複数の作業を別々の Git ワークツリーで進め、ブラウザの Console からセッションを起動・操作し、進捗や利用量を確認できます。</p>
+    <p class="lead">Agent Fleet は、個人の開発者やチームが、自分たちのインフラでコーディングエージェントを動かすための運用基盤です。使い慣れた CLI で複数の作業を別々の git worktree で進め、ブラウザの Console からセッションを起動・操作し、進捗や利用量を確認できます。</p>
     <div class="actions">
       <a class="btn btn-primary" href="#editions">デプロイ先を選ぶ</a>
       <a class="btn btn-ghost" href="https://github.com/k-k1/agent-fleet">ソースを見る</a>
@@ -235,7 +235,7 @@
     <div class="section-head">
       <p class="kicker">セキュリティ</p>
       <h2 id="security-h">セルフホストのセキュリティ</h2>
-      <p>Control Plane、ワークスペース、ストレージを自分たちで運用します。企業で使う場合は会社ごとにデプロイを分け、AWS ではデプロイごとに AWS アカウントも分けます。</p>
+      <p>Control Plane、ワークスペース、ストレージを自分たちで運用します。企業で使う場合は会社ごとに配備を分け、AWS では配備ごとに AWS アカウントも分けます。</p>
     </div>
     <ul class="checks">
       <li><h3>ランタイムごとのワークスペースの隔離</h3><p>チームで使う場合、ホスト 1 台なら Docker コンテナ、AWS の ECS ならタスクでワークスペースを実行します。個人向けの native パッケージは bubblewrap のサンドボックスを使います。ランタイムごとの違いは<a href="/docs/ja/ref/deploy-targets/">配備形態</a>を参照してください。</p></li>
@@ -290,7 +290,7 @@
         <span class="tag muted">Google Cloud · プレビュー</span>
         <h3>GKE 上の Kubernetes</h3>
         <p>GKE Standard で Kubernetes ランタイムを検証用のプレビューとして利用できます。ワークスペースのホームのバックアップとブラウザ機能は利用できません。<br>
-          <a href="/docs/ja/operate/kubernetes/overview/">Kubernetes デプロイの全体像を見る</a></p>
+          <a href="/docs/ja/operate/kubernetes/overview/">Kubernetes 構成の全体像を見る</a></p>
       </div>
     </div>
     <p class="more"><a href="/docs/ja/operate/choose/">デプロイ先と AWS の費用を比較する →</a></p>
