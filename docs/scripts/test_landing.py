@@ -13,6 +13,7 @@ class ShelfDescriptionTests(unittest.TestCase):
                 with self.subTest(title=title, opening=opening):
                     self.assertEqual(_predicate(title + opening + text, "ja"), text)
 
-    def test_english_reference_with_bold_link_text(self):
-        self.assertEqual(_predicate("The [**Reference**](/docs/ref/) documents supported features.", "en"),
-                         "Supported features.")
+    def test_english_reference_opening(self):
+        for title in ("**The [Reference](/docs/ref/)**", "The [**Reference**](/docs/ref/)"):
+            with self.subTest(title=title):
+                self.assertEqual(_predicate(title + " documents supported features.", "en"), "Supported features.")

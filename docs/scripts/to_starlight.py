@@ -87,7 +87,7 @@ def _plain(md: str) -> str:
 
 # A shelf title can introduce the Japanese description with は or では, with an optional comma.
 # The guide has used both bold links and links with bold text.
-BOLD_LINK = r"(?:\*\*\[[^\]]+\]\([^)]*\)\*\*|\[\*\*[^\]]+\*\*\]\([^)]*\))"
+BOLD_LINK = r"(?:\*\*[^*]*\]\([^)]*\)[^*]*\*\*|\[\*\*[^\]]+\*\*\]\([^)]*\))"
 SUBJECT = {"ja": re.compile(rf"\A{BOLD_LINK} ?(?:では|は)、?"),
            "en": re.compile(rf"\A(?:The )?{BOLD_LINK} [a-z]+ ")}
 
