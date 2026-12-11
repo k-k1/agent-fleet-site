@@ -251,13 +251,13 @@
           <p class="guide"><a href="/docs/user/fleet/pr-feedback/#pr-watches-from-sessions">In the guide →</a></p>
         </li>
         <li>
-          <h4>Handoff</h4>
-          <p>Carry a conversation over to another agent. The operator drafts the summary, and you confirm it before anything starts.</p>
-          <p class="guide"><a href="/docs/user/sessions/handoff/#hand-off">In the guide →</a></p>
+          <h4>Handoff proposals</h4>
+          <p>An agent can propose a handoff in the chat. Review or edit the first prompt, then choose an agent and model for the new session.</p>
+          <p class="guide"><a href="/docs/user/sessions/handoff/#choose-a-way">In the guide →</a></p>
         </li>
         <li>
           <h4>Move to another agent</h4>
-          <p>Carry on in another agent kind with no AI summary in between: the conversation goes into a handover file, the new agent starts in the same working copy, and the original session stops. A session stopped at its usage limit offers the move itself.</p>
+          <p>Start a new session in the same working copy with the same supported agent kind or a different one. The new session reads a handover file and can take a note in its first prompt. The original session stops.</p>
           <p class="guide"><a href="/docs/user/sessions/handoff/#move-to-another-agent">In the guide →</a></p>
         </li>
       </ul>
@@ -423,6 +423,11 @@
           <p class="guide"><a href="/docs/user/sessions/from-issues/#read-the-list">In the guide →</a></p>
         </li>
         <li>
+          <h4>Work items by lane</h4>
+          <p>In the fleet overview, select “By lane” to group issues, tickets and pull requests by stage. Filter by project or open an item to link a running or stopped session.</p>
+          <p class="guide"><a href="/docs/user/fleet/overview/#see-work-items-by-lane">In the guide →</a></p>
+        </li>
+        <li>
           <h4>CI and conflict status</h4>
           <p>The list shows the latest known CI and conflict status for open GitHub and Bitbucket pull requests. Opening the details fetches fresh status and shows reviews and diff size.</p>
           <p class="guide"><a href="/docs/user/sessions/from-issues/#opening-a-pull-request">In the guide →</a></p>
@@ -577,7 +582,7 @@
         </li>
         <li>
           <h4>Toolchains</h4>
-          <p>The exact JDK (Temurin and Corretto) and Node.js patch in use, an update to the newest patch with no restart, and Uninstall for the versions you no longer need.</p>
+          <p>Workspaces default to Node.js 24 LTS. Select Node.js 22 if your project requires it. Settings shows the exact Node.js and JDK patch in use and lets you update or uninstall versions.</p>
           <p class="guide"><a href="/docs/user/workspace/toolchains/">In the guide →</a></p>
         </li>
       </ul>
@@ -659,6 +664,11 @@
           <p class="guide"><a href="/docs/user/integrations/ops-monitoring/">In the guide →</a></p>
         </li>
         <li>
+          <h4>Multiple ops connections</h4>
+          <p>Label several Grafana, CloudWatch or AWS connections by environment or account. Each custom assistant can use a particular connection or all connections for a tool.</p>
+          <p class="guide"><a href="/docs/user/integrations/ops-monitoring/#connect-several-instances-or-accounts">In the guide →</a></p>
+        </li>
+        <li>
           <h4>AWS tools, read-only first</h4>
           <p>The Agent Toolkit for AWS starts read-only. Write tools are a separate switch, and they can change real resources.</p>
           <p class="guide"><a href="/docs/user/integrations/ops-monitoring/">In the guide →</a></p>
@@ -691,7 +701,7 @@
       <ul class="cards">
         <li>
           <h4>Your MCP servers</h4>
-          <p>Register a remote server with no authentication, a Bearer token, custom headers or OAuth, or run a stdio server. Secrets are stored encrypted, and an OAuth token stays in the workspace behind a local relay, never in a CLI's configuration. Attach servers to sessions and to the assistants you create, from Settings › MCP servers (used by sessions).</p>
+          <p>Register a remote server with no authentication, a Bearer token, custom headers or OAuth, or run a stdio server. Secrets are stored encrypted, and an OAuth token stays in the workspace behind a local relay, never in a CLI's configuration. A connected OAuth server offers “Sign in again”. Attach servers to sessions and to the assistants you create, from Settings › MCP servers (used by sessions).</p>
           <p class="guide"><a href="/docs/user/integrations/mcp-servers/">In the guide →</a></p>
         </li>
         <li>
@@ -972,8 +982,8 @@
         <a href="https://github.com/k-k1/agent-fleet">Source</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">Releases</a>
         <a href="/docs/">Documentation</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.55.0/SECURITY.md">Security policy</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.55.0/LICENSE">License (Apache-2.0)</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.56.0/SECURITY.md">Security policy</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.56.0/LICENSE">License (Apache-2.0)</a>
         <a href="/ja/features/" hreflang="ja" lang="ja">日本語</a>
       </nav>
     </div>

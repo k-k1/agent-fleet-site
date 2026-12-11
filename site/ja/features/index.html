@@ -251,13 +251,13 @@
           <p class="guide"><a href="/docs/ja/user/fleet/pr-feedback/#セッションからの-pr-ウォッチ">利用ガイド →</a></p>
         </li>
         <li>
-          <h4>引き継ぎ</h4>
-          <p>会話を別のエージェントへ引き継ぎます。要約はオペレーターが下書きし、あなたが確かめてから始まります。</p>
-          <p class="guide"><a href="/docs/ja/user/sessions/handoff/#引き継ぐ">利用ガイド →</a></p>
+          <h4>引き継ぎの提案</h4>
+          <p>エージェントがチャットで引き継ぎを提案できます。最初の指示を確認・編集して、新しいセッションのエージェントとモデルを選びます。</p>
+          <p class="guide"><a href="/docs/ja/user/sessions/handoff/#どれを使うか">利用ガイド →</a></p>
         </li>
         <li>
           <h4>別のエージェントへ移す</h4>
-          <p>AI の要約を挟まずに、別の種類のエージェントで続けます。会話は引き継ぎファイルに書き出され、新しいエージェントが同じ作業コピーで起動し、元のセッションは止まります。利用上限で止まったセッションには、移動の案内が出ます。</p>
+          <p>同じ作業コピーで、対応する同じ種類のエージェントや別の種類のエージェントに移動できます。新しいセッションは引き継ぎファイルを読み、最初の指示にメモも添えられます。元のセッションは止まります。</p>
           <p class="guide"><a href="/docs/ja/user/sessions/handoff/#別のエージェントへ移す">利用ガイド →</a></p>
         </li>
       </ul>
@@ -423,6 +423,11 @@
           <p class="guide"><a href="/docs/ja/user/sessions/from-issues/#一覧を読む">利用ガイド →</a></p>
         </li>
         <li>
+          <h4>作業項目をレーンで見る</h4>
+          <p>セッション一覧の「レーン別」で Issue・チケット・プルリクエストを進み具合ごとに表示します。プロジェクトで絞り込み、項目の詳細から稼働中・停止中のセッションを紐づけられます。</p>
+          <p class="guide"><a href="/docs/ja/user/fleet/overview/#作業項目をレーンで見る">利用ガイド →</a></p>
+        </li>
+        <li>
           <h4>CI と競合の状態</h4>
           <p>一覧には、開いている GitHub と Bitbucket のプルリクエストの直近の CI と競合の状態が表示されます。詳細画面を開くと状態を再取得し、レビューと差分の規模も表示します。</p>
           <p class="guide"><a href="/docs/ja/user/sessions/from-issues/#プルリクエストを開いたとき">利用ガイド →</a></p>
@@ -577,7 +582,7 @@
         </li>
         <li>
           <h4>ツールチェーン</h4>
-          <p>使っている JDK（Temurin と Corretto）と Node.js の正確なパッチが分かり、新しいパッチへは再起動なしで更新できます。要らなくなったバージョンはアンインストールできます。</p>
+          <p>ワークスペースは Node.js 24 LTS が既定です。プロジェクトに必要なら Node.js 22 を選べます。設定では Node.js や JDK のパッチバージョンを確認し、更新やアンインストールができます。</p>
           <p class="guide"><a href="/docs/ja/user/workspace/toolchains/">利用ガイド →</a></p>
         </li>
       </ul>
@@ -659,6 +664,11 @@
           <p class="guide"><a href="/docs/ja/user/integrations/ops-monitoring/">利用ガイド →</a></p>
         </li>
         <li>
+          <h4>運用・監視の接続を複数登録</h4>
+          <p>Grafana・CloudWatch・AWS の接続を環境やアカウントごとにラベル付きで登録します。自分で作ったアシスタントには、ツールごとに個別またはすべての接続を選べます。</p>
+          <p class="guide"><a href="/docs/ja/user/integrations/ops-monitoring/#複数のインスタンスやアカウントをつなぐ">利用ガイド →</a></p>
+        </li>
+        <li>
           <h4>AWS のツールは読み取りから</h4>
           <p>Agent Toolkit for AWS は読み取り専用で始まります。書き込み用のツールは別の設定でオンにするもので、オンにすると実際のリソースを変更できます。</p>
           <p class="guide"><a href="/docs/ja/user/integrations/ops-monitoring/">利用ガイド →</a></p>
@@ -691,7 +701,7 @@
       <ul class="cards">
         <li>
           <h4>自分の MCP サーバー</h4>
-          <p>リモートのサーバーを、認証なし・Bearer トークン・カスタムヘッダー・OAuth のどれかで登録できます。stdio のサーバーも動かせます。シークレットは暗号化して保存し、OAuth のトークンはワークスペース内の中継の奥に置くので、CLI の設定には書かれません。設定の「MCP サーバー（セッションで使う）」から、セッションと、自分で作ったアシスタントに付けられます。</p>
+          <p>リモートのサーバーを、認証なし・Bearer トークン・カスタムヘッダー・OAuth のどれかで登録できます。stdio のサーバーも動かせます。シークレットは暗号化して保存し、OAuth のトークンはワークスペース内の中継の奥に置くので、CLI の設定には書かれません。接続済みの OAuth サーバーでは「もう一度サインイン」を選べます。設定の「MCP サーバー（セッションで使う）」から、セッションと、自分で作ったアシスタントに付けられます。</p>
           <p class="guide"><a href="/docs/ja/user/integrations/mcp-servers/">利用ガイド →</a></p>
         </li>
         <li>
@@ -972,8 +982,8 @@
         <a href="https://github.com/k-k1/agent-fleet">ソース</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">リリース</a>
         <a href="/docs/ja/">ドキュメント</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.55.0/SECURITY.md">セキュリティポリシー</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.55.0/LICENSE">ライセンス（Apache-2.0）</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.56.0/SECURITY.md">セキュリティポリシー</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.56.0/LICENSE">ライセンス（Apache-2.0）</a>
         <a href="/features/" hreflang="en" lang="en">English</a>
       </nav>
     </div>
