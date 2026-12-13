@@ -510,6 +510,11 @@
           <p class="guide"><a href="/docs/ja/user/sessions/cleanup/#複数のワークツリーの停止中セッションをまとめてアーカイブする">利用ガイド →</a></p>
         </li>
         <li>
+          <h4>Git ホスティングをつなぐ</h4>
+          <p>GitHub・Bitbucket・GitLab・Gitea・Forgejo をつなぎます。プライベートリポジトリを一覧から選び、トークンの入力を求められず HTTPS で clone や push ができます。GitLab・Gitea・Forgejo ではパーソナルアクセストークンを使います。</p>
+          <p class="guide"><a href="/docs/ja/user/code/connect-git/#gitlabgiteaforgejo-を接続する">利用ガイド →</a></p>
+        </li>
+        <li>
           <h4>内蔵の Git ホスティング</h4>
           <p>Git LFS 付きの内部リポジトリを、テナントの中で共有できます。リポジトリ数と LFS の容量の上限は管理者が設定します。</p>
           <p class="guide"><a href="/docs/ja/user/code/internal-git/">利用ガイド →</a></p>
@@ -660,13 +665,18 @@
       <ul class="cards">
         <li>
           <h4>SRE アシスタント <span class="flag flag-exp">実験的</span></h4>
-          <p>PagerDuty・Grafana・CloudWatch・AWS を読みます。読み取り専用で、セッションは起動できません。アラートが自動で届く仕組みはなく、調べるときはこちらから聞きます。</p>
+          <p>PagerDuty・Grafana・CloudWatch・Zabbix 5.0／5.2・AWS を読みます。読み取り専用で、セッションは起動できません。アラートが自動で届く仕組みはなく、調べるときはこちらから聞きます。</p>
           <p class="guide"><a href="/docs/ja/user/integrations/ops-monitoring/">利用ガイド →</a></p>
         </li>
         <li>
           <h4>運用・監視の接続を複数登録</h4>
-          <p>Grafana・CloudWatch・AWS の接続を環境やアカウントごとにラベル付きで登録します。自分で作ったアシスタントには、ツールごとに個別またはすべての接続を選べます。</p>
+          <p>Grafana・CloudWatch・Zabbix・AWS の接続を環境やアカウントごとにラベル付きで登録します。自分で作ったアシスタントには、ツールごとに個別またはすべての接続を選べます。</p>
           <p class="guide"><a href="/docs/ja/user/integrations/ops-monitoring/#複数のインスタンスやアカウントをつなぐ">利用ガイド →</a></p>
+        </li>
+        <li>
+          <h4>Zabbix 5.0 と 5.2</h4>
+          <p>Zabbix の接続をラベル付きで複数登録できます。SRE アシスタント、自分で作ったアシスタント、エージェントのセッションから監視データを読み取り専用で参照できます。</p>
+          <p class="guide"><a href="/docs/ja/user/integrations/ops-monitoring/#zabbix">利用ガイド →</a></p>
         </li>
         <li>
           <h4>AWS のツールは読み取りから</h4>
@@ -699,6 +709,21 @@
         </div>
       </div>
       <ul class="cards">
+        <li>
+          <h4>MCP カタログ</h4>
+          <p>有効な配備では、公式 MCP Registry を Console で検索し、リモートサーバーを追加できます。バッジは mcporigin の判定で、メンバーが追加できる警告以外のレベルはテナントが決めます。</p>
+          <p class="guide"><a href="/docs/ja/user/integrations/mcp-servers/#mcp-カタログから追加する">利用ガイド →</a></p>
+        </li>
+        <li>
+          <h4>MCP カタログから配る</h4>
+          <p>テナント管理者は、カタログの定義をテストして、アシスタントやセッションへ固定版として配布できます。サインイン先の変更を確認し、新しいカタログの版を採用することもできます。</p>
+          <p class="guide"><a href="/docs/ja/admin/mcp-distribute/#mcp-カタログからサーバーを配布する">利用ガイド →</a></p>
+        </li>
+        <li>
+          <h4>おすすめ MCP サーバー</h4>
+          <p>管理者は mcporigin のおすすめリストを確認して適用できます。メンバーには適用済みの項目がカタログの上に表示され、初回確認後の自動更新は任意です。</p>
+          <p class="guide"><a href="/docs/ja/admin/mcp-distribute/#おすすめリストを選ぶ">利用ガイド →</a></p>
+        </li>
         <li>
           <h4>自分の MCP サーバー</h4>
           <p>リモートのサーバーを、認証なし・Bearer トークン・カスタムヘッダー・OAuth のどれかで登録できます。stdio のサーバーも動かせます。シークレットは暗号化して保存し、OAuth のトークンはワークスペース内の中継の奥に置くので、CLI の設定には書かれません。接続済みの OAuth サーバーでは「もう一度サインイン」を選べます。設定の「MCP サーバー（セッションで使う）」から、セッションと、自分で作ったアシスタントに付けられます。</p>
@@ -982,8 +1007,8 @@
         <a href="https://github.com/k-k1/agent-fleet">ソース</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">リリース</a>
         <a href="/docs/ja/">ドキュメント</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.56.0/SECURITY.md">セキュリティポリシー</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.56.0/LICENSE">ライセンス（Apache-2.0）</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.57.0/SECURITY.md">セキュリティポリシー</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.57.0/LICENSE">ライセンス（Apache-2.0）</a>
         <a href="/features/" hreflang="en" lang="en">English</a>
       </nav>
     </div>

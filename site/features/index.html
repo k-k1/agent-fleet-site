@@ -510,6 +510,11 @@
           <p class="guide"><a href="/docs/user/sessions/cleanup/#archive-stopped-sessions-of-several-worktrees-at-once">In the guide →</a></p>
         </li>
         <li>
+          <h4>Connect Git hosting</h4>
+          <p>Connect GitHub, Bitbucket, GitLab, Gitea or Forgejo. Browse private repositories and clone or push over HTTPS without token prompts; GitLab, Gitea and Forgejo use a personal access token.</p>
+          <p class="guide"><a href="/docs/user/code/connect-git/#connect-gitlab-gitea-or-forgejo">In the guide →</a></p>
+        </li>
+        <li>
           <h4>Built-in git hosting</h4>
           <p>Internal repositories with Git LFS, shared within your tenant. An administrator sets how many and how much LFS storage.</p>
           <p class="guide"><a href="/docs/user/code/internal-git/">In the guide →</a></p>
@@ -660,13 +665,18 @@
       <ul class="cards">
         <li>
           <h4>SRE assistant <span class="flag flag-exp">Experimental</span></h4>
-          <p>Reads PagerDuty, Grafana, CloudWatch and AWS. Read-only: it cannot start sessions, and alerts do not arrive on their own; you have to ask.</p>
+          <p>Reads PagerDuty, Grafana, CloudWatch, Zabbix 5.0/5.2 and AWS. Read-only: it cannot start sessions, and alerts do not arrive on their own; you have to ask.</p>
           <p class="guide"><a href="/docs/user/integrations/ops-monitoring/">In the guide →</a></p>
         </li>
         <li>
           <h4>Multiple ops connections</h4>
-          <p>Label several Grafana, CloudWatch or AWS connections by environment or account. Each custom assistant can use a particular connection or all connections for a tool.</p>
+          <p>Label several Grafana, CloudWatch, Zabbix or AWS connections by environment or account. Each custom assistant can use a particular connection or all connections for a tool.</p>
           <p class="guide"><a href="/docs/user/integrations/ops-monitoring/#connect-several-instances-or-accounts">In the guide →</a></p>
+        </li>
+        <li>
+          <h4>Zabbix 5.0 and 5.2</h4>
+          <p>Add several labeled Zabbix connections. The SRE assistant, custom assistants and agent sessions can query their monitoring data read-only.</p>
+          <p class="guide"><a href="/docs/user/integrations/ops-monitoring/#zabbix">In the guide →</a></p>
         </li>
         <li>
           <h4>AWS tools, read-only first</h4>
@@ -699,6 +709,21 @@
         </div>
       </div>
       <ul class="cards">
+        <li>
+          <h4>MCP catalog</h4>
+          <p>When enabled, search the official MCP Registry and add remote servers from the Console. Badges come from mcporigin, and the tenant chooses which non-warning levels members may add.</p>
+          <p class="guide"><a href="/docs/user/integrations/mcp-servers/#add-a-server-from-the-mcp-catalog">In the guide →</a></p>
+        </li>
+        <li>
+          <h4>Distribute from the MCP catalog</h4>
+          <p>A tenant administrator can test and distribute a pinned catalog definition to assistants or sessions, review a changed sign-in server and adopt a newer catalog version.</p>
+          <p class="guide"><a href="/docs/admin/mcp-distribute/#distribute-a-server-from-the-mcp-catalog">In the guide →</a></p>
+        </li>
+        <li>
+          <h4>Featured MCP servers</h4>
+          <p>Administrators can review and apply mcporigin’s featured list. Members see the applied entries above the catalog, and automatic updates are optional after the first review.</p>
+          <p class="guide"><a href="/docs/admin/mcp-distribute/#choose-the-featured-list">In the guide →</a></p>
+        </li>
         <li>
           <h4>Your MCP servers</h4>
           <p>Register a remote server with no authentication, a Bearer token, custom headers or OAuth, or run a stdio server. Secrets are stored encrypted, and an OAuth token stays in the workspace behind a local relay, never in a CLI's configuration. A connected OAuth server offers “Sign in again”. Attach servers to sessions and to the assistants you create, from Settings › MCP servers (used by sessions).</p>
@@ -982,8 +1007,8 @@
         <a href="https://github.com/k-k1/agent-fleet">Source</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">Releases</a>
         <a href="/docs/">Documentation</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.56.0/SECURITY.md">Security policy</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.56.0/LICENSE">License (Apache-2.0)</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.57.0/SECURITY.md">Security policy</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.57.0/LICENSE">License (Apache-2.0)</a>
         <a href="/ja/features/" hreflang="ja" lang="ja">日本語</a>
       </nav>
     </div>
