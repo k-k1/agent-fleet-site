@@ -83,6 +83,7 @@ user/integrations/aws-ssm	SSM で EC2 にログインする	連携	クラウド|
 user/integrations/gcloud	Google Cloud を使う	連携	クラウド|Cloud
 user/integrations/github-cli	GitHub の CLI を使う	連携	Git のサービス|Git services
 user/integrations/bitbucket-cli	Bitbucket の CLI を使う	連携	Git のサービス|Git services
+user/integrations/gitlab-gitea-cli	GitLab と Gitea の CLI を使う	連携	Git のサービス|Git services
 user/integrations/issue-tracker	課題管理サービスを接続する	連携	課題管理|Issue tracking
 user/integrations/jira	Jira を使う	連携	課題管理|Issue tracking
 user/integrations/confluence	Confluence を使う	連携	課題管理|Issue tracking
