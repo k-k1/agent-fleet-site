@@ -106,10 +106,10 @@
         <h3>Start work from an issue and review a pull request</h3>
         <p>The Issue tracker view in the left pane lists items from your saved queries.</p>
         <ol class="case-steps">
-          <li>Save queries to list GitHub issues and pull requests, Jira issues, and Bitbucket pull requests in the same view.</li>
+          <li>Save queries to list issues and pull or merge requests from GitHub, GitLab, Gitea and Forgejo, Jira issues, and Bitbucket pull requests in the same view.</li>
           <li>Start a session from an issue. The launch dialog fills in the branch name from your naming rules (for example, <code>feature/45-empty-list</code>). Select a new worktree to work separately.</li>
           <li>Open a pull request to see its CI checks, conflicts and reviews. “Start review” opens a review session on the PR’s head branch, using an existing worktree for that branch when selected.</li>
-          <li>For an eligible GitHub or Bitbucket pull request, select “Merge” in the details and confirm the merge method.</li>
+          <li>For an eligible pull or merge request, select “Merge” in the details and confirm the merge method.</li>
         </ol>
         <p class="note">GitHub and Bitbucket pull request rows can show CI and conflict status. A dot and bold title mark items updated since you last viewed them.</p>
         <p class="more"><a href="/docs/user/sessions/from-issues/">The issue tracker in the guide →</a></p>
@@ -247,7 +247,7 @@
         </li>
         <li>
           <h4>Watches</h4>
-          <p>A session can watch a PR's CI, reviews and merge, a GitHub Actions or Bitbucket Pipelines run, a GitHub release or tag, another session going idle, or a timer, and is told when it changes. Its live watches are listed above the message box. With “Tell sessions about their PR's feedback” on (off by default), CI failures and requested changes reach the PR's session, starting it if it is stopped.</p>
+          <p>A session can watch the CI, reviews and merge of a pull request or a GitLab merge request, a GitHub Actions or Bitbucket Pipelines run, a GitHub release or tag, another session going idle, or a timer, and is told when it changes. Its live watches are listed above the message box. With “Tell sessions about their PR's feedback” on (off by default), CI failures and requested changes on GitHub and Bitbucket reach the PR's session, starting it if it is stopped.</p>
           <p class="guide"><a href="/docs/user/fleet/pr-feedback/#pr-watches-from-sessions">In the guide →</a></p>
         </li>
         <li>
@@ -419,7 +419,7 @@
       <ul class="cards">
         <li>
           <h4>Saved queries in the Issue tracker</h4>
-          <p>List GitHub issues and pull requests, Jira issues and Bitbucket pull requests. While the workspace is running, the list refreshes about every <b class="num">5</b> minutes. GitHub and Bitbucket rows show comment counts.</p>
+          <p>List issues and pull or merge requests from GitHub, GitLab, Gitea and Forgejo, Jira issues and Bitbucket pull requests. While the workspace is running, the list refreshes about every <b class="num">5</b> minutes. Every row except Jira’s shows its comment count.</p>
           <p class="guide"><a href="/docs/user/sessions/from-issues/#read-the-list">In the guide →</a></p>
         </li>
         <li>
@@ -429,12 +429,12 @@
         </li>
         <li>
           <h4>CI and conflict status</h4>
-          <p>The list shows the latest known CI and conflict status for open GitHub and Bitbucket pull requests. Opening the details fetches fresh status and shows reviews and diff size.</p>
+          <p>The list shows the latest known CI and conflict status for open GitHub and Bitbucket pull requests. Opening the details, also of a GitLab, Gitea or Forgejo request, fetches fresh status and shows reviews and diff size.</p>
           <p class="guide"><a href="/docs/user/sessions/from-issues/#opening-a-pull-request">In the guide →</a></p>
         </li>
         <li>
           <h4>Merge from the details</h4>
-          <p>Eligible GitHub and Bitbucket pull requests have a “Merge” button. The confirmation dialog shows the base and head branches and the available merge methods.</p>
+          <p>Eligible pull and merge requests on GitHub, Bitbucket, GitLab, Gitea and Forgejo have a “Merge” button. The confirmation dialog shows the base and head branches and the available merge methods.</p>
           <p class="guide"><a href="/docs/user/sessions/from-issues/#merge">In the guide →</a></p>
         </li>
         <li>
@@ -511,7 +511,7 @@
         </li>
         <li>
           <h4>Connect Git hosting</h4>
-          <p>Connect GitHub, Bitbucket, GitLab, Gitea or Forgejo. Browse private repositories and clone or push over HTTPS without token prompts; GitLab, Gitea and Forgejo use a personal access token.</p>
+          <p>Connect GitHub, Bitbucket, GitLab, Gitea or Forgejo. Browse private repositories and clone or push over HTTPS without token prompts; GitLab, Gitea and Forgejo use a personal access token. A session’s row shows the state and CI of its branch’s pull or merge request.</p>
           <p class="guide"><a href="/docs/user/code/connect-git/#connect-gitlab-gitea-or-forgejo">In the guide →</a></p>
         </li>
         <li>
@@ -577,7 +577,7 @@
         </li>
         <li>
           <h4>CLI authentication</h4>
-          <p>After you connect the service in Settings, <code>gh</code>, <code>jira</code> and <code>bkt</code> use that connection in the workspace. The Jira wrapper retries supported reads and can manage comments and attachments. <code>confluence</code> uses the same Atlassian connection with the required scopes.</p>
+          <p>After you connect the service in Settings, <code>gh</code>, <code>bkt</code>, <code>glab</code>, <code>tea</code> and <code>jira</code> use that connection in the workspace. The Jira wrapper retries supported reads and can manage comments and attachments. <code>confluence</code> uses the same Atlassian connection with the required scopes.</p>
           <p class="guide"><a href="/docs/ref/cli/#cli-authentication">In the guide →</a></p>
         </li>
         <li>
@@ -1007,8 +1007,8 @@
         <a href="https://github.com/k-k1/agent-fleet">Source</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">Releases</a>
         <a href="/docs/">Documentation</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.57.0/SECURITY.md">Security policy</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.57.0/LICENSE">License (Apache-2.0)</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.58.0/SECURITY.md">Security policy</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.58.0/LICENSE">License (Apache-2.0)</a>
         <a href="/ja/features/" hreflang="ja" lang="ja">日本語</a>
       </nav>
     </div>

@@ -106,10 +106,10 @@
         <h3>課題から作業を始め、プルリクエストをレビューする</h3>
         <p>左ペインの「課題管理」には、保存済みクエリの項目が表示されます。</p>
         <ol class="case-steps">
-          <li>クエリを保存すると、GitHub の Issue とプルリクエスト、Jira の課題、Bitbucket のプルリクエストを同じビューで確認できます。</li>
+          <li>クエリを保存すると、GitHub・GitLab・Gitea・Forgejo の Issue とプルリクエスト（マージリクエスト）、Jira の課題、Bitbucket のプルリクエストを同じビューで確認できます。</li>
           <li>課題からセッションを起動します。起動画面には命名規則からブランチ名（例 <code>feature/45-empty-list</code>）が入力されます。作業を分けるには新しいワークツリーを選択します。</li>
           <li>プルリクエストを開くと CI、競合、レビューを確認できます。「レビューを始める」で PR の head ブランチを使うレビューを起動します。同じブランチの既存ワークツリーも選択できます。</li>
-          <li>マージできる GitHub または Bitbucket のプルリクエストでは、詳細画面で「マージ」を選択し、マージ方式を確認します。</li>
+          <li>マージできるプルリクエストやマージリクエストでは、詳細画面で「マージ」を選択し、マージ方式を確認します。</li>
         </ol>
         <p class="note">GitHub と Bitbucket のプルリクエストの行には、CI と競合の状態が表示されます。前回の確認後に更新された項目には点が付き、タイトルが太字になります。</p>
         <p class="more"><a href="/docs/ja/user/sessions/from-issues/">利用ガイドの「課題管理」→</a></p>
@@ -247,7 +247,7 @@
         </li>
         <li>
           <h4>ウォッチ</h4>
-          <p>セッションは、PR の CI・レビュー・マージ、GitHub Actions や Bitbucket Pipelines の実行、GitHub のリリースやタグ、ほかのセッションの手が止まったこと、タイマーをウォッチして、変化があれば知らせを受けます。生きているウォッチは会話の入力欄の上に並びます。「PR へのフィードバックをセッションに伝える」（既定はオフ）をオンにすると、CI の失敗と変更の依頼が、止まっているセッションも起動して届きます。</p>
+          <p>セッションは、プルリクエストや GitLab のマージリクエストの CI・レビュー・マージ、GitHub Actions や Bitbucket Pipelines の実行、GitHub のリリースやタグ、ほかのセッションの手が止まったこと、タイマーをウォッチして、変化があれば知らせを受けます。生きているウォッチは会話の入力欄の上に並びます。「PR へのフィードバックをセッションに伝える」（既定はオフ）をオンにすると、GitHub と Bitbucket の CI の失敗と変更の依頼が、止まっているセッションも起動して届きます。</p>
           <p class="guide"><a href="/docs/ja/user/fleet/pr-feedback/#セッションからの-pr-ウォッチ">利用ガイド →</a></p>
         </li>
         <li>
@@ -419,7 +419,7 @@
       <ul class="cards">
         <li>
           <h4>課題管理の保存済みクエリ</h4>
-          <p>GitHub の Issue とプルリクエスト、Jira の課題、Bitbucket のプルリクエストを一覧で確認できます。ワークスペースの稼働中は約 <b class="num">5</b> 分ごとに更新されます。GitHub と Bitbucket の行にはコメント数が表示されます。</p>
+          <p>GitHub・GitLab・Gitea・Forgejo の Issue とプルリクエスト（マージリクエスト）、Jira の課題、Bitbucket のプルリクエストを一覧で確認できます。ワークスペースの稼働中は約 <b class="num">5</b> 分ごとに更新されます。Jira 以外の行にはコメント数が表示されます。</p>
           <p class="guide"><a href="/docs/ja/user/sessions/from-issues/#一覧を読む">利用ガイド →</a></p>
         </li>
         <li>
@@ -429,12 +429,12 @@
         </li>
         <li>
           <h4>CI と競合の状態</h4>
-          <p>一覧には、開いている GitHub と Bitbucket のプルリクエストの直近の CI と競合の状態が表示されます。詳細画面を開くと状態を再取得し、レビューと差分の規模も表示します。</p>
+          <p>一覧には、開いている GitHub と Bitbucket のプルリクエストの直近の CI と競合の状態が表示されます。詳細画面を開くと、GitLab・Gitea・Forgejo のものも含めて状態を再取得し、レビューと差分の規模も表示します。</p>
           <p class="guide"><a href="/docs/ja/user/sessions/from-issues/#プルリクエストを開いたとき">利用ガイド →</a></p>
         </li>
         <li>
           <h4>詳細画面からマージ</h4>
-          <p>条件を満たす GitHub と Bitbucket のプルリクエストには「マージ」ボタンが表示されます。確認画面で base・head ブランチと利用できるマージ方式を確認できます。</p>
+          <p>条件を満たす GitHub・Bitbucket・GitLab・Gitea・Forgejo のプルリクエストやマージリクエストには「マージ」ボタンが表示されます。確認画面で base・head ブランチと利用できるマージ方式を確認できます。</p>
           <p class="guide"><a href="/docs/ja/user/sessions/from-issues/#マージする">利用ガイド →</a></p>
         </li>
         <li>
@@ -511,7 +511,7 @@
         </li>
         <li>
           <h4>Git ホスティングをつなぐ</h4>
-          <p>GitHub・Bitbucket・GitLab・Gitea・Forgejo をつなぎます。プライベートリポジトリを一覧から選び、トークンの入力を求められず HTTPS で clone や push ができます。GitLab・Gitea・Forgejo ではパーソナルアクセストークンを使います。</p>
+          <p>GitHub・Bitbucket・GitLab・Gitea・Forgejo をつなぎます。プライベートリポジトリを一覧から選び、トークンの入力を求められず HTTPS で clone や push ができます。GitLab・Gitea・Forgejo ではパーソナルアクセストークンを使います。セッションの行には、そのブランチのプルリクエストやマージリクエストの状態と CI が表示されます。</p>
           <p class="guide"><a href="/docs/ja/user/code/connect-git/#gitlabgiteaforgejo-を接続する">利用ガイド →</a></p>
         </li>
         <li>
@@ -577,7 +577,7 @@
         </li>
         <li>
           <h4>CLI の認証</h4>
-          <p>「設定」でサービスを接続すると、ワークスペースの <code>gh</code>、<code>jira</code>、<code>bkt</code> が接続を使います。Jira のラッパーは対応する読み取りを再試行でき、コメントや添付ファイルも操作できます。必要なスコープがあれば、<code>confluence</code> も同じ Atlassian 接続を使います。</p>
+          <p>「設定」でサービスを接続すると、ワークスペースの <code>gh</code>、<code>bkt</code>、<code>glab</code>、<code>tea</code>、<code>jira</code> が接続を使います。Jira のラッパーは対応する読み取りを再試行でき、コメントや添付ファイルも操作できます。必要なスコープがあれば、<code>confluence</code> も同じ Atlassian 接続を使います。</p>
           <p class="guide"><a href="/docs/ja/ref/cli/#cli-の認証">利用ガイド →</a></p>
         </li>
         <li>
@@ -1007,8 +1007,8 @@
         <a href="https://github.com/k-k1/agent-fleet">ソース</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">リリース</a>
         <a href="/docs/ja/">ドキュメント</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.57.0/SECURITY.md">セキュリティポリシー</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.57.0/LICENSE">ライセンス（Apache-2.0）</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.58.0/SECURITY.md">セキュリティポリシー</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.58.0/LICENSE">ライセンス（Apache-2.0）</a>
         <a href="/features/" hreflang="en" lang="en">English</a>
       </nav>
     </div>
