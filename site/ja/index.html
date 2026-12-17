@@ -25,7 +25,7 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/brand/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=3d933b7167">
+  <link rel="stylesheet" href="/assets/site.css?v=ebb42cbcd3">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -295,6 +295,28 @@
       </div>
     </div>
     <p class="more"><a href="/docs/ja/operate/choose/">デプロイ先と AWS の費用を比較する →</a></p>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="faq-h">よくある質問</h2>
+    </div>
+    <div class="faq">
+      <div>
+        <h3>Agent Fleet とは何ですか？</h3>
+        <p>AI コーディングエージェントを運用するための、オープンソース（Apache-2.0）のセルフホスト型基盤です。新しいエージェントではありません。Claude Code や Codex など、いま使っている CLI をそのまま動かし、ブラウザの Console 1 つでセッションの起動、監視、操作ができます。</p>
+      </div>
+      <div>
+        <h3>複数のコーディングエージェントを、自社のサーバーでまとめて管理できますか？</h3>
+        <p>できます。自分たちの Linux ホストで Docker Compose を使うか、AWS で動かします。メンバーは自社の IdP でサインインして自分のエージェントのアカウントを使い、管理者はテナント単位で管理します。スケジュール実行を使えば、人が操作しなくても作業が始まります。<a href="/docs/ja/operate/choose/">デプロイ先を比較する</a></p>
+      </div>
+      <div>
+        <h3>セキュリティはどうなっていますか？</h3>
+        <p>チーム向けの構成では、ワークスペースを Docker コンテナか ECS のタスクで隔離します。認証情報はエンベロープ暗号化で保存し、誰が何を変更・削除したかはテナントの監査ログに残ります。導入する前に<a href="/docs/ja/operate/secure/threat-model/">脅威モデルと残るリスク</a>を読んでください。</p>
+      </div>
+    </div>
   </div>
 </section>
 
