@@ -25,7 +25,7 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/brand/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=3d933b7167">
+  <link rel="stylesheet" href="/assets/site.css?v=ebb42cbcd3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -295,6 +295,28 @@
       </div>
     </div>
     <p class="more"><a href="/docs/operate/choose/">Compare deployment options and AWS costs →</a></p>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="faq-h">Common questions</h2>
+    </div>
+    <div class="faq">
+      <div>
+        <h3>What is Agent Fleet?</h3>
+        <p>An open-source (Apache-2.0), self-hosted platform for operating AI coding agents. It is not another agent: it runs the CLIs you already use, such as Claude Code and Codex, and gives you one browser Console to start, monitor and steer their sessions.</p>
+      </div>
+      <div>
+        <h3>Can a company manage several coding agents centrally on its own servers?</h3>
+        <p>Yes. Run it with Docker Compose on your own Linux host, or on AWS. Members sign in through your identity provider and use their own agent accounts, administrators manage them by tenant, and scheduled runs start work without anyone at the keyboard. <a href="/docs/operate/choose/">Compare deployment options</a></p>
+      </div>
+      <div>
+        <h3>How is it secured?</h3>
+        <p>Team deployments isolate each workspace in a Docker container or an ECS task, credentials are stored with envelope encryption, and the tenant audit log records who changed or deleted what. Read the <a href="/docs/operate/secure/threat-model/">threat model and residual risks</a> before you deploy.</p>
+      </div>
+    </div>
   </div>
 </section>
 
