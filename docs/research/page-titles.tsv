@@ -97,6 +97,9 @@ user/workspace/databases	データベースを使うテストを動かす	ワー
 user/workspace/aws-emulator	AWS のコードを手元のエミュレーターで試す	ワークスペース
 user/workspace/export-import	設定を書き出す・取り込む	ワークスペース
 user/workspace/cost	稼働時間とクラウド費用を見る	ワークスペース
+user/workspace/ssh	SSH でワークスペースに接続する	ワークスペース
+user/workspace/ssh-clients	ssh・sftp・デスクトップアプリで使う	ワークスペース
+user/workspace/ssh-devices	SSH ヘルパーの更新と端末の管理	ワークスペース
 user/memory/which-memory	どのメモリを使うか決める	メモリ	見る・整える|Read and tidy
 user/memory/overview	エージェントのメモリを見る・直す	メモリ	見る・整える|Read and tidy
 user/memory/changes	メモリの変更を確かめる	メモリ	見る・整える|Read and tidy
@@ -120,6 +123,7 @@ user/troubleshooting/git	クローンや認証に失敗する	困ったとき
 user/troubleshooting/preview	プレビューやブラウザが表示されない	困ったとき
 user/troubleshooting/integrations	MCP・クラウド・Jira が動かない	困ったとき
 user/troubleshooting/terminal-phone	ターミナルやスマートフォンで操作できない	困ったとき
+user/troubleshooting/ssh	失敗する Workspace SSH の接続を直す	困ったとき
 user/troubleshooting/faq	よくある質問	困ったとき
 user/troubleshooting/report	不具合を報告する・要望を出す	困ったとき
 admin/overview	チーム管理者の仕事	はじめに
@@ -141,6 +145,7 @@ admin/watch-sources	MCP サーバーをウォッチのソースに許可する	�
 admin/access/signin-methods	サインインの方法を決める	サインイン
 admin/access/networks	サインインできるネットワークを絞る	サインイン
 admin/access/oauth-apps	連携に使う OAuth アプリを選ぶ	サインイン
+admin/access/workspace-ssh	テナントで Workspace SSH を許可する	サインイン
 admin/defaults/branch-rules	ブランチ名の規則を決める	チームの既定値
 admin/defaults/members	メンバーの既定値を決める	チームの既定値
 operate/overview	セルフホストの全体像	はじめに
@@ -197,6 +202,7 @@ operate/run/air-gapped	閉じたネットワークに入れる	日々の運用
 operate/run/fleet-policy	全エージェントに指示を配る	日々の運用
 operate/run/opencode-server	opencode の共有サーバーを運用する	日々の運用
 operate/run/public-internet	インターネットに公開する	日々の運用
+operate/run/ssh-helper	SSH ヘルパーを配布して更新する	日々の運用
 operate/run/deployment-label	複数の配備を見分ける	日々の運用
 operate/run/idle-stop	アイドル停止と強制停止を使う	日々の運用
 operate/secure/threat-model	脅威モデルと残るリスクを知る	セキュリティ
@@ -206,6 +212,7 @@ operate/secure/mcp	MCP と外部接続のサインインを運用する	セキ�
 operate/secure/dev-signin	開発用サインインを使う	セキュリティ
 operate/secure/controls	そのほかの運用上の制御	セキュリティ
 operate/secure/offboarding	アクセスを取り消す・super_admin を引き継ぐ	セキュリティ
+operate/secure/workspace-ssh	Workspace SSH を有効にする	セキュリティ
 operate/keys/kms	保存時のキーを AWS KMS にする	鍵
 operate/keys/home-keys	ホームごとにキーを分ける	鍵
 operate/keys/bridge-tokens	ブリッジトークンを入れ替える	鍵
@@ -237,6 +244,8 @@ ref/console-ui	アイコン・バッジ・メニュー	リファレンス
 ref/browser-pane	ブラウザペインの仕様	リファレンス
 ref/aws-profiles	AWS プロファイルの仕様	リファレンス
 ref/aws-ssm	SSM の仕様	リファレンス
+ref/workspace-ssh	Workspace SSH リファレンス	リファレンス
+ref/ssh-helper	SSH ヘルパーリファレンス	リファレンス
 ref/bedrock-route	Amazon Bedrock のルート	リファレンス
 ref/glossary	用語	リファレンス
 ref/cli/README	コマンド	コマンド
