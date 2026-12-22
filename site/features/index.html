@@ -577,7 +577,7 @@
         </li>
         <li>
           <h4>Workspace SSH (preview)</h4>
-          <p>Connect to your own running workspace from your computer with <code>ssh</code>, <code>sftp</code>, Claude Code Desktop or Codex Desktop. The small <code>af-ssh-helper</code> signs each computer in through a browser approval and carries the connection over the deployment’s HTTPS address, so no SSH port is opened. A connection has the same access as the Console terminal; port forwarding and VS Code Remote - SSH are not supported. It is off until the deployment administrator and the tenant administrator turn it on.</p>
+          <p>Connect to your own running workspace from your computer with <code>ssh</code>, <code>sftp</code>, Claude Code Desktop or Codex Desktop. The small <code>af-ssh-helper</code> signs each computer in through a browser approval and carries the connection over the deployment’s HTTPS address, so no SSH port is opened. A connection has the same access as the Console terminal; port forwarding and VS Code Remote - SSH are not supported. One computer can stay signed in to several tenants and several Agent Fleet addresses. It is off until the deployment administrator and the tenant administrator turn it on.</p>
           <p class="guide"><a href="/docs/user/workspace/ssh/">In the guide →</a></p>
         </li>
         <li>
@@ -695,7 +695,7 @@
         </li>
         <li>
           <h4>SSM login</h4>
-          <p>Reach in-house hosts through SSM Session Manager, signing in with IAM Identity Center. No AWS secrets are stored in Agent Fleet.</p>
+          <p>Reach in-house hosts through SSM Session Manager, signing in with IAM Identity Center. No AWS secrets are stored in Agent Fleet. From any workspace terminal, <code>af-ssm &lt;alias&gt;</code> opens a shell on a registered host.</p>
           <p class="guide"><a href="/docs/user/integrations/aws-ssm/">In the guide →</a></p>
         </li>
         <li>
@@ -1012,12 +1012,12 @@
         <a href="https://github.com/k-k1/agent-fleet">Source</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">Releases</a>
         <a href="/docs/">Documentation</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.59.0/SECURITY.md">Security policy</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.59.0/LICENSE">License (Apache-2.0)</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.60.0/SECURITY.md">Security policy</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.60.0/LICENSE">License (Apache-2.0)</a>
         <a href="/ja/features/" hreflang="ja" lang="ja">日本語</a>
       </nav>
     </div>
-    <p class="fine">Report vulnerabilities privately through GitHub's security advisories or to <a href="mailto:security@agent-fleet.org">security@agent-fleet.org</a>. Claude Code, Codex, GitHub Copilot, Antigravity, Cursor, Kiro, OpenCode and Muse Code are trademarks of their respective owners; Agent Fleet is an independent open-source project and is not affiliated with or endorsed by them.</p>
+    <p class="fine">Report vulnerabilities privately through GitHub's security advisories or to <a href="mailto:security@agent-fleet.org">security@agent-fleet.org</a>. Claude Code, Codex, GitHub Copilot, Antigravity, Cursor, Grok Build, Kiro, OpenCode and Muse Code are trademarks of their respective owners; Agent Fleet is an independent open-source project and is not affiliated with or endorsed by them.</p>
   </div>
 </footer>
 <script src="/assets/lightbox.js?v=0fc54f657a" defer></script>
