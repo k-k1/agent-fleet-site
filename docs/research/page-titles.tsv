@@ -59,6 +59,7 @@ user/agents/codex	Codex を接続する	エージェント	エージェントご
 user/agents/opencode	OpenCode を接続する	エージェント	エージェントごとの接続|Connecting each agent
 user/agents/copilot	GitHub Copilot を接続する	エージェント	エージェントごとの接続|Connecting each agent
 user/agents/cursor	Cursor を接続する	エージェント	エージェントごとの接続|Connecting each agent
+user/agents/grok	Grok Build を接続する	エージェント	エージェントごとの接続|Connecting each agent
 user/agents/kiro	Kiro を接続する	エージェント	エージェントごとの接続|Connecting each agent
 user/agents/agy	Antigravity を接続する	エージェント	エージェントごとの接続|Connecting each agent
 user/agents/muse	Muse Code を接続する	エージェント	エージェントごとの接続|Connecting each agent
@@ -116,6 +117,7 @@ user/settings/display	表示とアカウントを変える	設定
 user/settings/notifications	通知を受け取る	設定
 user/settings/read-aloud	読み上げを使う	設定
 user/security/credentials	認証情報を安全に扱う	セキュリティ
+user/security/licenses	ライセンスの置き場所	セキュリティ
 user/troubleshooting/workspace	ワークスペースが起動しない・止まった	困ったとき
 user/troubleshooting/sessions	セッションが再開できない・見当たらない	困ったとき
 user/troubleshooting/agents	エージェントにログインできない・モデルが出ない	困ったとき
@@ -251,6 +253,7 @@ ref/glossary	用語	リファレンス
 ref/cli/README	コマンド	コマンド
 ref/cli/af-aws-exec	af-aws-exec	コマンド
 ref/cli/af-gcloud-exec	af-gcloud-exec	コマンド
+ref/cli/af-ssm	af-ssm	コマンド
 ref/cli/af-db	af-db	コマンド
 ref/cli/af-memory	af-memory	コマンド
 ref/cli/af-scratch	af-scratch	コマンド

@@ -577,7 +577,7 @@
         </li>
         <li>
           <h4>Workspace SSH（プレビュー）</h4>
-          <p>起動中の自分のワークスペースに、自分のパソコンから <code>ssh</code>・<code>sftp</code>・Claude Code Desktop・Codex Desktop で接続できます。小さな <code>af-ssh-helper</code> がパソコンごとにブラウザーでの承認を通してサインインし、接続をデプロイメントの HTTPS アドレスで運ぶので、SSH ポートは開きません。権限は Console のターミナルと同じで、ポートフォワーディングと VS Code Remote - SSH には対応していません。デプロイメント管理者とテナント管理者が有効にするまでオフです。</p>
+          <p>起動中の自分のワークスペースに、自分のパソコンから <code>ssh</code>・<code>sftp</code>・Claude Code Desktop・Codex Desktop で接続できます。小さな <code>af-ssh-helper</code> がパソコンごとにブラウザーでの承認を通してサインインし、接続をデプロイメントの HTTPS アドレスで運ぶので、SSH ポートは開きません。権限は Console のターミナルと同じで、ポートフォワーディングと VS Code Remote - SSH には対応していません。1 台のパソコンから、複数のテナントや複数の Agent Fleet のアドレスにサインインしたままにできます。デプロイメント管理者とテナント管理者が有効にするまでオフです。</p>
           <p class="guide"><a href="/docs/ja/user/workspace/ssh/">利用ガイド →</a></p>
         </li>
         <li>
@@ -695,7 +695,7 @@
         </li>
         <li>
           <h4>SSM でログイン</h4>
-          <p>社内のホストへ SSM Session Manager で入ります。サインインは IAM Identity Center で、AWS のシークレットを Agent Fleet に保存しません。</p>
+          <p>社内のホストへ SSM Session Manager で入ります。サインインは IAM Identity Center で、AWS のシークレットを Agent Fleet に保存しません。ワークスペースのどのターミナルからでも、<code>af-ssm &lt;エイリアス&gt;</code> で登録済みのホストのシェルを開けます。</p>
           <p class="guide"><a href="/docs/ja/user/integrations/aws-ssm/">利用ガイド →</a></p>
         </li>
         <li>
@@ -1012,12 +1012,12 @@
         <a href="https://github.com/k-k1/agent-fleet">ソース</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">リリース</a>
         <a href="/docs/ja/">ドキュメント</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.59.0/SECURITY.md">セキュリティポリシー</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.59.0/LICENSE">ライセンス（Apache-2.0）</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.60.0/SECURITY.md">セキュリティポリシー</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.60.0/LICENSE">ライセンス（Apache-2.0）</a>
         <a href="/features/" hreflang="en" lang="en">English</a>
       </nav>
     </div>
-    <p class="fine">脆弱性は GitHub のセキュリティアドバイザリーから、または <a href="mailto:security@agent-fleet.org">security@agent-fleet.org</a> へ非公開で報告してください。Claude Code、Codex、GitHub Copilot、Antigravity、Cursor、Kiro、OpenCode、Muse Code は各社の商標です。Agent Fleet は独立したオープンソースプロジェクトで、これらの提供元とは提携しておらず、承認も受けていません。</p>
+    <p class="fine">脆弱性は GitHub のセキュリティアドバイザリーから、または <a href="mailto:security@agent-fleet.org">security@agent-fleet.org</a> へ非公開で報告してください。Claude Code、Codex、GitHub Copilot、Antigravity、Cursor、Grok Build、Kiro、OpenCode、Muse Code は各社の商標です。Agent Fleet は独立したオープンソースプロジェクトで、これらの提供元とは提携しておらず、承認も受けていません。</p>
   </div>
 </footer>
 <script src="/assets/lightbox.js?v=0fc54f657a" defer></script>
