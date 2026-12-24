@@ -224,7 +224,7 @@
     </div>
     <ol class="steps">
       <li><h3>Pinned</h3><p>Every CLI is pinned to a version that was verified. Self-update is opt-in.</p></li>
-      <li><h3>Tested against the real CLI</h3><p>A daily watcher notices when a CLI publishes a new version and dispatches a contract test that drives the real CLI, its interactive TUI included, against what Agent Fleet depends on.</p></li>
+      <li><h3>Tested against the real CLI</h3><p>A watcher notices a new version and dispatches a contract test that drives the real CLI against what Agent Fleet depends on. That is automatic for Claude Code, Codex, OpenCode, GitHub Copilot, Antigravity and Muse Code; tests for Cursor, Grok Build and Kiro are started by hand, and Pi and llama.cpp are not covered.</p></li>
       <li><h3>Seen is not tested</h3><p>"We saw a new version" and "we tested it" are recorded separately, so a release that has not passed its contract is never mistaken for one that has.</p></li>
     </ol>
     <p class="more"><a href="https://github.com/k-k1/agent-fleet/blob/v0.61.0/docs/build/10-development.md#detecting-upstream-cli-breakage">How the two halves fit together →</a></p>
