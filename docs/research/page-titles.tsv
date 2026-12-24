@@ -63,6 +63,7 @@ user/agents/grok	Grok Build を接続する	エージェント	エージェン�
 user/agents/kiro	Kiro を接続する	エージェント	エージェントごとの接続|Connecting each agent
 user/agents/agy	Antigravity を接続する	エージェント	エージェントごとの接続|Connecting each agent
 user/agents/muse	Muse Code を接続する	エージェント	エージェントごとの接続|Connecting each agent
+user/agents/pi	Pi を接続する	エージェント	エージェントごとの接続|Connecting each agent
 user/agents/lcpp	lcpp を使う	エージェント	エージェントごとの接続|Connecting each agent
 user/chat/assistant	アシスタントに質問する	チャットとメモ
 user/chat/purpose-assistants	翻訳や専用のアシスタントを使う	チャットとメモ
@@ -89,6 +90,7 @@ user/integrations/issue-tracker	課題管理サービスを接続する	連携	�
 user/integrations/jira	Jira を使う	連携	課題管理|Issue tracking
 user/integrations/confluence	Confluence を使う	連携	課題管理|Issue tracking
 user/integrations/chat-bridge	Discord・Slack とつなぐ	連携	チャットと監視|Chat and monitoring
+user/integrations/teams	Microsoft Teams を使う	連携	チャットと監視|Chat and monitoring
 user/integrations/ops-monitoring	監視ツールとつなぐ	連携	チャットと監視|Chat and monitoring
 user/integrations/mcp-servers	セッションに MCP サーバーを追加する	連携	MCP|MCP
 user/workspace/recreate	ワークスペースを作り直す	ワークスペース
@@ -147,6 +149,7 @@ admin/watch-sources	MCP サーバーをウォッチのソースに許可する	�
 admin/access/signin-methods	サインインの方法を決める	サインイン
 admin/access/networks	サインインできるネットワークを絞る	サインイン
 admin/access/oauth-apps	連携に使う OAuth アプリを選ぶ	サインイン
+admin/access/teams-entra	Microsoft Teams のアプリを Entra に登録する	サインイン
 admin/access/workspace-ssh	テナントで Workspace SSH を許可する	サインイン
 admin/defaults/branch-rules	ブランチ名の規則を決める	チームの既定値
 admin/defaults/members	メンバーの既定値を決める	チームの既定値

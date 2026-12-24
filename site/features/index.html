@@ -217,12 +217,12 @@
       <ul class="cards">
         <li>
           <h4>Child sessions <span class="flag flag-off">Off by default</span></h4>
-          <p>A parent session can run <b class="num">3</b> active children by default (<b class="num">1–10</b>), using any of the <b class="num">9</b> agent kinds. Each child can start in a new worktree and is asked to send one report when done. Only the parent can start children.</p>
+          <p>A parent session can run <b class="num">3</b> active children by default (<b class="num">1–10</b>), using any of the <b class="num">11</b> agent kinds. Each child can start in a new worktree and is asked to send one report when done; a Pi child cannot send it. Only the parent can start children.</p>
           <p class="guide"><a href="/docs/user/fleet/child-sessions/">In the guide →</a></p>
         </li>
         <li>
           <h4>Messages between sessions <span class="flag flag-off">Off by default</span></h4>
-          <p>There are four kinds: request, question, answer and FYI. A stopped recipient is resumed to receive it. Up to <b class="num">16 KiB</b> a message and <b class="num">6</b> a minute per sender.</p>
+          <p>There are four kinds: request, question, answer and FYI. A stopped recipient is resumed to receive it. Up to <b class="num">16 KiB</b> a message and <b class="num">6</b> a minute per sender. Pi sessions cannot send messages yet.</p>
           <p class="guide"><a href="/docs/user/fleet/messages/">In the guide →</a></p>
         </li>
         <li>
@@ -247,7 +247,7 @@
         </li>
         <li>
           <h4>Watches</h4>
-          <p>A session can watch the CI, reviews and merge of a pull request or a GitLab merge request, a GitHub Actions or Bitbucket Pipelines run, a GitHub release or tag, another session going idle, or a timer, and is told when it changes. Its live watches are listed above the message box. With “Tell sessions about their PR's feedback” on (off by default), CI failures and requested changes on GitHub and Bitbucket reach the PR's session, starting it if it is stopped.</p>
+          <p>A session can watch the CI, reviews and merge of a pull request or a GitLab merge request, a GitHub Actions or Bitbucket Pipelines run, a GitHub release or tag, another session going idle, a Microsoft Teams channel for mentions of you, or a timer, and is told when it changes. Its live watches are listed above the message box. With “Tell sessions about their PR's feedback” on (off by default), CI failures and requested changes on GitHub and Bitbucket reach the PR's session, starting it if it is stopped.</p>
           <p class="guide"><a href="/docs/user/fleet/pr-feedback/#pr-watches-from-sessions">In the guide →</a></p>
         </li>
         <li>
@@ -272,8 +272,8 @@
       </div>
       <ul class="cards">
         <li>
-          <h4>One memory for every agent <span class="flag flag-off">Off by default</span></h4>
-          <p>Every agent kind reads and writes the same memory through its MCP tools, with a user scope and a scope per project. Pinned memories come first in what agents read at the start of work. A search returns <b class="num">20</b> hits by default, <b class="num">50</b> at most.</p>
+          <h4>One memory across agents <span class="flag flag-off">Off by default</span></h4>
+          <p>Every agent kind except Pi reads and writes the same memory through its MCP tools, with a user scope and a scope per project. Pinned memories come first in what agents read at the start of work. A search returns <b class="num">20</b> hits by default, <b class="num">50</b> at most.</p>
           <p class="guide"><a href="/docs/user/memory/overview/">In the guide →</a></p>
         </li>
         <li>
@@ -477,6 +477,11 @@
           <p>Tell the Fleet Operator “every night at 2:00, …”. The schedule wakes a stopped workspace to run it, and can run only when a saved work item query has something new. A schedule a session writes waits for your approval before it runs, and a schedule can list the sessions its runs start in the Sessions view.</p>
           <p class="guide"><a href="/docs/user/fleet/schedules/">In the guide →</a></p>
         </li>
+        <li>
+          <h4>Scheduled posts to Teams <span class="flag flag-off">Off by default</span></h4>
+          <p>Permit one schedule to post to one channel, thread or your own chat without a confirmation, with a number of posts per run and an end date. The schedule must start a new Claude Code session each time in Terminal (CLI), and the tenant must allow it.</p>
+          <p class="guide"><a href="/docs/user/integrations/teams/#let-a-schedule-post-by-itself">In the guide →</a></p>
+        </li>
       </ul>
     </div>
 
@@ -648,6 +653,11 @@
           <p class="guide"><a href="/docs/user/integrations/chat-bridge/">In the guide →</a></p>
         </li>
         <li>
+          <h4>Microsoft Teams <span class="flag flag-off">Off by default</span></h4>
+          <p>Agents read the channel threads you can see, sum them up, and post or reply as you, each post after your approval on a card. Where the tenant allows it, they can also find messages that mention you, attach workspace files to a post, and read your chats and send to them after you approve; a message to yourself is sent at once. A session can watch a channel and prepare a reply when somebody mentions you, where Microsoft can reach the deployment from the internet. A tenant administrator registers the app first.</p>
+          <p class="guide"><a href="/docs/user/integrations/teams/">In the guide →</a></p>
+        </li>
+        <li>
           <h4>Queue follow-ups during a turn</h4>
           <p>Queue follow-ups instead of sending them at once. They go out one turn at a time when the agent finishes, and you can edit, reorder or send one right away.</p>
           <p class="guide"><a href="/docs/user/sessions/queue/#hold-follow-ups-in-the-waiting-list">In the guide →</a></p>
@@ -710,7 +720,7 @@
       <div class="cat-head">
         <div>
           <h3>MCP</h3>
-          <p>Connect MCP servers to sessions or connect an external agent to your workspace.</p>
+          <p>Connect MCP servers to sessions or connect an external agent to your workspace. Pi sessions cannot use MCP servers yet.</p>
         </div>
       </div>
       <ul class="cards">
@@ -795,6 +805,11 @@
           <h4>llama.cpp sessions</h4>
           <p>Run open models such as Qwen3, GPT-OSS and Gemma as a session of their own, with no sign-in. A cold first turn takes minutes.</p>
           <p class="guide"><a href="/docs/user/agents/lcpp/">In the guide →</a></p>
+        </li>
+        <li>
+          <h4>Pi sessions</h4>
+          <p>Run Pi, in Managed sessions only, on a Gemini API key, an OpenAI API key or a ChatGPT subscription; on the two API key routes, answers and usage records have not been checked with a live key yet. Pi asks for your approval before every tool call, reads included, and there is no setting to skip it. Your agent instructions, skills and the context gauge work; MCP servers, Agent Fleet memory and attachments do not yet.</p>
+          <p class="guide"><a href="/docs/user/agents/pi/">In the guide →</a></p>
         </li>
         <li>
           <h4>Pictures from any session <span class="flag flag-off">Off by default</span></h4>
@@ -1012,8 +1027,8 @@
         <a href="https://github.com/k-k1/agent-fleet">Source</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">Releases</a>
         <a href="/docs/">Documentation</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.60.0/SECURITY.md">Security policy</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.60.0/LICENSE">License (Apache-2.0)</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.61.0/SECURITY.md">Security policy</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.61.0/LICENSE">License (Apache-2.0)</a>
         <a href="/ja/features/" hreflang="ja" lang="ja">日本語</a>
       </nav>
     </div>
