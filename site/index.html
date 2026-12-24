@@ -62,7 +62,7 @@
     <div class="agents">
       <p>Runs today</p>
       <ul>
-        <li>Claude Code</li><li>Codex CLI</li><li>GitHub Copilot CLI</li><li>Antigravity CLI</li><li>Cursor CLI</li><li>Grok Build</li><li>Kiro</li><li>OpenCode</li><li>Muse Code</li><li>llama.cpp</li>
+        <li>Claude Code</li><li>Codex CLI</li><li>GitHub Copilot CLI</li><li>Antigravity CLI</li><li>Cursor CLI</li><li>Grok Build</li><li>Kiro</li><li>OpenCode</li><li>Muse Code</li><li>Pi</li><li>llama.cpp</li>
       </ul>
     </div>
     <figure class="shot">
@@ -80,7 +80,7 @@
       <div class="pillar">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-5-6-5"/><path d="M12 19h8"/></svg></div>
         <h3>Your agents, as they are</h3>
-        <p>Claude Code stays Claude Code and Codex stays Codex. Each CLI keeps its own sign-in, models and behaviour, so your team keeps the tools it already trusts. Ten of them run side by side.</p>
+        <p>Claude Code stays Claude Code and Codex stays Codex. Each CLI keeps its own sign-in, models and behaviour, so your team keeps the tools it already trusts. Eleven of them run side by side. Pi runs in Managed sessions only, on the Gemini API, the OpenAI API or a ChatGPT subscription, and asks for approval before every tool call. MCP servers and Agent memory do not work in Pi sessions yet.</p>
       </div>
       <div class="pillar">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
@@ -148,6 +148,7 @@
           <li>Or answer from the session's Discord / Slack thread, with buttons.</li>
           <li>Write <code>!start &lt;first instruction&gt;</code> in that thread to start a new session on the same agent and working copy, with that instruction.</li>
           <li>The Console works in a phone's browser.</li>
+          <li>With Microsoft Teams set up by your tenant administrator, ask a session to watch a channel: when somebody mentions you, it reads the thread and prepares a reply, which you approve on a card.</li>
         </ul>
       </div>
       <figure class="shot"><a href="/assets/img/mirror-en.webp" data-lightbox><img src="/assets/img/mirror-en.webp" width="2560" height="1800" loading="lazy" decoding="async" alt="Chat mirror: the agent's question rendered as an answerable card with the options it offered"></a></figure>
@@ -163,8 +164,8 @@
 
     <div class="feature flip">
       <div class="feature-text">
-        <h3>One memory, every agent</h3>
-        <p>With Agent memory on, what one session saves is read by the next session of any kind. Every change records the agent and session that made it, and you can edit, pin, forget or revert it from the Console.</p>
+        <h3>One memory across agents</h3>
+        <p>With Agent memory on, what one session saves is read by the next session of any kind except Pi. Every change records the agent and session that made it, and you can edit, pin, forget or revert it from the Console.</p>
         <ul>
           <li>It is off by default, and each member turns it on.</li>
           <li>Your own Claude Code, Claude Desktop or claude.ai can use it too.</li>
@@ -184,7 +185,7 @@
     <div class="minor">
       <div>
         <h3>Unattended work</h3>
-        <p>Scheduled runs wake a stopped workspace and run the prompt, and can be set to run only when a saved work item query has something new. Memo auto-run starts sessions on the memos you queue, and a memo can wait until the work it builds on has merged. A Claude Code, Muse Code or Managed Codex turn cut short by a usage limit resumes when the limit lifts. Any other session can move to an agent that still has quota, so nothing sits dead until morning.</p>
+        <p>Scheduled runs wake a stopped workspace and run the prompt, and can be set to run only when a saved work item query has something new. Memo auto-run starts sessions on the memos you queue, and a memo can wait until the work it builds on has merged. A Claude Code, Muse Code or Managed Codex turn cut short by a usage limit resumes when the limit lifts. Other sessions, except Pi's, can move to an agent that still has quota, so nothing sits dead until morning.</p>
       </div>
       <div>
         <h3>Rules that reach every agent</h3>
@@ -219,14 +220,14 @@
     <div class="section-head">
       <p class="kicker">Upstream changes</p>
       <h2 id="upstream-h">Built to survive upstream changes</h2>
-      <p>Agent CLIs change every few days. Supporting ten of them is only worth something if the support keeps working.</p>
+      <p>Agent CLIs change every few days. Supporting eleven of them is only worth something if the support keeps working.</p>
     </div>
     <ol class="steps">
       <li><h3>Pinned</h3><p>Every CLI is pinned to a version that was verified. Self-update is opt-in.</p></li>
       <li><h3>Tested against the real CLI</h3><p>A daily watcher notices when a CLI publishes a new version and dispatches a contract test that drives the real CLI, its interactive TUI included, against what Agent Fleet depends on.</p></li>
       <li><h3>Seen is not tested</h3><p>"We saw a new version" and "we tested it" are recorded separately, so a release that has not passed its contract is never mistaken for one that has.</p></li>
     </ol>
-    <p class="more"><a href="https://github.com/k-k1/agent-fleet/blob/v0.60.0/docs/build/10-development.md#detecting-upstream-cli-breakage">How the two halves fit together →</a></p>
+    <p class="more"><a href="https://github.com/k-k1/agent-fleet/blob/v0.61.0/docs/build/10-development.md#detecting-upstream-cli-breakage">How the two halves fit together →</a></p>
   </div>
 </section>
 
@@ -244,7 +245,7 @@
       <li><h3>Outbound traffic on record</h3><p>On ECS, an optional egress gateway (a preview) sends workspace traffic out through one address, records each connection with its workspace, and can enforce an allowlist. When it enforces, traffic other than the web, such as git over SSH or a database, passes only to destinations and ports an administrator names. <a href="/docs/operate/choose/#choose-the-egress-route-on-aws">Choosing the egress route</a></p></li>
       <li><h3>An audit trail</h3><p>The tenant audit log records changes and deletions along with who made them, without capturing terminal input or output.</p></li>
       <li><h3>Encrypted secrets</h3><p>Credentials are stored with envelope encryption: per-workspace keys wrapped by a tenant key.</p></li>
-      <li><h3>Auditable, and candid</h3><p>The source is Apache-2.0. The residual risks an operator should understand are in the guide's <a href="/docs/operate/secure/threat-model/">threat model and residual risks</a> and in the <a href="https://github.com/k-k1/agent-fleet/blob/v0.60.0/SECURITY.md">security policy</a>.</p></li>
+      <li><h3>Auditable, and candid</h3><p>The source is Apache-2.0. The residual risks an operator should understand are in the guide's <a href="/docs/operate/secure/threat-model/">threat model and residual risks</a> and in the <a href="https://github.com/k-k1/agent-fleet/blob/v0.61.0/SECURITY.md">security policy</a>.</p></li>
     </ul>
   </div>
 </section>
@@ -341,12 +342,12 @@
         <a href="https://github.com/k-k1/agent-fleet">Source</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">Releases</a>
         <a href="/docs/">Documentation</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.60.0/SECURITY.md">Security policy</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.60.0/LICENSE">License (Apache-2.0)</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.61.0/SECURITY.md">Security policy</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.61.0/LICENSE">License (Apache-2.0)</a>
         <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
       </nav>
     </div>
-    <p class="fine">Report vulnerabilities privately through GitHub's security advisories or to <a href="mailto:security@agent-fleet.org">security@agent-fleet.org</a>. Claude Code, Codex, GitHub Copilot, Antigravity, Cursor, Grok Build, Kiro, OpenCode and Muse Code are trademarks of their respective owners; Agent Fleet is an independent open-source project and is not affiliated with or endorsed by them.</p>
+    <p class="fine">Report vulnerabilities privately through GitHub's security advisories or to <a href="mailto:security@agent-fleet.org">security@agent-fleet.org</a>. Claude Code, Codex, GitHub Copilot, Antigravity, Cursor, Grok Build, Kiro, OpenCode, Muse Code and Pi are trademarks of their respective owners; Agent Fleet is an independent open-source project and is not affiliated with or endorsed by them.</p>
   </div>
 </footer>
 <script src="/assets/lightbox.js?v=0fc54f657a" defer></script>

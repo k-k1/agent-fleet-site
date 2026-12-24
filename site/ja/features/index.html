@@ -217,12 +217,12 @@
       <ul class="cards">
         <li>
           <h4>子セッション <span class="flag flag-off">既定はオフ</span></h4>
-          <p>親セッションは、対応する <b class="num">9</b> 種類のエージェントから選んで、デフォルトで <b class="num">3</b> つの子セッションを同時に実行できます（<b class="num">1〜10</b>）。子セッションは新しいワークツリーで起動でき、完了時に 1 回報告するよう指示されます。子セッションを起動できるのは親だけです。</p>
+          <p>親セッションは、対応する <b class="num">11</b> 種類のエージェントから選んで、デフォルトで <b class="num">3</b> つの子セッションを同時に実行できます（<b class="num">1〜10</b>）。子セッションは新しいワークツリーで起動でき、完了時に 1 回報告するよう指示されます（Pi の子セッションは報告を送れません）。子セッションを起動できるのは親だけです。</p>
           <p class="guide"><a href="/docs/ja/user/fleet/child-sessions/">利用ガイド →</a></p>
         </li>
         <li>
           <h4>セッション間メッセージ <span class="flag flag-off">既定はオフ</span></h4>
-          <p>依頼・質問・回答・共有の 4 種類。相手が停止中なら、再開させてから届けます。1 通 <b class="num">16 KiB</b> まで、送信元ごとに 1 分間 <b class="num">6</b> 通まで。</p>
+          <p>依頼・質問・回答・共有の 4 種類。相手が停止中なら、再開させてから届けます。1 通 <b class="num">16 KiB</b> まで、送信元ごとに 1 分間 <b class="num">6</b> 通まで。Pi のセッションからは、まだ送れません。</p>
           <p class="guide"><a href="/docs/ja/user/fleet/messages/">利用ガイド →</a></p>
         </li>
         <li>
@@ -247,7 +247,7 @@
         </li>
         <li>
           <h4>ウォッチ</h4>
-          <p>セッションは、プルリクエストや GitLab のマージリクエストの CI・レビュー・マージ、GitHub Actions や Bitbucket Pipelines の実行、GitHub のリリースやタグ、ほかのセッションの手が止まったこと、タイマーをウォッチして、変化があれば知らせを受けます。生きているウォッチは会話の入力欄の上に並びます。「PR へのフィードバックをセッションに伝える」（既定はオフ）をオンにすると、GitHub と Bitbucket の CI の失敗と変更の依頼が、止まっているセッションも起動して届きます。</p>
+          <p>セッションは、プルリクエストや GitLab のマージリクエストの CI・レビュー・マージ、GitHub Actions や Bitbucket Pipelines の実行、GitHub のリリースやタグ、ほかのセッションの手が止まったこと、Microsoft Teams のチャネルでの自分へのメンション、タイマーをウォッチして、変化があれば知らせを受けます。生きているウォッチは会話の入力欄の上に並びます。「PR へのフィードバックをセッションに伝える」（既定はオフ）をオンにすると、GitHub と Bitbucket の CI の失敗と変更の依頼が、止まっているセッションも起動して届きます。</p>
           <p class="guide"><a href="/docs/ja/user/fleet/pr-feedback/#セッションからの-pr-ウォッチ">利用ガイド →</a></p>
         </li>
         <li>
@@ -272,8 +272,8 @@
       </div>
       <ul class="cards">
         <li>
-          <h4>どのエージェントにも同じメモリ <span class="flag flag-off">既定はオフ</span></h4>
-          <p>どの種類のエージェントも、MCP ツールで同じメモリを読み書きします。範囲はユーザー全体とプロジェクトごとの 2 つです。ピン留めしたメモリは、エージェントが作業の始めに読む一覧の先頭に来ます。検索は既定で <b class="num">20</b> 件、最大 <b class="num">50</b> 件を返します。</p>
+          <h4>エージェントをまたいで同じメモリ <span class="flag flag-off">既定はオフ</span></h4>
+          <p>Pi を除くどの種類のエージェントも、MCP ツールで同じメモリを読み書きします。範囲はユーザー全体とプロジェクトごとの 2 つです。ピン留めしたメモリは、エージェントが作業の始めに読む一覧の先頭に来ます。検索は既定で <b class="num">20</b> 件、最大 <b class="num">50</b> 件を返します。</p>
           <p class="guide"><a href="/docs/ja/user/memory/overview/">利用ガイド →</a></p>
         </li>
         <li>
@@ -477,6 +477,11 @@
           <p>フリート・オペレーターに「毎晩 2 時に…」と頼むだけで設定できます。ワークスペースが停止していても、時刻になれば起動して実行します。保存した課題クエリに新しい結果があるときだけ動かすこともできます。セッションが書いたスケジュールは、あなたが承認するまで動きません。実行が始めたセッションを、セッションの一覧にも並べられます。</p>
           <p class="guide"><a href="/docs/ja/user/fleet/schedules/">利用ガイド →</a></p>
         </li>
+        <li>
+          <h4>定時実行から Teams に投稿 <span class="flag flag-off">既定はオフ</span></h4>
+          <p>スケジュール 1 つに、決めたチャネル、スレッド、または自分宛てのチャットへの投稿を、確認なしで許可できます。1 回の件数と終了日を決めます。対象は、毎回新しい Claude Code のセッションをターミナル（CLI）で始めるスケジュールで、テナントの許可が必要です。</p>
+          <p class="guide"><a href="/docs/ja/user/integrations/teams/#スケジュールに自動で投稿させる">利用ガイド →</a></p>
+        </li>
       </ul>
     </div>
 
@@ -648,6 +653,11 @@
           <p class="guide"><a href="/docs/ja/user/integrations/chat-bridge/">利用ガイド →</a></p>
         </li>
         <li>
+          <h4>Microsoft Teams <span class="flag flag-off">既定はオフ</span></h4>
+          <p>自分に見えるチャネルのスレッドをエージェントが読んで要約し、あなたの名前で投稿や返信をします。投稿は 1 件ごとにカードで承認してから送られます。テナントが許可していれば、自分宛てのメンションの検索、投稿へのファイルの添付、チャットの読み取りと承認後の送信もできます。自分宛てのメッセージはすぐに送られます。セッションにチャネルをウォッチさせると、メンションされたときに返信を用意します（Microsoft がインターネットからデプロイメントに接続できる環境に限ります）。使うには、先にテナント管理者がアプリを登録します。</p>
+          <p class="guide"><a href="/docs/ja/user/integrations/teams/">利用ガイド →</a></p>
+        </li>
+        <li>
           <h4>ターンの実行中に追加の指示を予約</h4>
           <p>追撃をすぐに送らず、送信待ちに溜められます。エージェントの手が空くと 1 ターンずつ送られ、途中で編集や並べ替えも、1 つだけ今すぐ送ることもできます。</p>
           <p class="guide"><a href="/docs/ja/user/sessions/queue/#送信待ちに溜める">利用ガイド →</a></p>
@@ -710,7 +720,7 @@
       <div class="cat-head">
         <div>
           <h3>MCP</h3>
-          <p>MCP サーバーをセッションに接続したり、外部のエージェントをワークスペースに接続したりできます。</p>
+          <p>MCP サーバーをセッションに接続したり、外部のエージェントをワークスペースに接続したりできます。Pi のセッションでは、MCP サーバーはまだ使えません。</p>
         </div>
       </div>
       <ul class="cards">
@@ -795,6 +805,11 @@
           <h4>llama.cpp のセッション</h4>
           <p>Qwen3・GPT-OSS・Gemma などのオープンなモデルを、サインインなしで 1 本のセッションとして動かします。起動直後の最初のターンには数分かかります。</p>
           <p class="guide"><a href="/docs/ja/user/agents/lcpp/">利用ガイド →</a></p>
+        </li>
+        <li>
+          <h4>Pi のセッション</h4>
+          <p>Gemini API キー、OpenAI API キー、ChatGPT サブスクリプションのどれかで、Pi をマネージドのセッション専用で動かします。API キーを使う 2 つの経路では、実際のキーを使った応答と使用量の記録をまだ確認していません。Pi は、読み取りも含めてツールを使うたびに承認を求め、承認を省略する設定はありません。エージェントへの指示、スキル、コンテキスト使用量ゲージは使えます。MCP サーバー、Agent Fleet のメモリ、添付にはまだ対応していません。</p>
+          <p class="guide"><a href="/docs/ja/user/agents/pi/">利用ガイド →</a></p>
         </li>
         <li>
           <h4>セッションから画像を生成 <span class="flag flag-off">既定はオフ</span></h4>
@@ -1012,8 +1027,8 @@
         <a href="https://github.com/k-k1/agent-fleet">ソース</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">リリース</a>
         <a href="/docs/ja/">ドキュメント</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.60.0/SECURITY.md">セキュリティポリシー</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.60.0/LICENSE">ライセンス（Apache-2.0）</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.61.0/SECURITY.md">セキュリティポリシー</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.61.0/LICENSE">ライセンス（Apache-2.0）</a>
         <a href="/features/" hreflang="en" lang="en">English</a>
       </nav>
     </div>
