@@ -148,7 +148,7 @@
           <li>セッションごとの Discord / Slack スレッドから、ボタンで答えることもできます。</li>
           <li>そのスレッドに <code>!start &lt;最初の指示&gt;</code> と書けば、同じエージェントと作業コピーで新しいセッションを起動し、その指示を渡せます。</li>
           <li>Console はスマートフォンのブラウザでも使えます。</li>
-          <li>テナント管理者が Microsoft Teams を設定していれば、セッションにチャネルのウォッチを頼めます。自分がメンションされるとスレッドを読んで返信を用意し、カードで承認すると送られます。</li>
+          <li>テナント管理者が Microsoft Teams を設定していれば、セッションにチャネルのウォッチを頼めます。自分がメンションされるとスレッドを読んで返信を用意します。テナントが許可していれば、ターミナル（CLI）の Claude Code でウォッチごとに一度承認して、返信を任せられます。</li>
         </ul>
       </div>
       <figure class="shot"><a href="/assets/img/mirror-ja.webp" data-lightbox><img src="/assets/img/mirror-ja.webp" width="2560" height="1800" loading="lazy" decoding="async" alt="会話ミラー。エージェントの質問が、選択肢つきの答えられるカードとして描かれている"></a></figure>
@@ -208,7 +208,7 @@
       </figure>
       <figure>
         <div class="shot"><a href="/assets/img/terminal-ja.webp" data-lightbox><img src="/assets/img/terminal-ja.webp" width="2560" height="1520" loading="lazy" decoding="async" alt="shell セッションに繋がったターミナルペインで、ビルドと git status、テストを流したところ"></a></div>
-        <figcaption><strong>ターミナル</strong>：素の shell や、ターミナル（CLI）で起動したエージェントは、そのままのターミナルとして開けます。</figcaption>
+        <figcaption><strong>ターミナル</strong>：素の shell や、ターミナル（CLI）で起動したエージェントは、そのままのターミナルとして開けます。過去の出力をさかのぼり、選択したテキストは Enter でコピーできます。</figcaption>
       </figure>
     </div>
     <p class="more-all"><a href="/ja/features/#catalogue">すべての機能 →</a></p>
@@ -227,7 +227,7 @@
       <li><h3>新しいバージョンは実物で試す</h3><p>新しいバージョンが出ると監視が気づき、その CLI を実際に動かすテストを走らせて、Agent Fleet が頼っている振る舞いが変わっていないかを確かめます。自動で走るのは Claude Code、Codex、OpenCode、GitHub Copilot、Antigravity、Muse Code で、Cursor、Grok Build、Kiro のテストは手動で始め、Pi と llama.cpp は対象外です。</p></li>
       <li><h3>未検証のバージョンと取り違えない</h3><p>「新しいバージョンが出た」ことと「そのバージョンがテストを通った」ことは別々に記録します。まだ通っていないバージョンを、通ったバージョンと取り違えることはありません。</p></li>
     </ol>
-    <p class="more"><a href="https://github.com/k-k1/agent-fleet/blob/v0.61.0/docs/build/10-development.ja.md#上流-cli-の破壊検知版ドリフト監視--contract-テスト">バージョンの固定とテストの仕組み →</a></p>
+    <p class="more"><a href="https://github.com/k-k1/agent-fleet/blob/v0.62.0/docs/build/10-development.ja.md#上流-cli-の破壊検知版ドリフト監視--contract-テスト">バージョンの固定とテストの仕組み →</a></p>
   </div>
 </section>
 
@@ -245,7 +245,7 @@
       <li><h3>外向きの通信を記録</h3><p>ECS では、オプションの egress ゲートウェイ（プレビュー）を通すと、ワークスペースの通信が 1 つのアドレスから出ていき、接続ごとにどのワークスペースのものかが記録され、許可リストで制限もできます。制限するときは、SSH の git やデータベースなど Web 以外の通信も、管理者が宛先とポートを指定したものだけを通します。<a href="/docs/ja/operate/choose/#aws-の外向きの経路を選ぶ">外向きの経路の選び方</a></p></li>
       <li><h3>監査ログ</h3><p>変更や削除の操作は、誰が行ったかと一緒にテナントの監査ログに残ります。ターミナルの入出力は監査ログの対象外です。</p></li>
       <li><h3>シークレットは暗号化して保存</h3><p>認証情報はエンベロープ暗号化で保存します。ワークスペースごとのキーを、テナントのキーでラップします。</p></li>
-      <li><h3>確かめられる、隠さない</h3><p>ソースは Apache-2.0 で公開しています。運用者が理解しておくべき残るリスクは、利用ガイドの<a href="/docs/ja/operate/secure/threat-model/">脅威モデルと残るリスク</a>と、<a href="https://github.com/k-k1/agent-fleet/blob/v0.61.0/SECURITY.md">セキュリティポリシー</a>（英語）に書いています。</p></li>
+      <li><h3>確かめられる、隠さない</h3><p>ソースは Apache-2.0 で公開しています。運用者が理解しておくべき残るリスクは、利用ガイドの<a href="/docs/ja/operate/secure/threat-model/">脅威モデルと残るリスク</a>と、<a href="https://github.com/k-k1/agent-fleet/blob/v0.62.0/SECURITY.md">セキュリティポリシー</a>（英語）に書いています。</p></li>
     </ul>
   </div>
 </section>
@@ -342,8 +342,8 @@
         <a href="https://github.com/k-k1/agent-fleet">ソース</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">リリース</a>
         <a href="/docs/ja/">ドキュメント</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.61.0/SECURITY.md">セキュリティポリシー</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.61.0/LICENSE">ライセンス（Apache-2.0）</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.62.0/SECURITY.md">セキュリティポリシー</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.62.0/LICENSE">ライセンス（Apache-2.0）</a>
         <a href="/" hreflang="en" lang="en">English</a>
       </nav>
     </div>

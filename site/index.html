@@ -148,7 +148,7 @@
           <li>Or answer from the session's Discord / Slack thread, with buttons.</li>
           <li>Write <code>!start &lt;first instruction&gt;</code> in that thread to start a new session on the same agent and working copy, with that instruction.</li>
           <li>The Console works in a phone's browser.</li>
-          <li>With Microsoft Teams set up by your tenant administrator, ask a session to watch a channel: when somebody mentions you, it reads the thread and prepares a reply, which you approve on a card.</li>
+          <li>With Microsoft Teams set up by your tenant administrator, ask a session to watch a channel: when somebody mentions you, it reads the thread and prepares a reply for approval. Where the tenant allows it, you can approve replies once per watch in a Claude Code Terminal (CLI) session.</li>
         </ul>
       </div>
       <figure class="shot"><a href="/assets/img/mirror-en.webp" data-lightbox><img src="/assets/img/mirror-en.webp" width="2560" height="1800" loading="lazy" decoding="async" alt="Chat mirror: the agent's question rendered as an answerable card with the options it offered"></a></figure>
@@ -208,7 +208,7 @@
       </figure>
       <figure>
         <div class="shot"><a href="/assets/img/terminal-en.webp" data-lightbox><img src="/assets/img/terminal-en.webp" width="2560" height="1520" loading="lazy" decoding="async" alt="A terminal pane attached to a shell session, showing a build, a git status and a test run"></a></div>
-        <figcaption><strong>A real terminal, too</strong>: a plain shell, or an agent started as Terminal (CLI), can be attached as a live PTY.</figcaption>
+        <figcaption><strong>A real terminal, too</strong>: a plain shell, or an agent started as Terminal (CLI), can be attached as a live PTY. Scroll back through output and press Enter to copy selected text.</figcaption>
       </figure>
     </div>
     <p class="more-all"><a href="/features/#catalogue">All features →</a></p>
@@ -227,7 +227,7 @@
       <li><h3>Tested against the real CLI</h3><p>A watcher notices a new version and dispatches a contract test that drives the real CLI against what Agent Fleet depends on. That is automatic for Claude Code, Codex, OpenCode, GitHub Copilot, Antigravity and Muse Code; tests for Cursor, Grok Build and Kiro are started by hand, and Pi and llama.cpp are not covered.</p></li>
       <li><h3>Seen is not tested</h3><p>"We saw a new version" and "we tested it" are recorded separately, so a release that has not passed its contract is never mistaken for one that has.</p></li>
     </ol>
-    <p class="more"><a href="https://github.com/k-k1/agent-fleet/blob/v0.61.0/docs/build/10-development.md#detecting-upstream-cli-breakage">How the two halves fit together →</a></p>
+    <p class="more"><a href="https://github.com/k-k1/agent-fleet/blob/v0.62.0/docs/build/10-development.md#detecting-upstream-cli-breakage">How the two halves fit together →</a></p>
   </div>
 </section>
 
@@ -245,7 +245,7 @@
       <li><h3>Outbound traffic on record</h3><p>On ECS, an optional egress gateway (a preview) sends workspace traffic out through one address, records each connection with its workspace, and can enforce an allowlist. When it enforces, traffic other than the web, such as git over SSH or a database, passes only to destinations and ports an administrator names. <a href="/docs/operate/choose/#choose-the-egress-route-on-aws">Choosing the egress route</a></p></li>
       <li><h3>An audit trail</h3><p>The tenant audit log records changes and deletions along with who made them, without capturing terminal input or output.</p></li>
       <li><h3>Encrypted secrets</h3><p>Credentials are stored with envelope encryption: per-workspace keys wrapped by a tenant key.</p></li>
-      <li><h3>Auditable, and candid</h3><p>The source is Apache-2.0. The residual risks an operator should understand are in the guide's <a href="/docs/operate/secure/threat-model/">threat model and residual risks</a> and in the <a href="https://github.com/k-k1/agent-fleet/blob/v0.61.0/SECURITY.md">security policy</a>.</p></li>
+      <li><h3>Auditable, and candid</h3><p>The source is Apache-2.0. The residual risks an operator should understand are in the guide's <a href="/docs/operate/secure/threat-model/">threat model and residual risks</a> and in the <a href="https://github.com/k-k1/agent-fleet/blob/v0.62.0/SECURITY.md">security policy</a>.</p></li>
     </ul>
   </div>
 </section>
@@ -342,8 +342,8 @@
         <a href="https://github.com/k-k1/agent-fleet">Source</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">Releases</a>
         <a href="/docs/">Documentation</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.61.0/SECURITY.md">Security policy</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.61.0/LICENSE">License (Apache-2.0)</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.62.0/SECURITY.md">Security policy</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.62.0/LICENSE">License (Apache-2.0)</a>
         <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
       </nav>
     </div>
