@@ -247,7 +247,7 @@
         </li>
         <li>
           <h4>ウォッチ</h4>
-          <p>セッションは、プルリクエストや GitLab のマージリクエストの CI・レビュー・マージ、GitHub Actions や Bitbucket Pipelines の実行、GitHub のリリースやタグ、ほかのセッションの手が止まったこと、Microsoft Teams のチャネルでの自分へのメンション、タイマーをウォッチして、変化があれば知らせを受けます。生きているウォッチは会話の入力欄の上に並びます。「PR へのフィードバックをセッションに伝える」（既定はオフ）をオンにすると、GitHub と Bitbucket の CI の失敗と変更の依頼が、止まっているセッションも起動して届きます。</p>
+          <p>セッションは、プルリクエストや GitLab のマージリクエストの CI・レビュー・マージ、GitHub Actions や Bitbucket Pipelines の実行、GitHub のリリースやタグ、ほかのセッションの手が止まったこと、リポジトリの GitHub Discussions、Microsoft Teams のチャネルでの自分へのメンション、タイマーをウォッチして、変化があれば知らせを受けます。生きているウォッチは会話の入力欄の上に並びます。「PR へのフィードバックをセッションに伝える」（既定はオフ）をオンにすると、GitHub と Bitbucket の CI の失敗と変更の依頼が、止まっているセッションも起動して届きます。</p>
           <p class="guide"><a href="/docs/ja/user/fleet/pr-feedback/#セッションからの-pr-ウォッチ">利用ガイド →</a></p>
         </li>
         <li>
@@ -613,6 +613,11 @@
       </div>
       <ul class="cards">
         <li>
+          <h4>対応待ちのまとめ</h4>
+          <p>「アシスタント」を開くと、その日のまとめが表示されます。対応待ちの内容を 3 件まで示し、残りの件数も分かります。「やること」には、質問、プルリクエスト、未コミットの変更、切れたサインインなどが種類別に並びます。AI モデルは使わず、自動で何かを始めることもありません。</p>
+          <p class="guide"><a href="/docs/ja/user/chat/assistant/#対応待ちの内容を確認する">利用ガイド →</a></p>
+        </li>
+        <li>
           <h4>自分のアシスタント</h4>
           <p>役割（ペルソナ）、エージェントとモデル、ツールの権限（なし・AF 読み取り・AF 書き込み）を指定して、自分用のアシスタントを作れます。</p>
           <p class="guide"><a href="/docs/ja/user/chat/purpose-assistants/">利用ガイド →</a></p>
@@ -845,7 +850,7 @@
         </li>
         <li>
           <h4>「稼働中」ビュー</h4>
-          <p>「稼働中」を選ぶと、実行中、過去 24 時間以内に停止、または停止中で応答待ちのセッションを確認できます。リポジトリやスペースごとにグループ化され、自動実行と定時実行にもそれぞれグループがあります。</p>
+          <p>「稼働中」を選ぶと、実行中、過去 24 時間以内に停止、または停止中で応答待ちのセッションを確認できます。リポジトリやスペースごとにグループ化され、自動実行と定時実行にもそれぞれグループがあります。リポジトリやスペースの見出しから、セッションを起動できます。</p>
           <p class="guide"><a href="/docs/ja/user/fleet/overview/#左ペインの稼働中ビュー">利用ガイド →</a></p>
         </li>
         <li>
@@ -855,13 +860,18 @@
         </li>
         <li>
           <h4>スマホで</h4>
-          <p>左右のスワイプで実行中のセッションを切り替えます。ターミナルの下には Esc・Tab・矢印・^C などの制御キーが並びます。</p>
+          <p>左右のスワイプで実行中のセッションを切り替えます。アクティビティバーの上で指を滑らせると、ビューを続けて切り替えられます。ターミナルの下には Esc・Tab・矢印・^C などの制御キーが並びます。</p>
           <p class="guide"><a href="/docs/ja/user/start/phone/">利用ガイド →</a></p>
         </li>
         <li>
           <h4>プッシュ通知</h4>
           <p>Console を閉じていても、あなたを待っている質問・計画・許可や、終わった回答がスマホやパソコンにプッシュで届きます。何を届けるかは端末ごとに選べ、見ているセッションは届きません。自動実行やスケジュールのセッションからのプッシュは止められ、タイトルにはどこから来たかが出ます。管理者が有効にします。</p>
           <p class="guide"><a href="/docs/ja/user/settings/notifications/#スマートフォンにプッシュ通知を受け取る">利用ガイド →</a></p>
+        </li>
+        <li>
+          <h4>作業中は猫が走る</h4>
+          <p>セッションやアシスタントの作業中はドット絵の猫が走り、セッションのチャットでは入力欄の上を歩き回ります。毛柄はセッションごとに決まります。普通のスピナーがよければ、設定の「表示」でオフにできます。</p>
+          <p class="guide"><a href="/docs/ja/user/settings/display/">利用ガイド →</a></p>
         </li>
         <li>
           <h4>読み上げ <span class="flag flag-off">既定はオフ</span></h4>
@@ -916,7 +926,7 @@
         </li>
         <li>
           <h4>メンバーごとの上限</h4>
-          <p>同時に動かせるセッション数と、ワークスペースのサイズ（メモリ・CPU・ディスク）を、メンバーごとに管理者が設定できます。</p>
+          <p>同時に動かせるセッション数と、ワークスペースのサイズ（メモリ・CPU・ディスク）を、メンバーごとに管理者が設定できます。EC2 のスロットプールでは、メンバーのマシンやテナントのデフォルトを、メモリ・vCPU・インスタンスタイプの一覧から選べます。</p>
           <p class="guide"><a href="/docs/ja/admin/resources/session-limits/#メンバーの上限を決める">利用ガイド →</a></p>
         </li>
         <li>
@@ -936,7 +946,7 @@
         </li>
         <li>
           <h4>テナント独自のサインイン</h4>
-          <p>テナントは独自の OIDC プロバイダーや GitHub の組織でサインインできます。配備の管理者の承認が要ります。</p>
+          <p>テナントは独自の OIDC プロバイダーや GitHub の組織でサインインできます。配備の管理者の承認が要ります。プロバイダーのクライアントシークレットの有効期限を入力しておくと、切れる前にテナント管理者へ通知が届きます。</p>
           <p class="guide"><a href="/docs/ja/admin/access/signin-methods/">利用ガイド →</a></p>
         </li>
         <li>
@@ -1027,8 +1037,8 @@
         <a href="https://github.com/k-k1/agent-fleet">ソース</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">リリース</a>
         <a href="/docs/ja/">ドキュメント</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.62.0/SECURITY.md">セキュリティポリシー</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.62.0/LICENSE">ライセンス（Apache-2.0）</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.63.0/SECURITY.md">セキュリティポリシー</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.63.0/LICENSE">ライセンス（Apache-2.0）</a>
         <a href="/features/" hreflang="en" lang="en">English</a>
       </nav>
     </div>

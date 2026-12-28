@@ -247,7 +247,7 @@
         </li>
         <li>
           <h4>Watches</h4>
-          <p>A session can watch the CI, reviews and merge of a pull request or a GitLab merge request, a GitHub Actions or Bitbucket Pipelines run, a GitHub release or tag, another session going idle, a Microsoft Teams channel for mentions of you, or a timer, and is told when it changes. Its live watches are listed above the message box. With “Tell sessions about their PR's feedback” on (off by default), CI failures and requested changes on GitHub and Bitbucket reach the PR's session, starting it if it is stopped.</p>
+          <p>A session can watch the CI, reviews and merge of a pull request or a GitLab merge request, a GitHub Actions or Bitbucket Pipelines run, a GitHub release or tag, another session going idle, a repository's GitHub Discussions, a Microsoft Teams channel for mentions of you, or a timer, and is told when it changes. Its live watches are listed above the message box. With “Tell sessions about their PR's feedback” on (off by default), CI failures and requested changes on GitHub and Bitbucket reach the PR's session, starting it if it is stopped.</p>
           <p class="guide"><a href="/docs/user/fleet/pr-feedback/#pr-watches-from-sessions">In the guide →</a></p>
         </li>
         <li>
@@ -613,6 +613,11 @@
       </div>
       <ul class="cards">
         <li>
+          <h4>What waits for you</h4>
+          <p>Open “Assistant” for the day's summary: up to three things that wait for you, and how many more there are. “To do” lists what it finds by kind, such as questions, pull requests, uncommitted work and ended sign-ins. No AI model runs, and nothing starts by itself.</p>
+          <p class="guide"><a href="/docs/user/chat/assistant/#see-what-waits-for-you">In the guide →</a></p>
+        </li>
+        <li>
           <h4>Your own assistants</h4>
           <p>Give an assistant a persona, an agent and model, and a tool permission: none, read or write access to Agent Fleet.</p>
           <p class="guide"><a href="/docs/user/chat/purpose-assistants/">In the guide →</a></p>
@@ -845,7 +850,7 @@
         </li>
         <li>
           <h4>Active view</h4>
-          <p>Select “Active” to see running sessions, sessions stopped in the past 24 hours, and stopped sessions awaiting your response. Sessions are grouped by repository or space, with separate groups for auto-run and schedules.</p>
+          <p>Select “Active” to see running sessions, sessions stopped in the past 24 hours, and stopped sessions awaiting your response. Sessions are grouped by repository or space, with separate groups for auto-run and schedules. Launch a session from a repository or space heading.</p>
           <p class="guide"><a href="/docs/user/fleet/overview/#active-view-in-the-left-pane">In the guide →</a></p>
         </li>
         <li>
@@ -855,13 +860,18 @@
         </li>
         <li>
           <h4>On a phone</h4>
-          <p>Swipe left and right through the running sessions. A row of control keys (Esc, Tab, arrows, ^C) sits under the terminal.</p>
+          <p>Swipe left and right through the running sessions, or slide along the activity bar to move through the views. A row of control keys (Esc, Tab, arrows, ^C) sits under the terminal.</p>
           <p class="guide"><a href="/docs/user/start/phone/">In the guide →</a></p>
         </li>
         <li>
           <h4>Push notifications</h4>
           <p>With the Console closed, a question, a plan or permission waiting for you, or a finished answer reaches your phone or computer as a push. Choose what is pushed per device; the session you are looking at is not pushed. Pushes from auto-run and schedule sessions can be switched off, and each title says where it came from. An administrator switches it on.</p>
           <p class="guide"><a href="/docs/user/settings/notifications/#get-push-notifications-on-your-phone">In the guide →</a></p>
+        </li>
+        <li>
+          <h4>A cat while agents work</h4>
+          <p>A pixel-art cat runs while a session or the Assistant works, and roams above the message box in a session's chat. Each session keeps its own coat. Prefer a plain spinner? Switch it off in Settings › Display.</p>
+          <p class="guide"><a href="/docs/user/settings/display/">In the guide →</a></p>
         </li>
         <li>
           <h4>Read aloud <span class="flag flag-off">Off by default</span></h4>
@@ -916,7 +926,7 @@
         </li>
         <li>
           <h4>Per-member limits</h4>
-          <p>Concurrent sessions, and each member's workspace size: memory, CPU and disk.</p>
+          <p>Concurrent sessions, and each member's workspace size: memory, CPU and disk. On EC2 slot pools, pick a member's machine or the tenant default from one list of memory, vCPUs and instance types.</p>
           <p class="guide"><a href="/docs/admin/resources/session-limits/#set-a-members-limit">In the guide →</a></p>
         </li>
         <li>
@@ -936,7 +946,7 @@
         </li>
         <li>
           <h4>A tenant's own sign-in</h4>
-          <p>A tenant can bring its own OIDC provider or GitHub organization, once the deployment's administrator approves it.</p>
+          <p>A tenant can bring its own OIDC provider or GitHub organization, once the deployment's administrator approves it. Enter the expiry date of the provider's client secret, and tenant administrators are notified before it runs out.</p>
           <p class="guide"><a href="/docs/admin/access/signin-methods/">In the guide →</a></p>
         </li>
         <li>
@@ -1027,8 +1037,8 @@
         <a href="https://github.com/k-k1/agent-fleet">Source</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">Releases</a>
         <a href="/docs/">Documentation</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.62.0/SECURITY.md">Security policy</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.62.0/LICENSE">License (Apache-2.0)</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.63.0/SECURITY.md">Security policy</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.63.0/LICENSE">License (Apache-2.0)</a>
         <a href="/ja/features/" hreflang="ja" lang="ja">日本語</a>
       </nav>
     </div>
