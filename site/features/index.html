@@ -273,7 +273,7 @@
       <ul class="cards">
         <li>
           <h4>One memory across agents <span class="flag flag-off">Off by default</span></h4>
-          <p>Every agent kind except Pi reads and writes the same memory through its MCP tools, with a user scope and a scope per project. Pinned memories come first in what agents read at the start of work. A search returns <b class="num">20</b> hits by default, <b class="num">50</b> at most.</p>
+          <p>Every agent kind except Pi reads and writes the same memory through its MCP tools, with a user scope and a scope per repository. Pinned memories come first in what agents read at the start of work. A search returns <b class="num">20</b> hits by default, <b class="num">50</b> at most.</p>
           <p class="guide"><a href="/docs/user/memory/overview/">In the guide →</a></p>
         </li>
         <li>
@@ -309,7 +309,7 @@
         <li>
           <h4>Promote to the repository’s documents</h4>
           <p>A memory that sessions have confirmed is proposed as a change to the repository’s own documents. Once the change is merged, the memory points at the document instead.</p>
-          <p class="guide"><a href="/docs/user/memory/lint/#promote-memories-to-project-documents">In the guide →</a></p>
+          <p class="guide"><a href="/docs/user/memory/lint/#promote-memories-to-repository-documents">In the guide →</a></p>
         </li>
       </ul>
     </div>
@@ -571,8 +571,13 @@
           <p class="guide"><a href="/docs/user/preview/agent-browser/">In the guide →</a></p>
         </li>
         <li>
+          <h4>Projects</h4>
+          <p>For work that spans several repositories, write the instructions and the list of repositories once. A session you start from the project with a first task gets both ahead of it. With Agent memory on, it can also use the memories of those repositories.</p>
+          <p class="guide"><a href="/docs/user/sessions/projects/">In the guide →</a></p>
+        </li>
+        <li>
           <h4>Spaces</h4>
-          <p>Work that is not a repository starts in a space: a folder of its own under <code>~/spaces</code>, with its sessions listed together and the files you attach copied in. Ask a parent session to start a child in a new folder inside its space. You can also choose a space for an inbox request, a memo queue, or an image studio session. Deleting a space moves it to the trash with its sessions. Your spaces share one Agent memory project.</p>
+          <p>Work that is not a repository starts in a space: a folder of its own under <code>~/spaces</code>, with its sessions listed together and the files you attach copied in. Ask a parent session to start a child in a new folder inside its space. You can also choose a space for an inbox request, a memo queue, or an image studio session. Deleting a space moves it to the trash with its sessions. Your spaces share one Agent memory.</p>
           <p class="guide"><a href="/docs/user/sessions/spaces/">In the guide →</a></p>
         </li>
         <li>
@@ -614,8 +619,13 @@
       <ul class="cards">
         <li>
           <h4>What waits for you</h4>
-          <p>Open “Assistant” for the day's summary: up to three things that wait for you, and how many more there are. “To do” lists what it finds by kind, such as questions, pull requests, uncommitted work and ended sign-ins. No AI model runs, and nothing starts by itself.</p>
-          <p class="guide"><a href="/docs/user/chat/assistant/#see-what-waits-for-you">In the guide →</a></p>
+          <p>The Assistant writes a daily summary: up to three things that wait for you, and how many more there are. During the day it also writes when something happens, such as a failed check, by default up to five times. “To do” lists everything by kind. A model writes the texts through Claude Code, after a first notice that names where your data goes.</p>
+          <p class="guide"><a href="/docs/user/chat/assistant/#what-the-assistant-writes-and-when">In the guide →</a></p>
+        </li>
+        <li>
+          <h4>Act from the Assistant</h4>
+          <p>Where “Start” is offered on a pull request with failed checks, a conflict or requested changes, one press starts a session with the first prompt and settings shown. Single-choice questions of running Managed sessions have answer buttons when they can be shown in full. Nothing is started or answered until you press.</p>
+          <p class="guide"><a href="/docs/user/chat/assistant/#act-on-it">In the guide →</a></p>
         </li>
         <li>
           <h4>Your own assistants</h4>
@@ -860,7 +870,7 @@
         </li>
         <li>
           <h4>On a phone</h4>
-          <p>Swipe left and right through the running sessions, or slide along the activity bar to move through the views. A row of control keys (Esc, Tab, arrows, ^C) sits under the terminal.</p>
+          <p>Swipe left and right through the running sessions, or slide along the activity bar to move through the views. A row of control keys (Esc, Tab, arrows, ^C) sits under the terminal; touch and hold it to paste.</p>
           <p class="guide"><a href="/docs/user/start/phone/">In the guide →</a></p>
         </li>
         <li>
@@ -1037,8 +1047,8 @@
         <a href="https://github.com/k-k1/agent-fleet">Source</a>
         <a href="https://github.com/k-k1/agent-fleet-dist/releases">Releases</a>
         <a href="/docs/">Documentation</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.63.0/SECURITY.md">Security policy</a>
-        <a href="https://github.com/k-k1/agent-fleet/blob/v0.63.0/LICENSE">License (Apache-2.0)</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.64.0/SECURITY.md">Security policy</a>
+        <a href="https://github.com/k-k1/agent-fleet/blob/v0.64.0/LICENSE">License (Apache-2.0)</a>
         <a href="/ja/features/" hreflang="ja" lang="ja">日本語</a>
       </nav>
     </div>
